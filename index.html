@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.13.0/components/checkbox/checkbox.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.13.0/components/chips/chips.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.13.0/components/property-editor/property-editor.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.21.0/components/pg-editors/pg-editors.css">
   <!-- left-sidebar появился в ките позже 1.13.0; его CSS берёт только токены, которые есть и в 1.13.0 -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.20.1/components/left-sidebar/left-sidebar.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.21.0/components/right-sidebar/right-sidebar.css">
@@ -378,20 +379,20 @@
             <li class="ml__item is-selected" aria-current="true" data-shop-group="all"><span class="ml__caption">Все</span><span class="ml__counter"><span class="ml__count ml__count--secondary"></span></span></li>
             <li class="ml__item" data-shop-group="containers"><span class="ml__caption">Контейнеры</span><span class="ml__counter"><span class="ml__count ml__count--secondary"></span></span></li>
             <li class="ml__item" data-shop-group="basic"><span class="ml__caption">Базовые</span><span class="ml__counter"><span class="ml__count ml__count--secondary"></span></span></li>
-            <li class="ml__item rs-group--ext" data-shop-group="ext"><span class="ml__caption">Расширенные</span><span class="ml__counter"><span class="ml__count ml__count--secondary"></span></span></li>
             <li class="ml__item rs-group--outer" data-shop-group="outer"><span class="ml__caption">Внешние</span><span class="ml__counter"><span class="ml__count ml__count--secondary"></span></span></li>
+            <li class="ml__item rs-group--ext" data-shop-group="ext"><span class="ml__caption">Расширенные</span><span class="ml__counter"><span class="ml__count ml__count--secondary"></span></span></li>
           </ul>
         </nav>
         <div class="rs-shop">
           <div class="rs-small" id="rsSmall"></div>
           <div class="rs-medium" id="rsMedium"></div>
-          <div class="rs-ext">
-            <div class="rs-ext__title">Расширенные</div>
-            <div class="rs-widgets" id="rsWidgets"></div>
-          </div>
           <div class="rs-ext rs-ext--outer">
             <div class="rs-ext__title">Внешние</div>
             <div class="rs-widgets" id="rsOuter"></div>
+          </div>
+          <div class="rs-ext">
+            <div class="rs-ext__title">Расширенные</div>
+            <div class="rs-widgets" id="rsWidgets"></div>
           </div>
         </div>
         </div>
@@ -570,28 +571,28 @@
       <div class="fbp-scrim" id="fbScrim" hidden>
         <section class="fbp" id="fbPanel" aria-label="Настройки обратной связи">
           <header class="fbp__head">
-            <div class="input fbp__title"><div class="input__body"><div class="input__field"><input class="input__control" id="fbTitle" type="text" aria-label="Название виджета"></div></div></div>
-            <button type="button" class="pe__done fbp__done" aria-label="Сохранить и выйти">&#xe75e;</button>
+            <h2 class="fbp__title" id="fbTitle"></h2>
+            <button type="button" class="btn btn--filled btn--style-success btn--icon fbp__done" aria-label="Сохранить и выйти"><span class="btn__icon" aria-hidden="true">&#xE75E;</span></button>
             <div class="fbp__tabs"><span class="fbp__tab is-on">Оформление</span><span class="fbp__tab">Интеграция</span><span class="fbp__tab">Настройки</span></div>
           </header>
           <div class="fbp__body">
             <div class="fbp__top">
               <div class="fbp__card"><div class="site-feedback" id="fbForm" data-site-feedback></div></div>
               <div class="fbp__side">
-                <div class="fbp__line"><b class="fbp__label">Стиль</b><button type="button" class="btn btn--link btn--style-link"><span class="btn__caption">Основной стиль</span></button></div>
+                <div class="fbp__line"><h3 class="sales-settings__sub fbp__label">Стиль</h3><button type="button" class="btn btn--link btn--style-link btn--size-m"><span class="btn__caption">Основной стиль</span></button></div>
                 <div class="fbp__colors">
                   <div class="fbp__color" data-pe-row="accent"><button type="button" class="pe__swatch" data-pe-color="#f6733c" data-pe-title="Акценты" aria-label="Цвет акцентов"></button>Акценты</div>
                   <div class="fbp__color" data-pe-row="bg"><button type="button" class="pe__swatch" data-pe-color="#f3f3f3" data-pe-title="Фон" aria-label="Цвет фона"></button>Фон</div>
                   <div class="fbp__color" data-pe-row="head"><button type="button" class="pe__swatch" data-pe-color="#000000" data-pe-title="Заголовки" aria-label="Цвет заголовков"></button>Заголовки</div>
                   <div class="fbp__color" data-pe-row="text"><button type="button" class="pe__swatch" data-pe-color="#000000" data-pe-title="Текст" aria-label="Цвет текста"></button>Текст</div>
                 </div>
-                <div class="fbp__line"><b class="fbp__label">Поля</b><button type="button" class="btn btn--filled btn--style-pale btn--size-m btn--icon" aria-label="Добавить поле"><span class="btn__icon">&#xE95D;</span></button></div>
+                <div class="fbp__line"><h3 class="sales-settings__sub fbp__label">Поля</h3><button type="button" class="btn btn--filled btn--style-pale btn--size-m btn--icon" aria-label="Добавить поле"><span class="btn__icon">&#xE95D;</span></button></div>
                 <div class="fbp__chips" id="fbChips">
-                  <button type="button" class="fbp__chip" data-fb-chip="name">Имя</button>
-                  <button type="button" class="fbp__chip" data-fb-chip="phone">Телефон</button>
-                  <button type="button" class="fbp__chip" data-fb-chip="email">E-mail</button>
-                  <button type="button" class="fbp__chip" data-fb-chip="company">Компания</button>
-                  <button type="button" class="fbp__chip" data-fb-chip="desc">Описание</button>
+                  <button type="button" class="chips chips--contrast chips--size-m" data-fb-chip="name"><span class="chips__caption">Имя</span></button>
+                  <button type="button" class="chips chips--contrast chips--size-m" data-fb-chip="phone"><span class="chips__caption">Телефон</span></button>
+                  <button type="button" class="chips chips--contrast chips--size-m" data-fb-chip="email"><span class="chips__caption">E-mail</span></button>
+                  <button type="button" class="chips chips--contrast chips--size-m" data-fb-chip="company"><span class="chips__caption">Компания</span></button>
+                  <button type="button" class="chips chips--contrast chips--size-m" data-fb-chip="desc"><span class="chips__caption">Описание</span></button>
                 </div>
               </div>
             </div>
@@ -627,7 +628,11 @@
               </div>
             </div>
           </div>
-          <aside class="fbp__rail"><button type="button" class="pe__close fbp__close" aria-label="Закрыть"></button></aside>
+          <div class="fbp__rail" role="toolbar" aria-label="Команды панели">
+            <button type="button" class="btn btn--ghost btn--style-label btn--icon fbp__close" aria-label="Закрыть"><span class="btn__icon" aria-hidden="true">&#xE66C;</span></button>
+            <button type="button" class="btn btn--ghost btn--style-label btn--icon" aria-label="Доступ" aria-disabled="true" tabindex="-1"><span class="btn__icon fbp__access-icon" aria-hidden="true"></span></button>
+            <button type="button" class="btn btn--ghost btn--style-danger btn--icon fbp__remove" aria-label="Отключить компонент" hidden><span class="btn__icon component-remove-icon" aria-hidden="true"></span></button>
+          </div>
         </section>
       </div>
 
@@ -1044,6 +1049,7 @@
 
   <script src="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.13.0/components/demo-frame/demo-frame.js"></script>
   <script src="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.13.0/components/property-editor/property-editor.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.21.0/components/pg-editors/pg-editors.js"></script>
   <script src="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.20.1/components/scroll-shadow/scroll-shadow.js"></script>
   <script src="domain.js"></script>
   <script src="qr.js"></script>

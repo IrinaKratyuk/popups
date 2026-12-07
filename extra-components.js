@@ -1,5 +1,5 @@
 window.ExtraComponents = (() => {
-  const names = { news: 'Новости', gallery: 'Галерея' };
+  const names = { news: 'Новости', gallery: 'Галерея', feedback: 'Обратная связь' };
   const assets = new URL('assets/img/comp/', document.currentScript.src);
   const prefix = 'popups:extra-components:';
   const fallback = new Map();
@@ -11,11 +11,34 @@ window.ExtraComponents = (() => {
       return {};
     }
   }
-  const enabled = (site, id) => read(site)[id] ?? (id !== 'gallery' || site === 'mili-yar.saby.ws');
-  const active = (site) => Object.entries(names)
-    .filter(([id]) => enabled(site, id))
-    .map(([id, name]) => ({ id, name, icon: new URL(id + '.svg', assets) }));
-  function set(site, id, value) {
+  let feedbackAvailable = true;
+  try {
+    feedbackAvailable = window.parent.document.documentElement.dataset.componentsSnapshot !== 'true';
+  } catch {
+    // Standalone and cross-origin frames receive their mode from the host when available.
+  }
+  window.addEventListener('message', (event) => {
+    if (window.parent === window || event.source !== window.parent || event.data?.type !== 'components:mode') return;
+    feedbackAvailable = !event.data.snapshot;
+    window.dispatchEvent(new Event('extra-components-change'));
+  });
+  const available = () => Object.entries(names).filter(([id]) => id !== 'feedback' || (feedbackAvailable && document.documentElement.dataset.componentsSnapshot !== 'true'));
+  const enabled = (site, id) => read(site)[id] ?? (
+    id === 'news' || (id === 'gallery' && site === 'mili-yar.saby.ws')
+  );
+  function feedbackState(site) {
+    const saved = read(site).feedback;
+    if (saved && typeof saved === 'object') return saved;
+    return { numbers: saved === true ? [1] : [] };
+  }
+  const active = (site) => available().flatMap(([id, name]) => {
+    const icon = new URL(id + '.svg', assets);
+    if (id === 'feedback') {
+      return feedbackState(site).numbers.map((number) => ({ id, number, name: number === 1 ? name : name + ' ' + number, icon }));
+    }
+    return enabled(site, id) ? [{ id, name, icon }] : [];
+  });
+  function set(site, id, value, notify = true) {
     const state = { ...read(site), [id]: value };
     try {
       localStorage.setItem(prefix + site, JSON.stringify(state));
@@ -23,17 +46,47 @@ window.ExtraComponents = (() => {
     } catch {
       fallback.set(site, state);
     }
-    window.dispatchEvent(new Event('extra-components-change'));
+    if (notify) window.dispatchEvent(new Event('extra-components-change'));
+  }
+  function addFeedback(site, createPage = true) {
+    const state = feedbackState(site);
+    const { numbers } = state;
+    let number = 1;
+    while (numbers.includes(number)) number++;
+    const widgetOnly = (state.widgetOnly ?? []).filter((value) => value !== number);
+    if (!createPage) widgetOnly.push(number);
+    set(site, 'feedback', { ...state, numbers: [...numbers, number], widgetOnly });
+    return number;
+  }
+  function remove(site, id, number) {
+    if (id !== 'feedback') {
+      set(site, id, false);
+      return;
+    }
+    const state = feedbackState(site);
+    const settings = { ...state.settings };
+    delete settings[number];
+    set(site, id, { ...state, numbers: state.numbers.filter((value) => value !== number), settings });
+  }
+  function feedbackSettings(site, number) {
+    return feedbackState(site).settings?.[number] ?? {};
+  }
+  function setFeedbackSetting(site, number, field, value) {
+    const state = feedbackState(site);
+    if (!state.numbers.includes(number)) return;
+    const settings = { ...state.settings, [number]: { ...state.settings?.[number], [field]: value } };
+    set(site, 'feedback', { ...state, settings }, false);
   }
   window.addEventListener('storage', (event) => {
     if (event.key?.startsWith(prefix)) window.dispatchEvent(new Event('extra-components-change'));
   });
   function renderRows(list, site, { tag, rowClass, iconClass, nameClass, remove }) {
     list.querySelectorAll(':scope > .extra-component-row').forEach((row) => row.remove());
-    for (const { id, name, icon: iconUrl } of active(site)) {
+    for (const { id, number, name, icon: iconUrl } of active(site)) {
       const row = document.createElement(tag);
       row.className = rowClass + ' component-group extra-component-row';
       row.dataset.extraComponent = id;
+      if (number != null) row.dataset.componentNumber = number;
       row.innerHTML = '<img alt=""><span></span><button class="component-group__remove" type="button"></button>';
       const [icon, label, button] = row.children;
       icon.className = iconClass;
@@ -41,27 +94,46 @@ window.ExtraComponents = (() => {
       label.className = nameClass;
       label.textContent = name;
       button.setAttribute('aria-label', 'Отключить компонент «' + name + '»');
-      button.addEventListener('click', () => remove(id, name));
+      button.addEventListener('click', () => remove(id, name, number));
       list.append(row);
     }
   }
   function renderChips(list, site) {
     list.querySelectorAll(':scope > .extra-component-chip').forEach((chip) => chip.remove());
-    for (const [id, name] of Object.entries(names)) {
-      if (enabled(site, id)) continue;
-      const chip = document.createElement('button');
-      chip.type = 'button';
+    const options = new Map(available());
+    const chips = [
+      ...Array.from(options).filter(([id]) => id !== 'feedback'),
+      ['reviews', 'Отзывы'],
+      ...Array.from(options).filter(([id]) => id === 'feedback'),
+      ['chatbot', 'Чат-бот'],
+    ];
+    for (const [id, name] of chips) {
+      const interactive = options.has(id);
+      if (interactive && id !== 'feedback' && enabled(site, id)) continue;
+      const chip = document.createElement(interactive ? 'button' : 'span');
       chip.className = 'chips chips--optional extra-component-chip';
-      chip.setAttribute('aria-label', 'Подключить компонент: ' + name);
       chip.innerHTML = '<span class="chips__icon"><img alt=""></span><span class="chips__caption"></span>';
       chip.querySelector('img').src = new URL(id + '.svg', assets);
       chip.lastElementChild.textContent = name;
-      chip.addEventListener('click', () => set(site, id, true));
+      if (interactive) {
+        chip.type = 'button';
+        chip.setAttribute('aria-label', 'Подключить компонент: ' + name);
+        chip.addEventListener('click', () => {
+          if (id === 'feedback') addFeedback(site);
+          else set(site, id, true);
+        });
+      } else {
+        chip.classList.add('is-readonly');
+      }
       list.append(chip);
     }
   }
   function copy(from, to) {
-    for (const id of Object.keys(names)) set(to, id, enabled(from, id));
+    for (const [id] of available()) {
+      set(to, id, id === 'feedback' ? feedbackState(from) : enabled(from, id));
+    }
   }
-  return { active, set, copy, renderRows, renderChips };
+  const feedbackPages = (site) => active(site).filter(({ id, number }) =>
+    id === 'feedback' && !feedbackState(site).widgetOnly?.includes(number));
+  return { active, addFeedback, feedbackPages, remove, copy, renderRows, renderChips, feedbackSettings, setFeedbackSetting };
 })();

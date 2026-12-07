@@ -1658,9 +1658,9 @@ html, body{
 .master__item[hidden]{ display: none; }
 [data-component-row]{ gap: 0; font-weight: 600; }
 [data-component-row] .master__name{ flex: 0 1 auto; }
-.reg-component-pages[hidden], #regDeliverySettings[hidden], #regDeliveryHours[hidden], #regDeliveryAreas[hidden]{ display: none; }
+.reg-component-pages[hidden], #regDeliverySettings[hidden], #regFeedbackSettings[hidden], #regDeliveryHours[hidden], #regDeliveryAreas[hidden]{ display: none; }
 .master--data .site-tree .reg-component-pages .site-tree__page:not([data-reg-nav]){ cursor: default; }
-#regDeliverySettings{ display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; gap: 8px; margin-top: 8px; }
+#regDeliverySettings, #regFeedbackSettings{ display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; gap: 8px; }
 #regDetail:has(> #regDeliveryAreas:not([hidden])){ padding-bottom: 0; }
 #regDeliveryAreas{ position: relative; flex: 1 1 0; min-height: 0; margin: 0; overflow: hidden; }
 #regDeliveryAreas img{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -1671,7 +1671,13 @@ html, body{
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
-.reg-delivery-card{ gap: 8px; padding: 10px var(--o-m); font-size: var(--fs-l); }
+#regFeedbackAppearance iframe{ display: block; width: 100%; border: 0; }
+#regFeedbackAppearance iframe:not([data-ready]){ visibility: hidden; }
+.reg-delivery-card{ gap: 8px; padding: 10px var(--o-m); }
+#regDeliverySettings{ margin-top: 8px; }
+.reg-feedback__label{ display: inline-flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%; }
+.reg-feedback__info.btn{ width: 16px; height: 16px; padding: 0; flex: none; }
+#regFeedbackSettings .input{ width: 100%; min-width: 0; }
 .reg-delivery-card > .rs-site__title{ margin-bottom: 0; }
 .reg-delivery-card__row{ display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-height: 24px; }
 #regDeliverySettings .reg-delivery-card__row{ max-width: 100%; }
@@ -1688,7 +1694,8 @@ html, body{
   grid-template-columns: subgrid;
   justify-items: start;
 }
-.reg-delivery-card__properties > .reg-delivery-card__row > .reg-delivery-card__muted{
+.reg-delivery-card__properties > .reg-delivery-card__row > .reg-delivery-card__muted,
+.reg-feedback__label > .reg-delivery-card__muted{
   min-width: 0;
   max-width: 100%;
   overflow: hidden;
@@ -1697,7 +1704,7 @@ html, body{
 }
 .reg-delivery-card__prepayment{ display: flex; align-items: center; gap: 8px; }
 #regDeliverySettings .reg-delivery-card__row > .switch:not(:has(> .switch__input:checked)) ~ *{ display: none; }
-#regDeliverySettings .reg-delivery-card__row > .btn--link:not(.btn--icon){
+:is(#regDeliverySettings, #regFeedbackSettings) .reg-delivery-card__row > .btn--link:not(.btn--icon){
   height: 24px;
   padding-inline: 0;
   font: inherit;
@@ -1709,12 +1716,12 @@ html, body{
 .reg-delivery-card__amount{ width: 50px; border-bottom: 1px solid var(--border-unaccented_border-color); }
 .reg-delivery-hours__times{
   display: grid;
-  grid-template-columns: max-content 65px minmax(65px, max-content) minmax(0, 1fr);
+  grid-template-columns: repeat(3, max-content) minmax(0, 1fr);
   align-items: center;
   gap: 8px 12px;
   width: 100%;
 }
-.reg-delivery-hours__column{ color: var(--c-text-secondary); font-weight: 600; }
+.reg-delivery-hours__column{ color: var(--c-text-secondary); font-weight: 600; white-space: nowrap; }
 .reg-delivery-hours__times .reg-delivery-card__amount{ width: 65px; min-height: 20px; }
 .reg-delivery-hours__hint{ font-size: var(--fs-m); }
 .reg-delivery-hours__heading{ margin-top: 12px; }
@@ -1749,6 +1756,7 @@ html, body{
 .is-params-embed #screen-3 .content{ gap: var(--o-s); padding: 0 var(--o-s) var(--o-s) 4px; }
 .is-params-embed .master--data{ width: 200px; }
 .is-params-embed #regDetail{ margin-top: 0; padding-top: 0; overflow-wrap: anywhere; }
+.is-params-embed #regDetail.is-sales-catalog{ padding-top: var(--o-s); }
 .is-params-embed :is(.rs-site__props, .comp-props){ white-space: normal; grid-auto-rows: minmax(24px, auto); }
 .is-params-embed #regSite .dom__form{ flex-wrap: wrap; }
 /* 440 px минус две кнопки по 124 px и зазоры 10 и 8 px. */
@@ -1961,7 +1969,8 @@ html, body{
 #regPageTitle .pe__name-input:not([readonly]){ field-sizing: fixed; }
 #regPageTitle > .pe__name:has(input[readonly])::after{ display: none; }
 #regSales > .rs-site__title{ margin-inline: 12px; }
-.rs-site__props{ display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px; align-items: center; justify-items: start; grid-auto-rows: minmax(24px, auto); /* строка свойства 24, между свойствами 8 */ font-size: 14px; letter-spacing: -.1974px; white-space: nowrap; }
+.rs-site__props, .reg-delivery-card, .reg-page .pe__label{ font-size: var(--fs-m); letter-spacing: -.1974px; }
+.rs-site__props{ display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px; align-items: center; justify-items: start; grid-auto-rows: minmax(24px, auto); /* строка свойства 24, между свойствами 8 */ white-space: nowrap; }
 /* Иконка сайта (Figma DBmmGUNJ5Pwg8BsFOI5Kuv 7113:110857): круг 28 с рамкой #eaeaea; 28 в строке 24 — выступает на 2 сверху и снизу.
    Ховер (Variant3): рамка #d0d0d0, белая вуаль 75% и иконка 16 #656c87 — как у миниатюры QR (../qr.css). Клик пока без действия */
 .rs-site__favicon { position: relative; display: block; width: 28px; height: 28px; margin: -2px 0; padding: 0; overflow: hidden; border: 1px solid var(--border-border-color, #eaeaea); border-radius: 28px; background: #fff; cursor: pointer; }
@@ -4168,6 +4177,55 @@ button.tpl-cat{ cursor: pointer; }
                   <footer class="reg-news__footer"><span class="reg-news__stats"><span class="reg-news__stat" role="img" aria-label="105 просмотров"><i class="icon" aria-hidden="true">&#xEAB9;</i><span aria-hidden="true">105</span></span></span></footer>
                 </article>
               </section>
+              <section class="params reg-delivery-card" id="regFeedbackAppearance" hidden>
+                <iframe title="Оформление обратной связи"></iframe>
+              </section>
+              <div id="regFeedbackSettings" hidden>
+                <section class="params reg-delivery-card" aria-label="Сделка и ответственный">
+                  <div class="reg-delivery-card__properties">
+                    <div class="reg-delivery-card__row">
+                      <span class="reg-delivery-card__muted">Создавать сделку с темой отношений</span>
+                      <button class="btn btn--link btn--style-link btn--size-m" type="button"><span class="btn__caption">Обращение</span></button>
+                    </div>
+                    <div class="reg-delivery-card__row">
+                      <span class="reg-delivery-card__muted">Ответственный</span>
+                      <button class="btn btn--link btn--style-link btn--size-m" type="button"><span class="btn__caption">Исполнитель</span></button>
+                    </div>
+                  </div>
+                </section>
+                <section class="params reg-delivery-card">
+                  <div class="reg-delivery-card__properties">
+                    <div class="reg-delivery-card__row">
+                      <label class="reg-delivery-card__muted" for="feedback-message">Сообщение после отправки данных</label>
+                      <div class="input"><div class="input__body"><div class="input__field"><input class="input__control" id="feedback-message" data-feedback-field="message" placeholder="Введите текст"></div></div></div>
+                    </div>
+                  </div>
+                </section>
+                <section class="params reg-delivery-card" aria-label="Аналитика">
+                  <div class="reg-delivery-card__properties">
+                    <div class="reg-delivery-card__row">
+                      <div class="reg-feedback__label"><label class="reg-delivery-card__muted" for="feedback-gtm">Google Tag Manager</label><button type="button" class="btn btn--link btn--style-unaccented btn--size-m btn--icon reg-feedback__info" aria-label="Справка: Google Tag Manager"><span class="btn__icon" aria-hidden="true">&#xE64B;</span></button></div>
+                      <div class="input"><div class="input__body"><div class="input__field"><input class="input__control" id="feedback-gtm" data-feedback-field="gtm" placeholder="Введите код из Google Tag Manager"></div></div></div>
+                    </div>
+                    <div class="reg-delivery-card__row">
+                      <div class="reg-feedback__label"><label class="reg-delivery-card__muted" for="feedback-metrika">Яндекс.Метрика</label><button type="button" class="btn btn--link btn--style-unaccented btn--size-m btn--icon reg-feedback__info" aria-label="Справка: Яндекс.Метрика"><span class="btn__icon" aria-hidden="true">&#xE64B;</span></button></div>
+                      <div class="input"><div class="input__body"><div class="input__field"><input class="input__control" id="feedback-metrika" data-feedback-field="metrika" placeholder="Введите номер счетчика"></div></div></div>
+                    </div>
+                    <div class="reg-delivery-card__row">
+                      <div class="reg-feedback__label"><label class="reg-delivery-card__muted" for="feedback-vk">VK Пиксель</label><button type="button" class="btn btn--link btn--style-unaccented btn--size-m btn--icon reg-feedback__info" aria-label="Справка: VK Пиксель"><span class="btn__icon" aria-hidden="true">&#xE64B;</span></button></div>
+                      <div class="input"><div class="input__body"><div class="input__field"><input class="input__control" id="feedback-vk" data-feedback-field="vk" placeholder="Введите ID пикселя VK"></div></div></div>
+                    </div>
+                  </div>
+                </section>
+                <section class="params reg-delivery-card">
+                  <div class="reg-delivery-card__properties">
+                    <div class="reg-delivery-card__row">
+                      <label class="reg-delivery-card__muted" for="feedback-data-layer">Событие успешной отправки формы в DataLayer</label>
+                      <div class="input"><div class="input__body"><div class="input__field"><input class="input__control" id="feedback-data-layer" data-feedback-field="data-layer" placeholder="Введите ID события"></div></div></div>
+                    </div>
+                  </div>
+                </section>
+              </div>
               <div class="reg-nav-component">
               <section class="params sales-settings" id="regSales" aria-labelledby="regSalesTitle">
                 <h2 class="rs-site__title" id="regSalesTitle"><span>Электронное меню</span></h2>
@@ -6296,7 +6354,7 @@ button.tpl-cat{ cursor: pointer; }
   function listPages(link, x){
     var list = PAGE_LIST[link];
     if (!list) return x.pages;
-    return list.map(function(it, i){
+    return list.filter(function(page){ return page.feedbackNumber == null; }).map(function(it, i){
       var p = x.pages.filter(function(q){ return q.name === it.name; })[0];
       if (p) return P(p.name, p.path, p.w, p.cr, p.t, it.group || undefined);
       return P(it.name, i ? '/' + PageEditor.defaultAddress(it.name) : '', 8, .6, 60 + 23 * ((i * 5 + it.name.length) % 7), it.group || undefined);
@@ -6309,7 +6367,11 @@ button.tpl-cat{ cursor: pointer; }
     return out;
   }
   function sitePages(link, x){
-    return groupOrder(compPages(link, { pages: listPages(link, x) }));
+    var pages = listPages(link, x);
+    var ordered = PAGE_LIST[link] ? pages : groupOrder(compPages(link, { pages: pages }));
+    return ordered.concat(ExtraComponents.feedbackPages(link).map(function(page){
+      return P(page.name, '/' + PageEditor.defaultAddress(page.name), 0, 0, 0);
+    }));
   }
   function compPages(link, x){
     if (!(link in COMP_OF)) return x.pages;
@@ -6750,10 +6812,15 @@ button.tpl-cat{ cursor: pointer; }
   function renderExtraComponents(){
     var site = current;
     var list = $('#regMasterComp').parentNode;
+    var selectedFeedback = list.querySelector('[data-extra-component="feedback"].master__item--selected, [data-feedback-appearance].master__item--selected')?.dataset.regNav;
+    var collapsedFeedbackPages = new Set(
+      Array.from(list.querySelectorAll('.reg-feedback-pages[data-collapsed]'), function(pages){ return pages.id; })
+    );
+    list.querySelectorAll('.reg-feedback-pages').forEach(function(pages){ pages.remove(); });
     ExtraComponents.renderRows(list, site, {
       tag: 'li', rowClass: 'master__item', iconClass: 'site-tree__expander site-tree__icon',
-      nameClass: 'master__name ml__caption', remove: function(id, name){
-        window.regExtraOffAsk(name, function(){ ExtraComponents.set(site, id, false); });
+      nameClass: 'master__name ml__caption', remove: function(id, name, number){
+        window.regExtraOffAsk(name, function(){ ExtraComponents.remove(site, id, number); });
       }
     });
     var news = $(':scope > [data-extra-component="news"]', list);
@@ -6783,16 +6850,66 @@ button.tpl-cat{ cursor: pointer; }
       gallery.after(galleryNav);
     }
     else if ($('.master__item--selected', galleryNav)) window.regNavSelect('general');
+    for (var feedback of list.querySelectorAll(':scope > [data-extra-component="feedback"]')){
+      var pages = document.createElement('li');
+      feedback.dataset.regNav = 'feedback-' + feedback.dataset.componentNumber;
+      feedback.tabIndex = 0;
+      feedback.setAttribute('role', 'button');
+      feedback.setAttribute('aria-controls', 'regFeedbackSettings');
+      feedback.setAttribute('aria-pressed', 'false');
+      pages.id = 'regFeedbackPages-' + feedback.dataset.componentNumber;
+      pages.className = 'reg-component-pages reg-feedback-pages';
+      pages.hidden = collapsedFeedbackPages.has(pages.id);
+      pages.toggleAttribute('data-collapsed', pages.hidden);
+      pages.innerHTML = '<ul class="site-tree__pages">' +
+        '<li class="master__item site-tree__page" role="button" tabindex="0" aria-pressed="false" aria-controls="regFeedbackAppearance" data-feedback-appearance="' + feedback.dataset.componentNumber + '" data-reg-nav="' + feedback.dataset.regNav + '-appearance"><span class="master__name">Оформление</span></li>' +
+        '<li class="master__item site-tree__page"><span class="master__name">Обращения</span></li></ul>';
+      var name = $('.master__name', feedback).textContent;
+      pages.firstElementChild.setAttribute('aria-label', name);
+      var toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'site-tree__expander';
+      toggle.setAttribute('aria-controls', pages.id);
+      toggle.setAttribute('aria-expanded', String(!pages.hidden));
+      toggle.setAttribute('aria-label', name);
+      var icon = $('.site-tree__icon', feedback);
+      icon.classList.remove('site-tree__expander');
+      toggle.append(icon);
+      feedback.prepend(toggle);
+      feedback.after(pages);
+    }
+    if (selectedFeedback) {
+      var detail = $('#regDetail');
+      var scrollTop = detail.scrollTop;
+      window.regNavSelect(list.querySelector('[data-reg-nav="' + selectedFeedback + '"]') ? selectedFeedback : 'general');
+      if (selectedFeedback.endsWith('-appearance')) detail.scrollTop = scrollTop;
+    }
     var addable = $('#regAddable');
     ExtraComponents.renderChips($('.addable__list', addable), site);
     addable.hidden = !addable.querySelector('button:not([hidden])');
   }
-  window.addEventListener('extra-components-change', renderExtraComponents);
+  window.addEventListener('extra-components-change', function(){
+    if (MODELS[current]) {
+      var before = MODELS[current].pages.map(function(page){ return page.name; });
+      rebuild(current);
+      var after = MODELS[current].pages.map(function(page){ return page.name; });
+      if (JSON.stringify(before) !== JSON.stringify(after) && !paramsEmbedded) {
+        apply(true, true, selectedProperties ? 'page-' + parameterPages.indexOf(selectedProperties) : 'general');
+        return;
+      }
+    }
+    renderExtraComponents();
+    if (paramsEmbedded) renderParameterList(null, 'general');
+  });
   function renderParameterList(model, selection){
     var list = $('#regSitePages');
     var selectedPage = selectedProperties?.key;
     var entries = [];
-    var pages = paramsEmbedded && PAGE_LIST[current] ? PAGE_LIST[current].map(function(page){
+    var pages = paramsEmbedded && PAGE_LIST[current] ? PAGE_LIST[current].filter(function(page){
+      return page.feedbackNumber == null;
+    }).concat(ExtraComponents.feedbackPages(current).map(function(page){
+      return PAGE_LIST[current].find(function(item){ return item.feedbackNumber === page.number; }) || page;
+    })).map(function(page){
       return Object.assign({ link: current + '/' }, page);
     }) : model ? model.pages : $$('#screen-2 .pagecard').map(function(card){
       return { name: $('.pagecard__title', card).firstChild.textContent.trim(), link: $('.pagecard__link', card).textContent };
@@ -6911,6 +7028,28 @@ button.tpl-cat{ cursor: pointer; }
     if (componentId) window.regCompShow(componentId);
     component.hidden = !componentId;
     $('#regDeliverySettings').hidden = componentId !== 'delivery';
+    var appearance = $('#regFeedbackAppearance');
+    appearance.hidden = !row.dataset.feedbackAppearance;
+    if (!appearance.hidden) {
+      var appearanceFrame = $('iframe', appearance);
+      var appearanceUrl = '../index.html?' + new URLSearchParams({
+        feedbackSite: current, feedbackNumber: row.dataset.feedbackAppearance
+      });
+      if (appearanceFrame.getAttribute('src') !== appearanceUrl) {
+        appearanceFrame.removeAttribute('data-ready');
+        appearanceFrame.src = appearanceUrl;
+      }
+    }
+    var feedbackPanel = $('#regFeedbackSettings');
+    var feedbackNumber = row.dataset.extraComponent === 'feedback' ? row.dataset.componentNumber : null;
+    feedbackPanel.hidden = !feedbackNumber;
+    if (feedbackNumber) {
+      feedbackPanel.dataset.componentNumber = feedbackNumber;
+      var settings = ExtraComponents.feedbackSettings(current, feedbackNumber);
+      feedbackPanel.querySelectorAll('[data-feedback-field]').forEach(function(input){
+        input.value = settings[input.dataset.feedbackField] ?? '';
+      });
+    }
     $('#regDeliveryHours').hidden = key !== 'delivery-hours';
     $('#regDeliveryAreas').hidden = key !== 'delivery-areas';
     $('#regSalesPicker').hidden = true;
@@ -6944,6 +7083,10 @@ button.tpl-cat{ cursor: pointer; }
     descriptionVisible(values.seoDescription != null);
     showSeo(selectedProperties.values.seo != null);
   };
+  $('#regFeedbackSettings').addEventListener('change', function(event){
+    var field = event.target.dataset.feedbackField;
+    if (field) ExtraComponents.setFeedbackSetting(current, Number(this.dataset.componentNumber), field, event.target.value);
+  });
   function setProperty(key, value){
     selectedProperties.values[key] = selectedProperties.edits[key] = value;
     if (key === 'addr') selectedProperties.usesDefaultAddress = false;

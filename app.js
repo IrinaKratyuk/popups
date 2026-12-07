@@ -18,6 +18,37 @@
   let scenSyncing = false; // панель догоняет открытую страницу, сцену не трогаем
   let tplOpening = false; // открывается просмотр шаблона: смена сценария его не снимает (см. tplOpen)
   // disabled — сценарий пока не сделан
+  const componentScenarioPrefix = 'components:';
+  const mainScenarios = [
+    { id: 'sites', title: 'Реестр сайтов' },
+    { id: 'catalog-setup', title: 'В конструкторе' },
+  ];
+  const hiddenScenarios = [
+    { id: 'catalog-add', title: 'Добавление виджета', hidden: true },
+    { id: 'window-create', title: 'Создание окна с товаром' },
+    { id: 'window-setup', title: 'Настройки окна', disabled: true, hidden: true },
+    { id: 'window-switch', title: 'Переключение страница-окно', disabled: true, hidden: true },
+    // Состояния новой страницы: вариант — режим открытия
+    { id: 'new', title: 'Новая страница', variants: [
+      { id: 'page', title: 'На странице' },
+      { id: 'window', title: 'В окне' },
+      { id: 'both', title: 'Страница и окно' },
+    ] },
+    { id: 'window-link', title: 'Связь кнопки с окном' },
+    { id: 'ext-add', title: 'Добавление внешнего виджета' },
+    // Состояния после добавления: вариант — где стоит виджет
+    { id: 'ext-added', title: 'Виджет добавлен', variants: [
+      { id: 'float', title: 'Плавающая кнопка' },
+      { id: 'section', title: 'В секции' },
+    ] },
+    // Открытая страница «Обратная связь»: вариант — режим открытия, как у новой страницы
+    { id: 'ext-page', title: 'Обратная связь', variants: [
+      { id: 'page', title: 'На странице' },
+      { id: 'window', title: 'В окне' },
+      { id: 'both', title: 'Страница и окно' },
+    ] },
+    { id: 'ext-link', title: 'Связь кнопки с окном' },
+  ];
   const frame = DemoFrame.mount({
     stage,
     head: { title: '' }, // шапка без названия
@@ -27,44 +58,17 @@
     ],
     device: 'monitor',
     scenarios: [
-      { group: 'Компоненты', items: [
-        { id: 'catalog-add', title: 'Добавление виджета', hidden: true }, // пока скрыт
-        { id: 'sites', title: 'Реестр сайтов' }, // старт; отдельный прототип во фрейме, см. regShow
-        { id: 'catalog-setup', title: 'В конструкторе' },
-      ] },
+      { group: 'Обратная связь', items: mainScenarios },
+      { group: 'Скрытые сценарии', items: hiddenScenarios },
     ],
-    // Окна и внешние виджеты пока внизу панели
     bottomScenarios: [
-      { group: 'Работа с окнами/страницами', items: [
-        { id: 'window-create', title: 'Создание окна с товаром' },
-        { id: 'window-setup', title: 'Настройки окна', disabled: true, hidden: true },
-        { id: 'window-switch', title: 'Переключение страница-окно', disabled: true, hidden: true },
-        // Состояния новой страницы: вариант — режим открытия
-        { id: 'new', title: 'Новая страница', variants: [
-          { id: 'page', title: 'На странице' },
-          { id: 'window', title: 'В окне' },
-          { id: 'both', title: 'Страница и окно' },
-        ] },
-        { id: 'window-link', title: 'Связь кнопки с окном' },
-      ] },
-      { group: 'Внешние виджеты', items: [
-        { id: 'ext-add', title: 'Добавление внешнего виджета' },
-        // Состояния после добавления: вариант — где стоит виджет
-        { id: 'ext-added', title: 'Виджет добавлен', variants: [
-          { id: 'float', title: 'Плавающая кнопка' },
-          { id: 'section', title: 'В секции' },
-        ] },
-        // Открытая страница «Обратная связь»: вариант — режим открытия, как у новой страницы
-        { id: 'ext-page', title: 'Обратная связь', variants: [
-          { id: 'page', title: 'На странице' },
-          { id: 'window', title: 'В окне' },
-          { id: 'both', title: 'Страница и окно' },
-        ] },
-        { id: 'ext-link', title: 'Связь кнопки с окном' },
-      ] },
+      { group: 'Компоненты [11.26]', items: mainScenarios.map((item) => ({
+        ...item, id: componentScenarioPrefix + item.id,
+      })) },
     ],
     links: [
       { title: 'Сайты - Васильева Елена', href: 'https://axure.tensor.ru/sabycrm-inter/%D1%81%D0%B0%D0%B9%D1%82%D1%8B.html' },
+      { title: 'Корзина - Терещенкова Яна', href: 'https://axure.tensor.ru/project-time8/%D0%B2%D0%B8%D0%B4%D0%B6%D0%B5%D1%82_%D0%BA%D0%BE%D1%80%D0%B7%D0%B8%D0%BD%D0%B0_%D0%B2_%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D0%BE%D1%80%D0%B5.html#page_adress=http%3A%2F%2Faxure.tensor.ru%2Fproject-time8%2F%25D1%2580%25D0%25B0%25D1%2581%25D0%25BF%25D0%25B8%25D1%2581%25D0%25B0%25D0%25BD%25D0%25B8%25D0%25B5_%25D1%2581%25D0%25BF%25D0%25B8%25D1%2581%25D0%25BE%25D0%25BA.html&CSUM=1' },
     ],
     team: [
       { label: 'Design', name: 'Смирнова Мария', links: [
@@ -77,6 +81,18 @@
     value: { scenario: 'sites' }, // старт — «Реестр сайтов»; конструктор под ним собирается по data-scenario (catalog-setup), см. scenApply внизу
     onScale: (s) => { scale = s; },
     onChange: ({ scenario, variant }) => {
+      const snapshot = scenario.startsWith(componentScenarioPrefix);
+      if (snapshot) scenario = scenario.slice(componentScenarioPrefix.length);
+      const root = document.documentElement;
+      if ((root.dataset.componentsSnapshot === 'true') !== snapshot &&
+          (snapshot || mainScenarios.some((item) => item.id === scenario))) {
+        root.dataset.componentsSnapshot = String(snapshot);
+        window.dispatchEvent(new Event('extra-components-change'));
+        for (const id of ['reg', 'rsParamsFrame']) {
+          const iframe = document.getElementById(id);
+          iframe.contentWindow?.postMessage({ type: 'components:mode', snapshot }, '*');
+        }
+      }
       if (!tplOpening) tplClose(); // любой другой сценарий снимает шаблон
       stage.dataset.scenario = scenario;
       stage.dataset.variant = variant ?? '';
@@ -87,19 +103,26 @@
     },
   });
 
-  // Панель сценариев: demo-frame даёт один уровень групп, разделы «Работа с окнами» и «Внешние виджеты» со сворачиванием,
-  // заголовок первой группы убираем.
+  function selectScenario(scenario, variant) {
+    const inComponents = document.documentElement.dataset.componentsSnapshot === 'true';
+    const grouped = mainScenarios.some((item) => item.id === scenario);
+    frame.select(inComponents && grouped ? componentScenarioPrefix + scenario : scenario, variant);
+  }
+
+  // Используем переключатели DemoFrame внутри сворачиваемых разделов.
   const scenGroups = [...frame.panel.querySelectorAll('.df-card--scen .df-group')];
 
   // Раздел по умолчанию свёрнут
   function scenSection(title, nodes) {
     const head = el('button', 'pop-sec__head', `<span>${title}</span><span class="ico pop-sec__arrow">&#xE9C2;</span>`);
     head.type = 'button';
+    head.setAttribute('aria-expanded', 'false');
     const body = el('div', 'pop-sec__body');
     body.hidden = true;
     body.append(...nodes);
     head.addEventListener('click', () => {
       body.hidden = !body.hidden;
+      head.setAttribute('aria-expanded', String(!body.hidden));
       head.querySelector('.pop-sec__arrow').innerHTML = body.hidden ? '&#xE9C2;' : '&#xE9AA;';
     });
     const section = el('div', 'pop-sec');
@@ -107,26 +130,35 @@
     return section;
   }
 
-  for (const g of scenGroups) g.classList.add('pop-sub');
-  // «Работа с окнами» и «Внешние виджеты» — сворачиваемые разделы на своих местах; заголовок группы становится заголовком раздела
-  for (const g of scenGroups.filter((g) => g.closest('.df-card--bottom'))) {
-    const options = g.nextElementSibling;
-    const section = scenSection(g.textContent.trim(), [options]);
-    g.replaceWith(section);
+  for (const group of scenGroups) {
+    const options = group.nextElementSibling;
+    if (group.textContent.trim() === 'Скрытые сценарии') {
+      const hidden = el('div');
+      hidden.hidden = true;
+      hidden.append(options);
+      group.replaceWith(hidden);
+      continue;
+    }
+    const section = scenSection(group.textContent.trim(), [options]);
+    if (!group.closest('.df-card--bottom')) section.querySelector('.pop-sec__head').click();
+    group.replaceWith(section);
   }
-  scenGroups[0].remove(); // у первой группы («Компоненты») заголовка нет: сценарии идут сразу
 
   // «Реестр сайтов» — прототип mariesmi.github.io/sites во фрейме поверх конструктора: стили и переходы у него свои.
   // Грузится при первом открытии. После загрузки страницы сценарий начинается со стартового экрана реестра;
   // выход из конструктора (галочка, крестик) — на ту же карточку, вкладка «Страницы» (regToCard);
   // повторное открытие из панели сценариев — со стартового экрана.
+  let regInitial = true;
   let regToCard = false;
   let regState = null; // «Параметры сайта» конструктора при выходе на карточку (regParams): реестр показывает то же
   let regPublish = null; // «Опубликовать» в окне шаблона: { link, title, tpl, kind } — карточка нового сайта на «Параметрах»
   let tplSite = null; // адрес сайта из шаблона, открытого «Оформлением» его карточки: выход — на эту карточку
   function regShow(on) {
     const reg = $('#reg');
-    const card = regToCard;
+    const initial = on && regInitial;
+    if (initial) regInitial = false;
+    const card = initial || regToCard;
+    const cardScreen = initial ? 'screen-3' : 'screen-2';
     regToCard = false;
     const site = regPublish;
     regPublish = null;
@@ -143,9 +175,9 @@
     const openSite = (screen) => reg.contentWindow.postMessage({ type: 'reg:open-site', screen, site: site2, params }, '*');
     if (on && !reg.src) {
       // сразу на нужном экране, без мелькания стартового; панель «Шаблоны» закрыта
-      reg.src = reg.dataset.src + (card ? '#/screen-2' : '#/screen-1');
-      if (card) reg.addEventListener('load', () => openSite('screen-2'), { once: true });
-    } else if (on && card) openSite('screen-2');
+      reg.src = reg.dataset.src + (card ? '#/' + cardScreen : '#/screen-1');
+      if (card) reg.addEventListener('load', () => openSite(cardScreen), { once: true });
+    } else if (on && card) openSite(cardScreen);
     // стартовый экран без панели «Шаблоны» — сообщением: у файла (file://) фрейм чужой, его location.hash отсюда не задать
     else if (on) reg.contentWindow.postMessage({ type: 'reg:home' }, '*');
     reg.hidden = !on;
@@ -162,7 +194,7 @@
       restoreComponents(e.data.components);
       PersonalDocuments.setSite(extraComponentSite(), e.data.documents);
     } else if (e.data?.type === 'reg:open-constructor') {
-      frame.select('catalog-setup');
+      selectScenario('catalog-setup');
       restoreComponents(e.data.components);
       PersonalDocuments.setSite(extraComponentSite(), e.data.documents);
     }
@@ -181,7 +213,7 @@
       if (save) regState = regParams(false);
     }
     tplSite = null;
-    frame.select('sites');
+    selectScenario('sites');
   });
   /* «Параметры сайта» конструктора для карточки в реестре: домен (не подключён — сайт не опубликован), точки продаж
      с прайсами и страницы каталога и товара. publish — «Опубликовать»: домен подключается */
@@ -194,7 +226,7 @@
     const pages = {};
     for (const kind of Object.keys(pagePicks)) pages[kind] = lsPage(pagePicks[kind])?.name ?? null;
     // список страниц — набор и порядок как в левой панели: свои страницы сайта, потом группы компонентов
-    const list = lsOrdered().map((p) => ({ id: p.id, name: p.name, group: lsGroupOf(p) ?? null, addr: p.addr, access: p.access, noindex: p.noindex, mode: p.mode, seo: p.seo, seoDescription: p.seoDescription }));
+    const list = lsOrdered().map((p) => ({ id: p.id, name: p.name, group: lsGroupOf(p) ?? null, feedbackNumber: p.feedbackComponent?.number, addr: p.addr, access: p.access, noindex: p.noindex, mode: p.mode, seo: p.seo, seoDescription: p.seoDescription }));
     const components = Object.keys(COMP).filter((id) => compOn.has(id)).map((id) => ({
       id,
       points: exportPoints(id),
@@ -208,7 +240,8 @@
   function stageRect(node) {
     const s = stage.getBoundingClientRect();
     const r = node.getBoundingClientRect();
-    return { left: (r.left - s.left) / scale, top: (r.top - s.top) / scale, width: r.width / scale, height: r.height / scale };
+    const stageScale = stage.classList.contains('feedback-embed-stage') ? 1 : scale;
+    return { left: (r.left - s.left) / stageScale, top: (r.top - s.top) / stageScale, width: r.width / stageScale, height: r.height / stageScale };
   }
 
   // Окна настроек (.pe) перетаскиваются за шапку и не выходят за края сцены. Следующее открытие ставит окно на обычное место.
@@ -508,10 +541,14 @@
     renderExtraComponentChips();
   }
   const extraComponentSite = () => tplSite || (stage.classList.contains('is-tpl') ? 'draft:' + stage.dataset.tpl : 'mili-yar.saby.ws');
-  function removeExtraComponent(id, name) {
+  function removeExtraComponent(id, name, number, beforeRemove) {
     const site = extraComponentSite();
     confirmAsk({ message: `Отключить компонент «${name}»?`, answers: [['yes', 'Да', true], ['cancel', 'Отмена']] },
-      (answer) => { if (answer === 'yes') ExtraComponents.set(site, id, false); });
+      (answer) => {
+        if (answer !== 'yes') return;
+        beforeRemove?.();
+        ExtraComponents.remove(site, id, number);
+      });
   }
   function renderExtraComponentChips() {
     const site = extraComponentSite();
@@ -520,7 +557,7 @@
   }
   function renderExtraComponentGroups() {
     const groups = $('#compGroups');
-    const extraGroups = ExtraComponents.active(extraComponentSite()).map(({ id, name, icon }) => {
+    const extraGroups = ExtraComponents.active(extraComponentSite()).map(({ id, number, name, icon }) => {
       const group = el('section', 'sales-settings comp-group extra-component-group',
         '<div class="sales-settings__head"><div>' +
         '<img class="sales-settings__icon" width="24" height="24" alt="">' +
@@ -532,7 +569,7 @@
       group.querySelector('.sales-settings__comp').textContent = name;
       const remove = group.querySelector('button');
       remove.setAttribute('aria-label', `Отключить компонент «${name}»`);
-      remove.addEventListener('click', () => removeExtraComponent(id, name));
+      remove.addEventListener('click', () => removeExtraComponent(id, name, number));
       return group;
     });
     for (const [id, block] of componentBlocks) {
@@ -548,6 +585,8 @@
   function renderExtraComponents() {
     renderExtraComponentChips();
     renderExtraComponentGroups();
+    if (lsSyncFeedbackPages()) lsRender();
+    renderLinkedFeedback(lsPage(lsActive));
   }
   window.addEventListener('extra-components-change', renderExtraComponents);
   const salesCopy = (rows) => rows.map((row) => ({ ...row, prices: row.prices?.slice() }));
@@ -1031,7 +1070,7 @@
   const rsVisible = (sel) => [...rsShopPanel.querySelectorAll(sel)].filter((e) => e.offsetParent !== null).length;
   function rsGroupsCount() {
     const n = { containers: rsVisible('.rs-cell'), basic: rsVisible('.rs-item:not(.rs-item--empty)'), ext: rsVisible('#rsWidgets .rs-w'), outer: rsVisible('#rsOuter .rs-w') };
-    n.all = n.containers + n.basic + (stage.dataset.scenario.startsWith('ext-') ? n.outer : n.ext);
+    n.all = n.containers + n.basic + n.outer + n.ext;
     for (const li of $('#rsGroups').children) li.querySelector('.ml__count').textContent = n[li.dataset.shopGroup];
   }
   rsShopExpand.addEventListener('click', () => {
@@ -1065,10 +1104,19 @@
   };
   const extPicker = $('#extPicker');
   const extPlace = $('#extPlace');
+  const extPickerList = $('#extPickerList');
+  const previewWidth = 424;
+  const previewResize = new ResizeObserver((entries) => {
+    for (const { target, contentRect } of entries) {
+      if (!contentRect.width) continue;
+      $('.site-feedback', target).style.zoom = Math.min(1, contentRect.width / previewWidth);
+    }
+  });
   const extPlaceCard = $('#extPlaceCard');
   // Расположение на сайте — тот же компонент, что «Способ отображения»: своя подпись и свой список
   const extPlaceMode = openModeFill(extPlace, [], { title: 'Расположение на сайте', options: [['float', 'Плавающее'], ['section', 'В теле страницы']] });
   function extPickerOpen(preview) {
+    extPicker.classList.remove('ext-win--components');
     const img = preview.dataset.widget;
     $('#extPickerTitle').textContent = $('.rs-w__name', preview.closest('.rs-w')).textContent;
     $('#extPickerList').innerHTML = EXT_VARIANTS[img].map(([name, desc], i) =>
@@ -1081,6 +1129,7 @@
     extPinSync();
   }
   function extPickerClose() {
+    previewResize.disconnect();
     extPicker.hidden = true;
     extPlace.hidden = true;
     extPlaceMode.close();
@@ -1104,12 +1153,41 @@
   }
   $('#rsOuter').addEventListener('click', (e) => {
     const preview = e.target.closest('[data-widget="feedback"]');
-    if (!preview || !extOnMenu()) return;
-    extPickerOpen(preview);
+    if (!preview) return;
+    if (stage.dataset.scenario.startsWith('ext-')) {
+      if (extOnMenu()) extPickerOpen(preview);
+      return;
+    }
+    const site = extraComponentSite();
+    const components = ExtraComponents.active(site).filter(({ id }) => id === 'feedback');
+    if (components.length < 2) {
+      insertFeedback(components[0]?.number ?? ExtraComponents.addFeedback(site, false));
+      return;
+    }
+    extPicker.classList.add('ext-win--components');
+    $('#extPickerTitle').textContent = 'Компоненты';
+    extPickerList.style.setProperty('--preview-columns', Math.min(components.length, 3));
+    previewResize.disconnect();
+    extPickerList.replaceChildren(...components.map(({ name, number }) => {
+      const card = el('button', 'ext-card');
+      card.type = 'button';
+      card.dataset.feedbackNumber = number;
+      const title = el('span', 'ext-card__name');
+      title.textContent = name;
+      const form = el('div', 'site-feedback ext-card__pv');
+      form.inert = true;
+      form.append($('#siteFeedbackForm').content.cloneNode(true));
+      paintLinkedFeedback(form, { site, number });
+      card.append(title, form);
+      previewResize.observe(card);
+      return card;
+    }));
+    extPicker.hidden = false;
   });
   $('#extPickerList').addEventListener('click', (e) => {
     const card = e.target.closest('.ext-card');
-    if (card) extPlaceOpen(card);
+    if (card?.dataset.feedbackNumber) insertFeedback(Number(card.dataset.feedbackNumber));
+    else if (card) extPlaceOpen(card);
   });
   extPlaceCard.addEventListener('click', () => {
     extPlace.hidden = true;
@@ -1121,7 +1199,7 @@
     btnSetClose();
     siteClearSelection();
     extPickerClose();
-    if (place === 'section') frame.select('ext-added', 'section');
+    if (place === 'section') selectScenario('ext-added', 'section');
     else {
       siteFloatAdd();
       scenSet('ext-added', 'float');
@@ -1171,6 +1249,48 @@
   const siteProduct = $('#siteProduct');
   const siteExt = $('#siteExt');
   const siteExtWidget = $('#siteExtWidget');
+  const siteExtAnchor = document.createComment('Секция обратной связи');
+  siteExt.before(siteExtAnchor);
+
+  function paintLinkedFeedback(form, { site, number }) {
+    const appearance = ExtraComponents.feedbackSettings(site, number).appearance ?? FB_DEFAULTS();
+    fbPaintVars(form, appearance.colors);
+    fbPaintForm(form, appearance);
+  }
+
+  function renderLinkedFeedback(page) {
+    const binding = page?.feedbackWidget;
+    const linked = binding?.site === extraComponentSite() &&
+      ExtraComponents.active(binding.site).some(({ id, number }) => id === 'feedback' && number === binding.number);
+    siteExt.classList.toggle('site-ext--linked', !!linked);
+    const form = $('.site-feedback', siteExtWidget);
+    const catalogCell = $('.site-empty', siteSection);
+    const emptyCell = siteMain.hidden ? siteBlankCell : catalogCell;
+    const emptySection = linked && !emptyCell.hidden && emptyCell.parentElement.offsetParent !== null;
+    siteExt.classList.toggle('site-ext--reused', !!emptySection);
+    if (emptySection) emptyCell.after(siteExtWidget);
+    else siteExt.prepend(siteExtWidget);
+    if (linked) {
+      if (siteMain.hidden) siteBlankSection.after(siteExt);
+      else siteExtAnchor.after(siteExt);
+      paintLinkedFeedback(form, binding);
+    } else {
+      siteExtAnchor.after(siteExt);
+      fbPaintVars(form, FB_DEFAULTS().colors);
+      fbPaintForm(form, fbSaved);
+    }
+  }
+
+  function insertFeedback(number) {
+    const page = lsPage(lsActive);
+    if (!page) return;
+    page.feedbackWidget = { site: extraComponentSite(), number };
+    extPickerClose();
+    renderLinkedFeedback(page);
+    siteClearSelection();
+    siteExtWidget.classList.add('is-active');
+    siteExtWidget.scrollIntoView({ block: 'nearest' });
+  }
 
   const footerStacks = [...siteContent.querySelectorAll('.site-footer__terms')];
   const footerLinkSettings = $('#footerLinkSettings');
@@ -1623,6 +1743,7 @@
       $('[data-sec-cmd="delete"]', siteBlankSection).hidden = !!page.menu;
     }
     siteSelectWindow(false);
+    renderLinkedFeedback(page);
     extPinSync();
   }
 
@@ -1633,7 +1754,7 @@
   }
   // Обратная связь добавлена — в магазине её больше нет, на всех страницах; удаление возвращает к сценарию добавления и в магазин
   function shopFeedbackSync() {
-    shopFeedback.hidden = stage.dataset.scenario !== 'ext-add';
+    shopFeedback.hidden = stage.dataset.scenario.startsWith('ext-') && stage.dataset.scenario !== 'ext-add';
   }
   // Демоданные виджетов страниц компонентов: макетов пока нет, вид — в стиле сайта «Мили». Покупатель, адреса и заказы вымышленные
   const CW_IMG = 'assets/img/site/catalog/';
@@ -1768,7 +1889,17 @@
   function siteProductRender(on) {
     siteProduct.hidden = !on;
     siteProduct.classList.toggle('site-product--feedback', !!wsPage.feedback);
+    siteProduct.classList.toggle('site-product--feedback-page', !!wsPage.feedbackComponent);
     siteProduct.classList.toggle('site-product--comp', !!wsPage.compWidget); // виджет страницы компонента (вход, профиль, заказы)
+    if (wsPage.feedbackComponent) {
+      const { site, number } = wsPage.feedbackComponent;
+      const appearance = ExtraComponents.feedbackSettings(site, number).appearance ?? FB_DEFAULTS();
+      fbPaintVars(siteProduct, appearance.colors);
+      fbPaintForm($('.site-feedback', siteProduct), appearance);
+    } else {
+      fbPaintVars(siteProduct, FB_DEFAULTS().colors);
+      fbPaintForm($('.site-feedback', siteProduct), fbSaved);
+    }
     if (wsPage.compWidget) {
       $('.site-compw__name', siteProduct).textContent = wsPage.compWidget;
       $('.site-compw__body', siteProduct).innerHTML = COMP_DEMO[wsPage.compWidget] ?? '';
@@ -1779,7 +1910,7 @@
     siteBlankCell.hidden = on;
     siteBlankSection.classList.toggle('has-widget', on);
     // Страница пришла с компонентом — её основной виджет (карточка товара/блюда) удалить нельзя: нет «Удалить» ни у виджета, ни у его секции
-    const locked = on && !!(wsPage.comp || wsPage.key); // key — ключевой виджет собранного сайта («В конструкторе»)
+    const locked = on && !!(wsPage.comp || wsPage.key || wsPage.feedbackComponent); // key — ключевой виджет собранного сайта («В конструкторе»)
     $('#siteProductDelete').hidden = locked;
     $('[data-sec-cmd="delete"]', siteBlankSection).hidden = locked;
     siteProduct.classList.remove('is-active');
@@ -1833,14 +1964,14 @@
     if (wsRoot.hidden && secRoot.hidden && !e.target.closest('#bgWin')) { // пока открыты настройки или окно «Фон», выделение остаётся
       const inSection = !!e.target.closest('#siteBlankSection');
       const inProduct = !!e.target.closest('#siteProduct');
-      siteBlankSection.classList.toggle('is-active', inSection && !inProduct && !e.target.closest('#siteCatalog')); // каталог в окне выделяется сам
+      siteBlankSection.classList.toggle('is-active', inSection && !inProduct && !e.target.closest('#siteCatalog, #siteExtWidget')); // каталог в окне выделяется сам
       siteProduct.classList.toggle('is-active', inProduct);
       const inExt = !!e.target.closest('#siteExt');
       const inExtWidget = !!e.target.closest('#siteExtWidget');
       siteExt.classList.toggle('is-active', inExt && !inExtWidget);
       siteExtWidget.classList.toggle('is-active', inExtWidget);
       // Секция каталога и секция с кнопкой выделяются кликом мимо своего виджета, как остальные секции
-      siteSection.classList.toggle('is-active', !!e.target.closest('#siteSection') && !e.target.closest('#siteCatalog'));
+      siteSection.classList.toggle('is-active', !!e.target.closest('#siteSection') && !e.target.closest('#siteCatalog, #siteExtWidget'));
       const inLink = !!e.target.closest('#siteLink');
       const inLinkWidget = !!e.target.closest('#siteLinkWidget');
       siteLink.classList.toggle('is-active', inLink && !inLinkWidget);
@@ -1916,11 +2047,18 @@
     fbScenarioReset();
   });
   $('[data-btn-cmd="delete"]', siteLinkWidget).addEventListener('click', () => {
-    if (stage.dataset.scenario.startsWith('ext-')) frame.select('ext-add');
+    if (stage.dataset.scenario.startsWith('ext-')) selectScenario('ext-add');
   });
   function siteRemoveExt() {
+    const page = lsPage(lsActive);
+    if (page?.feedbackWidget) {
+      delete page.feedbackWidget;
+      siteClearSelection();
+      renderLinkedFeedback(page);
+      return;
+    }
     siteExt.classList.remove('is-active');
-    frame.select('ext-add');
+    selectScenario('ext-add');
   }
   $('#siteExtDelete').addEventListener('click', siteRemoveExt);
   // «Удалить» в тулбаре секции удаляет и виджет внутри неё; секция с формой существует только вместе с формой
@@ -1930,7 +2068,7 @@
   // «Назад» поднимает на уровень секции
   $('#siteExtBack').addEventListener('click', () => {
     siteExtWidget.classList.remove('is-active');
-    siteExt.classList.add('is-active');
+    siteExtWidget.parentElement.classList.add('is-active');
   });
   // Сценарии внешних виджетов открываются на конце каталога
   function siteScrollEnd() {
@@ -2021,7 +2159,8 @@
       return;
     }
     const r = stageRect(btnSetHost?.anchor ?? siteLinkWidget);
-    btnSet.style.left = Math.round(r.left - btnSet.offsetWidth - 12) + 'px';
+    const left = r.left - btnSet.offsetWidth - 12;
+    btnSet.style.left = Math.round(fbEmbedded ? Math.max(0, left) : left) + 'px';
     btnSet.style.top = Math.round(Math.min(r.top, stage.offsetHeight - btnSet.offsetHeight - 8)) + 'px';
   }
   // Выбранная страница (Figma 2355:71525): «Открыть | страница», под ней режим, а у окна ещё редактор положения
@@ -2189,9 +2328,14 @@
   const fbPanel = $('#fbPanel');
   const fbForm = $('#fbForm');
   const fbTitle = $('#fbTitle');
+  const fbParams = new URLSearchParams(location.search);
+  const fbEmbedSite = fbParams.get('feedbackSite');
+  const fbEmbedNumber = Number(fbParams.get('feedbackNumber'));
+  const fbEmbedded = !!fbEmbedSite && fbEmbedNumber > 0 && window.parent !== window;
+  let fbComponent = null;
   let fbSaved = FB_DEFAULTS();
   let fbDraft = null;
-  let fbEditor = null;
+  let fbColorPicker = null;
 
   const fbClone = (data) => ({ ...data, colors: { ...data.colors }, fields: { ...data.fields } });
   // Цвета — переменными на сцене и на панели: исходный цвет переменную убирает, форма остаётся такой, как в общих стилях
@@ -2208,7 +2352,7 @@
   }
   function fbPaintSite() {
     fbPaintVars(stage, fbSaved.colors);
-    for (const form of document.querySelectorAll('.site-feedback')) if (form !== fbForm) fbPaintForm(form, fbSaved);
+    for (const form of document.querySelectorAll('.site-feedback')) if (form !== fbForm && !form.closest('.ext-win, .site-ext--linked, .site-empty + #siteExtWidget')) fbPaintForm(form, fbSaved);
     siteFloat.dataset.col = fbSaved.cell % 3;
     siteFloat.dataset.row = Math.floor(fbSaved.cell / 3);
     siteFloat.classList.toggle('site-float--window', fbSaved.kind === 'window');
@@ -2217,10 +2361,12 @@
   }
   function fbRender() {
     fbPaintVars(fbPanel, fbDraft.colors);
+    fbPanel.querySelectorAll('.fbp__color [data-pe-color]').forEach((swatch) => {
+      const key = swatch.closest('[data-pe-row]').dataset.peRow;
+      swatch.style.setProperty('--pe-color', fbDraft.colors[key]);
+    });
     fbPaintForm(fbForm, fbDraft);
-    if (fbTitle.value !== fbDraft.title) fbTitle.value = fbDraft.title;
     fbPanel.querySelectorAll('[data-fb-chip]').forEach((chip) => {
-      chip.classList.toggle('is-on', fbDraft.fields[chip.dataset.fbChip]);
       chip.setAttribute('aria-pressed', fbDraft.fields[chip.dataset.fbChip]);
     });
     fbPanel.querySelectorAll('[data-fb-cell]').forEach((cell) => {
@@ -2238,37 +2384,59 @@
   }
   function fbClose() {
     if (btnSetHost) btnSetClose();
-    fbEditor?.destroy();
-    fbEditor = null;
+    fbColorPicker?.close();
+    fbColorPicker = null;
     fbDraft = null;
     fbScrim.hidden = true;
   }
-  function fbOpen() {
+  function fbStore() {
+    if (!fbComponent) return;
+    const { show, ...appearance } = fbDraft;
+    appearance.title = appearance.title.trim() || FB_DEFAULTS().title;
+    ExtraComponents.setFeedbackSetting(fbComponent.site, fbComponent.number, 'appearance', appearance);
+  }
+  function fbOpen(component = null) {
     popupsClose();
     const { scenario, variant } = stage.dataset;
-    fbDraft = { ...fbClone(fbSaved), show: scenario === 'ext-added' ? variant || 'float' : 'float' };
-    fbPanel.querySelectorAll('[data-pe-row]').forEach((row) => { $('[data-pe-color]', row).dataset.peColor = fbDraft.colors[row.dataset.peRow]; });
+    fbComponent = component;
+    const remove = $('.fbp__remove', fbPanel);
+    remove.hidden = !component || fbEmbedded;
+    const componentName = component && ExtraComponents.active(component.site).find(({ id, number }) =>
+      id === 'feedback' && number === component.number)?.name;
+    fbTitle.textContent = componentName || FB_DEFAULTS().title;
+    if (!remove.hidden) remove.setAttribute('aria-label', `Отключить компонент «${fbTitle.textContent}»`);
+    const appearance = component ? ExtraComponents.feedbackSettings(component.site, component.number).appearance ?? FB_DEFAULTS() : fbSaved;
+    fbDraft = { ...fbClone(appearance), show: scenario === 'ext-added' ? variant || 'float' : 'float' };
     fbScrim.hidden = false;
-    fbEditor = PropertyEditor.mount(fbPanel, {
-      onChange: ({ colors }) => { fbDraft.colors = colors; fbRender(); },
-      onDone: fbSave,
-      onClose: fbClose,
-    });
     fbRender();
   }
   function fbSave() {
     const { show, ...data } = fbDraft;
-    fbSaved = { ...data, title: data.title.trim() || FB_DEFAULTS().title };
+    const appearance = { ...data, title: data.title.trim() || FB_DEFAULTS().title };
+    const component = fbComponent;
+    fbDraft.title = appearance.title;
+    fbStore();
     fbClose();
-    fbPaintSite();
+    if (component) {
+      siteProductRender(!!(wsPage.product || wsPage.feedback || wsPage.compWidget));
+      renderLinkedFeedback(lsPage(lsActive));
+    }
+    else {
+      fbSaved = appearance;
+      fbPaintSite();
+    }
   }
   function fbScenarioReset() {
     fbClose();
     fbSaved = FB_DEFAULTS();
     fbPaintSite();
   }
-  fbTitle.addEventListener('input', () => { fbDraft.title = fbTitle.value; fbRender(); });
-  $('.site-feedback__title .input__control', fbForm).addEventListener('input', (e) => { fbDraft.title = e.target.value; fbRender(); });
+  $('.fbp__done', fbPanel).addEventListener('click', fbSave);
+  $('.fbp__close', fbPanel).addEventListener('click', fbClose);
+  $('.fbp__remove', fbPanel).addEventListener('click', () => {
+    if (fbComponent && !fbEmbedded) removeExtraComponent('feedback', fbTitle.textContent, fbComponent.number, fbClose);
+  });
+  $('.site-feedback__title .input__control', fbForm).addEventListener('input', (e) => { fbDraft.title = e.target.value; fbRender(); if (fbEmbedded) fbStore(); });
   fbPanel.addEventListener('click', (e) => {
     const chip = e.target.closest('[data-fb-chip]');
     const cell = e.target.closest('[data-fb-cell]');
@@ -2278,6 +2446,7 @@
     else if (kind) fbDraft.kind = kind.dataset.fbKind;
     else return;
     fbRender();
+    if (fbEmbedded) fbStore();
   });
   // Кнопка открывает страницу «Обратная связь». У плавающей кнопки только иконка: её текст свой и по умолчанию пуст
   const fbBtnDefaults = () => ({ ...BTN_DEFAULTS(), pageId: lsFloatPageId, text: '' });
@@ -2289,6 +2458,7 @@
     save: ({ text, ...action }) => {
       fbDraft.floatText = text.trim();
       fbDraft.action = action;
+      if (fbEmbedded) fbStore();
     },
     restore: () => fbRender(),
   };
@@ -2298,18 +2468,46 @@
     if (btnSetHost) btnSetClose();
     else btnSetOpen({ ...fbBtnHost, anchor: button });
   });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fbClose(); });
-  // Палитра кита открывается от образца и не знает о границах панели: если не умещается, смещается влево
-  new MutationObserver((records) => {
-    for (const { addedNodes } of records) for (const node of addedNodes) {
-      if (!node.classList?.contains('pe__pop')) continue;
-      node.style.left = Math.min(node.offsetLeft, $('.fbp__body', fbPanel).offsetWidth - node.offsetWidth - 8) + 'px';
-    }
-  }).observe(fbPanel, { childList: true });
-  $('[data-btn-cmd="settings"]', siteFloat).addEventListener('click', fbOpen);
-  $('#siteFloatSettings').addEventListener('click', fbOpen);
-  $('#siteExtSettings').addEventListener('click', fbOpen);
-  $('#siteProductSettings').addEventListener('click', () => { if (wsPage.feedback) fbOpen(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !fbEmbedded) fbClose(); });
+  fbPanel.addEventListener('click', (e) => {
+    const swatch = e.target.closest('.fbp__color [data-pe-color]');
+    if (!swatch || !fbDraft) return;
+    const wasOpen = fbPanel.querySelector('.pge-pop--color') && fbColorPicker?.anchor === swatch;
+    fbColorPicker?.close();
+    if (wasOpen) return;
+
+    const key = swatch.closest('[data-pe-row]').dataset.peRow;
+    const value = fbDraft.colors[key];
+    const color = value === 'transparent' ? null : value.slice(0, 7);
+    let opacity = color ? 100 : 0;
+    if (value.length === 9) opacity = Math.round(parseInt(value.slice(7), 16) * 100 / 255);
+    const picker = PGEditors.color(swatch, {
+      layer: fbPanel,
+      title: swatch.dataset.peTitle,
+      palette: [
+        '#999999', '#e0564c', '#e59545', '#e5cb45', '#009918', '#29b5cf', '#326194', '#4c3294', '#943288', '#943253',
+        '#ededed', '#ffe5e3', '#fff1e3', '#fffade', '#e3ffe8', '#e3faff', '#e3f1ff', '#eae3ff', '#ffe3fa', '#ffe3ec',
+      ],
+      color,
+      opacity,
+      default: { color: FB_DEFAULTS().colors[key], opacity: 100 },
+      onApply(hex, alpha) {
+        const suffix = alpha === 100 ? '' : Math.round(alpha * 255 / 100).toString(16).padStart(2, '0');
+        fbDraft.colors[key] = hex ? hex + suffix : 'transparent';
+        fbRender();
+        if (fbEmbedded) fbStore();
+      },
+    });
+    fbColorPicker = { ...picker, anchor: swatch };
+    const popup = $('.pge-pop--color', fbPanel);
+    const { clientWidth, clientHeight } = fbPanel;
+    popup.style.left = Math.max(0, Math.min(popup.offsetLeft, clientWidth - popup.offsetWidth - 8)) + 'px';
+    popup.style.top = Math.max(8, Math.min(popup.offsetTop, clientHeight - popup.offsetHeight - 8)) + 'px';
+  });
+  $('[data-btn-cmd="settings"]', siteFloat).addEventListener('click', () => fbOpen());
+  $('#siteFloatSettings').addEventListener('click', () => fbOpen());
+  $('#siteExtSettings').addEventListener('click', () => fbOpen(lsPage(lsActive)?.feedbackWidget));
+  $('#siteProductSettings').addEventListener('click', () => { if (wsPage.feedback) fbOpen(wsPage.feedbackComponent); });
 
   // Настройки окна: открываются по левому верхнему углу окна, шестерёнка в это время активна. Правки сразу видны на холсте, галочка сохраняет их в страницу,
   // крестик и Esc возвращают прежнее, сброс — исходные значения. Клик мимо не закрывает. Размер и оформление — PropertyEditor из ui-kit, отступы — свои поля.
@@ -3005,9 +3203,29 @@
   }
 
   // Сначала собственные страницы, затем страницы компонентов в порядке настроек сайта.
+  function lsSyncFeedbackPages() {
+    const site = extraComponentSite();
+    const components = ExtraComponents.feedbackPages(site);
+    const previous = lsPages.filter((page) => page.feedbackComponent);
+    const pages = components.map(({ number, name }) => previous.find((page) =>
+      page.feedbackComponent.site === site && page.feedbackComponent.number === number && page.name === name
+    ) ?? {
+      id: lsNextId++, name, off: false, blank: true, mode: 'page', fixed: true, feedback: true,
+      feedbackComponent: { site, number },
+    });
+    if (previous.length === pages.length && previous.every((page, index) => page === pages[index])) return false;
+    lsPages = lsPages.filter((page) => !page.feedbackComponent).concat(pages);
+    if (!lsPage(lsActive)) lsActive = (lsPages.find((page) => page.home) ?? lsPages[0]).id;
+    return true;
+  }
+
   const lsGroupOf = (p) => p.group ?? p.comp;
   function lsGroups() {
-    return [lsPages.filter((p) => !lsGroupOf(p)), ...Object.keys(COMP).map((id) => lsPages.filter((p) => lsGroupOf(p) === id))];
+    return [
+      lsPages.filter((p) => !lsGroupOf(p) && !p.feedbackComponent),
+      ...Object.keys(COMP).map((id) => lsPages.filter((p) => lsGroupOf(p) === id)),
+      lsPages.filter((p) => p.feedbackComponent),
+    ];
   }
   const lsOrdered = () => lsGroups().flat();
   function lsRenderLines() {
@@ -3020,11 +3238,13 @@
       '<span class="lsb__cmds">' +
       '<button class="btn btn--link btn--style-label btn--size-m btn--icon" type="button" data-cmd="more" aria-label="Ещё"><span class="btn__icon">&#xE9D9;</span></button>' +
       '</span>');
+    if (p.feedbackComponent) row.querySelector('.lsb__cmds').remove();
     row.dataset.id = p.id;
     row.querySelector('.lsb__page-name').textContent = p.name;
     return row;
   }
   function lsRender() {
+    lsSyncFeedbackPages();
     PageGroups.render(lsList, lsOrdered().map((page) => ({ row: lsRow(page), group: lsGroupOf(page) })),
       Object.fromEntries(Object.entries(COMP).map(([id, component]) => [id, component.name])));
     lsRenderLines();
@@ -3068,6 +3288,7 @@
   }
 
   function lsStartRename(id) {
+    if (lsPage(id)?.feedbackComponent) return;
     lsFinishRename(true);
     lsSelect(id);
     const page = lsPage(id);
@@ -3520,7 +3741,7 @@
   // Панель показывает новый сценарий, а состояние на сцене уже готово
   function scenSet(scenario, variant) {
     scenSyncing = true;
-    frame.select(scenario, variant);
+    selectScenario(scenario, variant);
     scenSyncing = false;
     extPinSync();
     shopFeedbackSync();
@@ -3534,9 +3755,9 @@
     const isNew = page.blank && !page.fixed;
     const scenario = isNew ? 'new' : keepScenario ? stage.dataset.scenario : 'window-create';
     const mode = isNew || (scenario === 'ext-page' && page.feedback) ? page.mode : keepScenario ? frame.value.variant : null;
-    if (scenario === frame.value.scenario && mode === frame.value.variant) return;
+    if (scenario === stage.dataset.scenario && mode === frame.value.variant) return;
     scenSyncing = true;
-    frame.select(scenario, mode);
+    selectScenario(scenario, mode);
     scenSyncing = false;
   }
 
@@ -3583,7 +3804,7 @@
 
   function tplOpen(n, name, kind) {
     tplOpening = true;
-    frame.select('catalog-setup'); // сайт собран, как «В конструкторе»; реестр прячется
+    selectScenario('catalog-setup'); // сайт собран, как «В конструкторе»; реестр прячется
     tplOpening = false;
     stage.classList.add('is-tpl', 'is-tpl-view');
     stage.dataset.tpl = n;
@@ -3649,7 +3870,7 @@
       pubClose();
       regToCard = true;
       regState = regParams(true);
-      frame.select('sites');
+      selectScenario('sites');
       return;
     }
     tplToRegistry(true);
@@ -3673,17 +3894,41 @@
     regPublish = { link, title: chTitle.textContent, tpl: Number(stage.dataset.tpl) || 1, kind: stage.dataset.tplKind || 'menu',
       points: params.points, params, save: !publish };
     tplSite = null;
-    frame.select('sites');
+    selectScenario('sites');
   }
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') pubClose(); });
   // «Настройки» в правой панели открывают параметры на их обычном месте
   for (const b of document.querySelectorAll('.rp-btn[data-rp="settings"]')) b.addEventListener('mousedown', pubClose);
 
+  if (fbEmbedded) {
+    document.documentElement.classList.add('feedback-embed');
+    stage.classList.add('feedback-embed-stage');
+    document.body.append(stage);
+    fbPanel.classList.add('fbp--embedded');
+    const component = { site: fbEmbedSite, number: fbEmbedNumber };
+    fbOpen(component);
+    window.addEventListener('extra-components-change', () => {
+      const appearance = ExtraComponents.feedbackSettings(component.site, component.number).appearance;
+      const { show, ...current } = fbDraft;
+      if (appearance && JSON.stringify(appearance) !== JSON.stringify(current)) fbOpen(component);
+    });
+    const body = $('.fbp__body', fbPanel);
+    const frameElement = window.frameElement;
+    const sizeAppearance = () => {
+      const height = body.offsetHeight;
+      if (!frameElement || !height) return;
+      frameElement.style.height = height + 'px';
+      frameElement.dataset.ready = '';
+    };
+    new ResizeObserver(sizeAppearance).observe(body);
+    sizeAppearance();
+    return;
+  }
   lsSetCollapsed(lsReadCollapsed());
   scenApply(stage.dataset.scenario);
   // старт — «Реестр сайтов» поверх собранного конструктора
   // (сборка могла переключить панель на «В конструкторе» через scenSync — возвращаем)
-  if (frame.value.scenario !== 'sites') frame.select('sites');
+  if (frame.value.scenario !== 'sites') selectScenario('sites');
   if (stage.dataset.scenario !== 'sites') { stage.dataset.scenario = 'sites'; regShow(true); }
   // каталог выше секции с кнопкой дорисовывается вместе с картинками
   window.addEventListener('load', () => {

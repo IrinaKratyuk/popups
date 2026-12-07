@@ -16,7 +16,7 @@
   --text: #000;
 
   /* окна и меню */
-  --site-settings-width: 650px;
+  --site-settings-width: 750px;
   --win-shadow: 0 0 46px rgba(0, 0, 0, .12), 0 0 15px rgba(0, 0, 0, .12); /* shadow_a */
   --shadow-c: 0 0 8px rgba(0, 0, 0, .06); /* shadow_c: color/shadow-color_c, blur/shadow-blur_c 8 */
   --label: #656c87;            /* icon/secondary_icon-color */
@@ -108,13 +108,13 @@ ul { list-style: none; margin: 0; padding: 0; }
 
 /* ---------- Контент ---------- */
 /* между сайдбарами: слева колонка 366 или линии 52, справа панель с тулбаром 412 или только тулбар 54 */
-.content { position: absolute; left: 366px; right: 412px; top: 44px; bottom: 0; overflow: hidden auto; scrollbar-width: none; background: var(--content-bg); border-radius: 8px 8px 0 0; }
+.content { position: absolute; left: 366px; right: 412px; top: 44px; bottom: 0; overflow: hidden auto; scrollbar-width: none; border-radius: 8px 8px 0 0; }
 .stage.is-ls-collapsed .content { left: 52px; }
 .stage.is-rs-closed .content { right: 54px; }
 .content .wg__toolbar { position: fixed; left: var(--widget-toolbar-left); top: var(--widget-toolbar-top); bottom: auto; z-index: 12; }
 
 /* сайт в конструкторе (Figma WHZ4ZSm4wRMrxQPWqEk5Wk 2547:63290): цвета и шрифт — самого сайта, не токены кита */
-.site { display: flex; flex-direction: column; }
+.site { display: flex; flex-direction: column; background: var(--content-bg); }
 /* боковой отступ контента — один на все секции сайта, кроме баннера: он на всю ширину */
 .content { --site-gutter: 32px; }
 /* шапка — один виджет: ховер .wg--style-success из ui-kit на всю шапку, элементы внутри без своей рамки */
@@ -188,13 +188,14 @@ ul { list-style: none; margin: 0; padding: 0; }
 
 /* виджет каталога (Figma 2547:84548): вид — как на сайте, выделение и тулбар — из кита */
 /* новая страница (Figma WHZ4ZSm4wRMrxQPWqEk5Wk 2406:28596): шапка сайта и пустая секция, при создании ничего не выделено */
-.site-blank { min-height: 100%; background: #fff; }
+.site-blank { background: #fff; }
 .site-blank > .site-header { background: linear-gradient(rgba(255, 255, 255, .5), rgba(255, 255, 255, .5)), #f3f3f3; }
 .site-blank__section { height: 350px; padding: 32px var(--site-gutter); cursor: default; }
 .site-section.has-widget, .site-blank__section.has-widget { height: auto; } /* виджет стоит в зоне контента, отступы секции остаются; высота — по виджету */
 .site-product { cursor: default; }
 .site-product__img { display: block; margin: 0 auto; max-width: 100%; height: auto; }
 /* форма обратной связи (Figma 2654:44316): поля и чекбоксы из кита, ширина — по зоне контента. Своего фона нет: он у окна или секции */
+.site-blank__section > .site-product--feedback-page { max-width: 424px; }
 .site-product--feedback .site-product__img, .site-product:not(.site-product--feedback) .site-feedback { display: none; }
 /* виджет страницы компонента: название и демоданные (COMP_DEMO в app.js) вместо карточки товара. Вид — как у сайта «Мили»: Montserrat, коричневый текст, рыжие цены, золотые кнопки */
 .site-product--comp .site-product__img, .site-product:not(.site-product--comp) .site-compw { display: none; }
@@ -286,11 +287,12 @@ ul { list-style: none; margin: 0; padding: 0; }
 .site-feedback .site-feedback__title { flex: 0 1 300px; --in-h: 33px; font-size: 20px; font-weight: 600; }
 .site-feedback__close { --btn-is: 24px; --btn-if: "cbuc-icons24"; flex: none; }
 .site-blank:not(.is-window) .site-feedback__close, .site-ext .site-feedback__close { display: none; }
-.site-feedback__actions { display: flex; align-items: center; justify-content: space-between; margin: 30px 0 14px; padding-left: 8px; }
-.site-feedback__attach { --btn-is: 24px; --btn-if: "cbuc-icons24"; --s-icon: var(--text-unaccented_text-color); }
+.site-feedback__actions { display: flex; align-items: center; justify-content: space-between; margin: 30px 0 14px; }
+.site-feedback__attach.btn { justify-content: flex-start; --btn-is: 24px; --btn-if: "cbuc-icons24"; --s-icon: var(--text-unaccented_text-color); }
+.site-feedback__attach > .btn__icon { translate: -6px 0; }
 .site-feedback__send { --btn-h: 28px; --btn-is: 16px; --btn-if: "cbuc-icons24"; flex: none; border-radius: 50%; }
-.site-feedback__check { --cb-fg: var(--text-unaccented_text-color); align-self: flex-start; max-width: calc(100% - 8px); margin: 0 0 6px 8px; font-size: 12px; }
-.site-feedback__check .checkbox__box { align-self: flex-start; }
+.site-feedback__check { --cb-fg: var(--text-unaccented_text-color); align-self: flex-start; max-width: 100%; margin: 0 0 6px; font-size: 12px; }
+.site-feedback__check .checkbox__box { align-self: flex-start; margin-inline-start: 0; }
 .site-feedback__check .checkbox__caption { white-space: normal; }
 .site-feedback .input__control::placeholder { color: var(--text-unaccented_text-color); }
 .site-feedback__link { color: var(--link); cursor: pointer; }
@@ -324,9 +326,13 @@ ul { list-style: none; margin: 0; padding: 0; }
 
 /* секция с кнопкой (Figma WHZ4ZSm4wRMrxQPWqEk5Wk 2863:49443): кнопка 120×48 по правому краю карточек каталога, рамка виджета на 1px шире кнопки */
 .stage:not([data-scenario="window-link"], [data-scenario="ext-link"]) .site-link, .site.is-home .site-link { display: none; }
-.stage:not([data-scenario="ext-added"][data-variant="section"]) .site-ext, .site.is-home .site-ext { display: none; }
+.stage:not([data-scenario="ext-added"][data-variant="section"]) .site-ext:not(.site-ext--linked), .site.is-home .site-ext:not(.site-ext--linked) { display: none; }
 .site-ext { flex: none; padding: 32px var(--site-gutter); cursor: default; }
 .site-ext__widget { cursor: default; }
+.site-ext.site-ext--reused,
+.site-empty:has(+ #siteExtWidget),
+.site-ext__widget .site-feedback__close { display: none; }
+:is(.site-section, .site-blank__section):has(> #siteExtWidget) { height: auto; }
 .site-link { flex: none; flex-direction: row; align-items: center; justify-content: flex-end; height: 110px; padding-right: 31px; cursor: default; }
 .site-link__widget { flex: none; }
 .wg.site-link__widget.is-active { z-index: 12; } /* тулбар шире области сайта и выходит на магазин справа */
@@ -611,7 +617,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 .rs-master { display: none; flex: none; width: 220px; overflow: auto; scrollbar-width: none; }
 .rs-panel.is-expanded .rs-master { display: block; }
 .rs-master .ml { gap: 2px; margin-top: 8px; } /* между пунктами мастера 2px */
-.stage[data-scenario^="ext-"] .rs-group--ext, .stage:not([data-scenario^="ext-"]) .rs-group--outer { display: none; }
+.stage[data-scenario^="ext-"] .rs-group--ext { display: none; }
 
 /* магазин */
 .rs-shop { flex: 1; min-width: 0; min-height: 0; padding: 0 12px 4px; overflow: hidden auto; scrollbar-width: none; }
@@ -625,7 +631,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 /* ховер ячеек и превью — рамка «Виджета магазина» из Builder-components */
 .rs-cell:hover, .rs-item:hover { box-shadow: inset 0 0 0 1px rgba(123, 98, 248, .4); }
 .rs-ext { padding-top: 8px; }
-.stage[data-scenario^="ext-"] .rs-ext:not(.rs-ext--outer), .stage:not([data-scenario^="ext-"]) .rs-ext--outer { display: none; }
+.stage[data-scenario^="ext-"] .rs-ext:not(.rs-ext--outer), .stage:not([data-scenario^="ext-"]) #rsOuter [data-widget="booking"] { display: none; }
 /* Каталоги — только в сценариях компонентов: в остальных их в магазине нет */
 .stage:not([data-scenario^="catalog-"]) .rs-w--catalog { display: none; }
 .rs-ext__title { padding: 8px 0; font-size: 16px; font-weight: 600; letter-spacing: -.2256px; }
@@ -674,6 +680,22 @@ ul { list-style: none; margin: 0; padding: 0; }
 .ext-card__desc { flex: none; margin-top: 4px; line-height: 16px; font-size: 13px; color: #999; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ext-card__pv { margin-top: 12px; }
 .ext-win--place .ext-card__pv { margin-top: 0; }
+.ext-win--components { width: max-content; max-width: calc(100% - 24px); max-height: calc(100% - 24px); }
+.ext-win--components .ext-win__default { display: none; }
+.ext-win--components .ext-win__list {
+  display: grid;
+  grid-template-columns: repeat(var(--preview-columns), minmax(0, 248px));
+  overflow: auto;
+}
+.ext-win--components .ext-card { width: 100%; min-width: 0; overflow: hidden; border: 0; color: inherit; font: inherit; text-align: left; }
+.ext-win--components .site-feedback {
+  box-sizing: border-box;
+  width: 424px;
+  zoom: .5;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--fb-bg, #f3f3f3);
+}
 .ext-card__pv img { display: block; width: 100%; height: auto; }
 .ext-card__mark { position: absolute; left: 50%; top: 50%; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; transform: translate(-50%, -50%); border-radius: 50%; background: #eeebff; color: #5a49ab; opacity: 0; transition: opacity .12s; pointer-events: none; }
 .ext-card:hover .ext-card__mark { opacity: 1; }
@@ -746,7 +768,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 .rs-params__head { flex: none; height: var(--params-head-height); display: flex; align-items: center; justify-content: space-between; padding: 0 8px 0 16px; }
 .rs-params__title { font-size: 18px; font-weight: 600; letter-spacing: -.2538px; }
 .rs-params__body { flex: 1; min-height: 0; padding: 0 4px; overflow: hidden auto; }
-.rs-site__chips .chips__caption { padding-bottom: 2px; } /* подъём текста на 1px: Inter в браузере садится ниже, чем в макете (web/chips 20059:4385) */
+:is(.rs-site__chips, .fbp__chips) .chips__caption { padding-bottom: 2px; } /* подъём текста на 1px: Inter в браузере садится ниже, чем в макете (web/chips 20059:4385) */
 /* Чипсы неподключённых компонентов — опциональное свойство ui-kit (.chips--optional, PropertyGrid 37372:32955): белые на фоне окна, иконка 24 px.
    Иконка — svg компонента в слоте .chips__icon; подъём глифа на 2px картинке не нужен */
 /* группы подключённых компонентов — как блок «Ресторан», только шапка */
@@ -968,7 +990,6 @@ ul { list-style: none; margin: 0; padding: 0; }
 /* ---------- Панель сценариев: разделы поверх demo-frame ---------- */
 /* в макете панели (Figma xMQ3ZEN4AUINgwjVoxR8hS 18715:93398) своего фона нет — карточки стоят на фоне страницы, в ките панель белая */
 .df-panel { background: transparent; overflow: hidden; } /* всё умещается в 900 по высоте, скролла нет */
-.df-panel .df-card--bottom { display: none; } /* «Работа с окнами/страницами» и «Внешние виджеты» скрыты на демо */
 .df-team__label { display: grid; width: auto; } /* в ките 54px: отступ до имён — только gap 8 из .df-team */
 .df-team__label::after { content: "Develop"; height: 0; overflow: hidden; visibility: hidden; } /* колонка подписей по самой широкой: имена дизайнеров и разработчика на одной линии */
 /* .df-panel — чтобы перекрыть сброс кнопок в demo-frame (.df-panel button) */
@@ -1109,8 +1130,8 @@ ul { list-style: none; margin: 0; padding: 0; }
 .fbp { position: absolute; right: 0; top: 0; bottom: 0; width: 734px; background: #f8f8f8; box-shadow: -6px 0 22px rgba(0, 0, 0, .11), -2px 0 8px rgba(0, 0, 0, .02); font-size: 14px; line-height: 1.4; letter-spacing: -.1974px; color: var(--text-text-color); }
 .fbp [hidden] { display: none !important; }
 .fbp__head { position: absolute; left: 0; top: 0; width: 680px; height: 78px; }
-.fbp__title { position: absolute; left: 16px; top: 7px; width: 267px; --in-h: 28px; font-size: 20px; font-weight: 600; }
-.fbp__done.pe__done { position: absolute; left: 648px; top: 7px; width: 32px; height: 32px; font-size: 20px; }
+.fbp__title { position: absolute; left: 16px; top: 7px; max-width: 610px; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 20px; font-weight: 600; }
+.fbp__done { position: absolute; left: 648px; top: 7px; --btn-is: 20px; --btn-if: "cbuc-icons"; }
 .fbp__tabs { position: absolute; right: 2px; top: 46px; display: flex; }
 .fbp__tab { height: 32px; margin: 0 12px; padding-top: 3px; display: flex; align-items: center; font-size: 15px; letter-spacing: -.2115px; color: var(--text-secondary_text-color); }
 .fbp__tab.is-on { position: relative; font-weight: 600; color: var(--text-primary_text-color); }
@@ -1123,25 +1144,22 @@ ul { list-style: none; margin: 0; padding: 0; }
 .fbp__card .input[data-fb-field] { margin-right: 22px; }
 .fbp__side { flex: 1 0 0; min-width: 0; }
 .fbp__line { display: flex; align-items: center; gap: 8px; min-height: 28px; }
-.fbp__label { font-weight: 600; }
+.fbp__label.sales-settings__sub { margin: 0; padding: 0; }
 .fbp__colors { display: grid; grid-template-columns: 120px 1fr; gap: 6px 0; margin: 8px 0 8px; }
 .fbp__color { display: flex; align-items: center; gap: 8px; }
-.fbp__color .pe__swatch { width: 26px; height: 26px; flex: none; }
-.fbp__chips { display: flex; flex-wrap: wrap; gap: 12px; max-width: 180px; margin-top: 8px; }
-.fbp__chip { height: 24px; padding: 0 13px; border: 0; border-radius: 12px; background: var(--background-contrast-pale_color); color: var(--text-label_contrast_text-color); font: inherit; font-weight: 500; cursor: pointer; }
-.fbp__chip.is-on { background: #0a1520; color: #fff; }
+.fbp__chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .tumbler { flex: none; height: var(--inline_height-inline_height_m); font-size: var(--font-font-size-font-size_m); display: flex; align-items: center; gap: 1px; padding: 1px; border-radius: var(--components-button-border-radius_button); background: var(--background-contrast-pale_color); }
 .tumbler__seg { height: 100%; display: flex; align-items: center; padding: 0 var(--offset-offset_m); border: 0; border-radius: var(--components-button-border-radius_button); background: none; color: var(--text-label_contrast_text-color); font: inherit; white-space: nowrap; cursor: pointer; }
 .tumbler__seg:hover { color: var(--text-text-color); }
 .tumbler__seg.is-on { background: var(--background-background-color); box-shadow: 0 0 3px rgba(0, 0, 0, .1); color: var(--text-text-color); cursor: default; }
-.fbp__grid { display: flex; flex-direction: column; align-items: flex-start; }
+.fbp__grid { --fbp-location-column: 178px; display: flex; flex-direction: column; align-items: flex-start; }
 .fbp__show { height: 32px; display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
 .fbp__show .pe__label { flex: none; }
 .fbp__grid .pe__label { color: var(--text-text-color); }
 .fbp__grid [hidden] { display: none; }
 .fbp__place { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
-.fbp__place-body { display: flex; align-items: flex-end; gap: 20px; }
-.fbp__corners { display: grid; grid-template-columns: 76px 76px; grid-auto-rows: 40px; gap: 6px; }
+.fbp__place-body { display: grid; grid-template-columns: var(--fbp-location-column) minmax(0, 1fr); align-items: end; }
+.fbp__corners { display: grid; justify-self: start; grid-template-columns: 76px 76px; grid-auto-rows: 40px; gap: 6px; }
 .fbp__corner { position: relative; padding: 0; border: 1px solid #d9d9d9; border-radius: 6px; background: #fff; cursor: pointer; }
 .fbp__corner::after { content: ""; position: absolute; width: 12px; height: 12px; border-radius: 50%; background: #d9d9d9; }
 .fbp__corner[data-fb-cell="8"]::after { right: 3px; bottom: 3px; }
@@ -1151,16 +1169,17 @@ ul { list-style: none; margin: 0; padding: 0; }
 .fbp__corner:hover { border-color: #bbb; }
 .fbp__corner.is-on { border-color: var(--fb-accent, #f6733c); background: color-mix(in srgb, var(--fb-accent, #f6733c) 6%, #fff); cursor: default; }
 .fbp__corner.is-on::after { background: var(--fb-accent, #f6733c); }
-.fbp__message { flex: none; }
-.fbp__button-row { display: flex; align-items: center; gap: 8px; margin: 18px 0 0 106px; }
-.fbp__button { display: flex; margin-right: 8px; }
+.fbp__message { justify-self: start; }
+.fbp__button-row { display: flex; align-items: center; gap: 8px; margin: 18px 0 0; }
+.fbp__button { display: flex; justify-content: flex-end; width: calc(var(--fbp-location-column) - 8px); padding-right: 8px; }
 .fbp__arrow { position: relative; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: var(--background-contrast-pale_color); cursor: pointer; }
 .fbp__arrow:hover { background: #e4e4e4; }
 .fbp__arrow::before { content: ""; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; border-left: 1.5px solid #333; border-bottom: 1.5px solid #333; transform: translate(-30%, -50%) rotate(45deg); }
 .fbp__arrow--next::before { transform: translate(-70%, -50%) rotate(225deg); }
-.fbp__rail { position: absolute; right: 0; top: 0; bottom: 0; width: 54px; background: url("assets/img/feedback/panel-bg.png") -694px -12px no-repeat; }
-.fbp__close.pe__close { position: absolute; left: 12px; top: 7px; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; } /* сам крестик — на картинке столбца */
-.fbp__close.pe__close:hover { background: rgba(0, 0, 0, .06); }
+.fbp__rail { position: absolute; right: 0; top: 0; bottom: 0; width: 54px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding-top: 7px; }
+.fbp__rail::after { content: ""; position: absolute; inset: 122px 0 0; background: url("assets/img/feedback/panel-bg.png") -694px -134px no-repeat; pointer-events: none; }
+.fbp__rail .btn { flex: none; --btn-is: 24px; --btn-if: "cbuc-icons24"; }
+.fbp__access-icon { background: url("assets/img/feedback/panel-bg.png") -708px -62px no-repeat; mix-blend-mode: multiply; }
 
 /* Цвета из панели обратной связи: пока переменных нет, всё как в общих стилях */
 .site-float__button, .site-link__button, .site-feedback__send { --s-fill: var(--fb-accent, var(--background-contrast-primary_color)); --s-fill-h: var(--fb-accent, var(--background-contrast-primary_hover_color)); --s-fill-a: var(--fb-accent, var(--background-contrast-primary_active_color)); }
@@ -1368,3 +1387,18 @@ ul { list-style: none; margin: 0; padding: 0; }
 .pub__warn { display: flex; align-items: flex-start; font-size: 14px; line-height: normal; letter-spacing: -.1974px; color: var(--text-warning_text-color, #e6a119); }
 .pub__warn-ico { flex: none; margin-right: 4px; padding-bottom: 1px; color: var(--icon-warning_icon-color, #e6a119); }
 .pub__link { text-decoration: underline; cursor: pointer; }
+
+/* Редактор оформления внутри общей карточки параметров. */
+.feedback-embed, .feedback-embed body { margin: 0; overflow: hidden; background: transparent; }
+.feedback-embed body > :not(.stage),
+.feedback-embed .stage > :not(.fbp-scrim, .btnset) { display: none !important; }
+.feedback-embed .stage { position: relative; width: 100% !important; height: 100vh !important; transform: none !important; background: transparent; }
+.fbp--embedded { width: 100%; background: transparent; box-shadow: none; }
+.fbp--embedded .fbp__head, .fbp--embedded .fbp__rail { display: none; }
+.fbp--embedded .fbp__body { position: relative; inset: auto; width: 100%; overflow: visible; padding: 8px; background: transparent; }
+.fbp--embedded .fbp__card { max-width: 100%; }
+.fbp--embedded .fbp__top { flex-wrap: wrap; }
+.fbp--embedded .fbp__side { flex-basis: 210px; }
+.fbp--embedded .fbp__grid .pe__label { color: #8991a9; font-size: 14px; font-weight: 400; }
+
+:root[data-components-snapshot="true"] .stage:not([data-scenario^="ext-"]) :is(.rs-group--outer, .rs-ext--outer) { display: none; }
