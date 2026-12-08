@@ -72,7 +72,7 @@
     ],
     team: [
       { label: 'Design', name: 'Смирнова Мария', links: [
-        { title: 'Описание', href: 'https://project.sbis.ru/shared/disk/805483e0-8fbd-4b4a-8470-c879cfa44a94' },
+        { title: 'Описание', href: 'https://online.saby.ru/shared/disk/b3e53ccb-f122-4387-9142-d825e97a0ef1' },
       ] },
       { label: 'Develop', name: 'Сухоручкин Андрей', links: [
         { title: 'Разработка макета', href: 'https://online.sbis.ru/opendoc.html?guid=01a2074d-afd2-7c2b-a0bb-3d52051c939a&client=3' },
@@ -1158,36 +1158,11 @@
       if (extOnMenu()) extPickerOpen(preview);
       return;
     }
-    const site = extraComponentSite();
-    const components = ExtraComponents.active(site).filter(({ id }) => id === 'feedback');
-    if (components.length < 2) {
-      insertFeedback(components[0]?.number ?? ExtraComponents.addFeedback(site, false));
-      return;
-    }
-    extPicker.classList.add('ext-win--components');
-    $('#extPickerTitle').textContent = 'Компоненты';
-    extPickerList.style.setProperty('--preview-columns', Math.min(components.length, 3));
-    previewResize.disconnect();
-    extPickerList.replaceChildren(...components.map(({ name, number }) => {
-      const card = el('button', 'ext-card');
-      card.type = 'button';
-      card.dataset.feedbackNumber = number;
-      const title = el('span', 'ext-card__name');
-      title.textContent = name;
-      const form = el('div', 'site-feedback ext-card__pv');
-      form.inert = true;
-      form.append($('#siteFeedbackForm').content.cloneNode(true));
-      paintLinkedFeedback(form, { site, number });
-      card.append(title, form);
-      previewResize.observe(card);
-      return card;
-    }));
-    extPicker.hidden = false;
+    insertFeedback(ExtraComponents.addFeedback(extraComponentSite(), false));
   });
   $('#extPickerList').addEventListener('click', (e) => {
     const card = e.target.closest('.ext-card');
-    if (card?.dataset.feedbackNumber) insertFeedback(Number(card.dataset.feedbackNumber));
-    else if (card) extPlaceOpen(card);
+    if (card) extPlaceOpen(card);
   });
   extPlaceCard.addEventListener('click', () => {
     extPlace.hidden = true;
@@ -2331,7 +2306,9 @@
   const fbParams = new URLSearchParams(location.search);
   const fbEmbedSite = fbParams.get('feedbackSite');
   const fbEmbedNumber = Number(fbParams.get('feedbackNumber'));
-  const fbEmbedded = !!fbEmbedSite && fbEmbedNumber > 0 && window.parent !== window;
+  const floatingSite = fbParams.get('floatingButtonSite');
+  const floatingEmbedded = !!floatingSite && window.parent !== window;
+  const fbEmbedded = floatingEmbedded || (!!fbEmbedSite && fbEmbedNumber > 0 && window.parent !== window);
   let fbComponent = null;
   let fbSaved = FB_DEFAULTS();
   let fbDraft = null;
@@ -2390,6 +2367,11 @@
     fbScrim.hidden = true;
   }
   function fbStore() {
+    if (floatingEmbedded) {
+      const { cell, kind, action, floatText } = fbDraft;
+      ExtraComponents.saveFloatingSettings(floatingSite, { cell, kind, action, floatText });
+      return;
+    }
     if (!fbComponent) return;
     const { show, ...appearance } = fbDraft;
     appearance.title = appearance.title.trim() || FB_DEFAULTS().title;
@@ -3906,8 +3888,25 @@
     document.body.append(stage);
     fbPanel.classList.add('fbp--embedded');
     const component = { site: fbEmbedSite, number: fbEmbedNumber };
-    fbOpen(component);
+    if (floatingEmbedded) {
+      fbPanel.classList.add('fbp--floating-settings');
+      fbPanel.setAttribute('aria-label', 'Настройки плавающей кнопки');
+      $('.fbp__button .btn', fbPanel).setAttribute('aria-label', 'Настроить кнопку вызова');
+      fbOpen();
+    } else {
+      if (fbParams.has('registryAppearance')) fbPanel.classList.add('fbp--appearance-only');
+      fbOpen(component);
+    }
+    const renderFloatingSettings = () => {
+      fbDraft = { ...FB_DEFAULTS(), ...ExtraComponents.floatingSettings(floatingSite), show: 'float' };
+      fbRender();
+    };
+    if (floatingEmbedded) renderFloatingSettings();
     window.addEventListener('extra-components-change', () => {
+      if (floatingEmbedded) {
+        renderFloatingSettings();
+        return;
+      }
       const appearance = ExtraComponents.feedbackSettings(component.site, component.number).appearance;
       const { show, ...current } = fbDraft;
       if (appearance && JSON.stringify(appearance) !== JSON.stringify(current)) fbOpen(component);

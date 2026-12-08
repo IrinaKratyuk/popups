@@ -28,13 +28,14 @@ window.ExtraComponents = (() => {
   );
   function feedbackState(site) {
     const saved = read(site).feedback;
-    if (saved && typeof saved === 'object') return saved;
+    if (saved && typeof saved === 'object') return { ...saved, numbers: saved.numbers.slice(0, 1) };
     return { numbers: saved === true ? [1] : [] };
   }
-  const active = (site) => available().flatMap(([id, name]) => {
+  const optionsFor = (floating) => floating ? [...available(), ['floating-button', 'Плавающая кнопка']] : available();
+  const active = (site, floating = false) => optionsFor(floating).flatMap(([id, name]) => {
     const icon = new URL(id + '.svg', assets);
     if (id === 'feedback') {
-      return feedbackState(site).numbers.map((number) => ({ id, number, name: number === 1 ? name : name + ' ' + number, icon }));
+      return feedbackState(site).numbers.map((number) => ({ id, number, name, icon }));
     }
     return enabled(site, id) ? [{ id, name, icon }] : [];
   });
@@ -50,12 +51,10 @@ window.ExtraComponents = (() => {
   }
   function addFeedback(site, createPage = true) {
     const state = feedbackState(site);
-    const { numbers } = state;
-    let number = 1;
-    while (numbers.includes(number)) number++;
-    const widgetOnly = (state.widgetOnly ?? []).filter((value) => value !== number);
-    if (!createPage) widgetOnly.push(number);
-    set(site, 'feedback', { ...state, numbers: [...numbers, number], widgetOnly });
+    const [existing] = state.numbers;
+    if (existing != null) return existing;
+    const number = 1;
+    set(site, 'feedback', { numbers: [number], widgetOnly: createPage ? [] : [number] });
     return number;
   }
   function remove(site, id, number) {
@@ -80,9 +79,9 @@ window.ExtraComponents = (() => {
   window.addEventListener('storage', (event) => {
     if (event.key?.startsWith(prefix)) window.dispatchEvent(new Event('extra-components-change'));
   });
-  function renderRows(list, site, { tag, rowClass, iconClass, nameClass, remove }) {
+  function renderRows(list, site, { tag, rowClass, iconClass, nameClass, remove, floating = false }) {
     list.querySelectorAll(':scope > .extra-component-row').forEach((row) => row.remove());
-    for (const { id, number, name, icon: iconUrl } of active(site)) {
+    for (const { id, number, name, icon: iconUrl } of active(site, floating)) {
       const row = document.createElement(tag);
       row.className = rowClass + ' component-group extra-component-row';
       row.dataset.extraComponent = id;
@@ -98,9 +97,9 @@ window.ExtraComponents = (() => {
       list.append(row);
     }
   }
-  function renderChips(list, site) {
+  function renderChips(list, site, floating = false) {
     list.querySelectorAll(':scope > .extra-component-chip').forEach((chip) => chip.remove());
-    const options = new Map(available());
+    const options = new Map(optionsFor(floating));
     const chips = [
       ...Array.from(options).filter(([id]) => id !== 'feedback'),
       ['reviews', 'Отзывы'],
@@ -109,7 +108,7 @@ window.ExtraComponents = (() => {
     ];
     for (const [id, name] of chips) {
       const interactive = options.has(id);
-      if (interactive && id !== 'feedback' && enabled(site, id)) continue;
+      if (interactive && (id === 'feedback' ? feedbackState(site).numbers.length > 0 : enabled(site, id))) continue;
       const chip = document.createElement(interactive ? 'button' : 'span');
       chip.className = 'chips chips--optional extra-component-chip';
       chip.innerHTML = '<span class="chips__icon"><img alt=""></span><span class="chips__caption"></span>';
@@ -135,5 +134,9 @@ window.ExtraComponents = (() => {
   }
   const feedbackPages = (site) => active(site).filter(({ id, number }) =>
     id === 'feedback' && !feedbackState(site).widgetOnly?.includes(number));
-  return { active, addFeedback, feedbackPages, remove, copy, renderRows, renderChips, feedbackSettings, setFeedbackSetting };
+  const floatingSettings = (site) => read(site)['floating-button']?.settings;
+  function saveFloatingSettings(site, settings) {
+    if (enabled(site, 'floating-button')) set(site, 'floating-button', { settings }, false);
+  }
+  return { floatingSettings, saveFloatingSettings, active, addFeedback, feedbackPages, remove, copy, renderRows, renderChips, feedbackSettings, setFeedbackSetting };
 })();

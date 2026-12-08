@@ -1671,8 +1671,8 @@ html, body{
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
-#regFeedbackAppearance iframe{ display: block; width: 100%; border: 0; }
-#regFeedbackAppearance iframe:not([data-ready]){ visibility: hidden; }
+:is(#regFeedbackAppearance, #regFloatingButton) iframe{ display: block; width: 100%; border: 0; }
+:is(#regFeedbackAppearance, #regFloatingButton) iframe:not([data-ready]){ visibility: hidden; }
 .reg-delivery-card{ gap: 8px; padding: 10px var(--o-m); }
 #regDeliverySettings{ margin-top: 8px; }
 .reg-feedback__label{ display: inline-flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%; }
@@ -4179,6 +4179,9 @@ button.tpl-cat{ cursor: pointer; }
               </section>
               <section class="params reg-delivery-card" id="regFeedbackAppearance" hidden>
                 <iframe title="Оформление обратной связи"></iframe>
+              </section>
+              <section class="params reg-delivery-card" id="regFloatingButton" hidden>
+                <iframe title="Настройки плавающей кнопки"></iframe>
               </section>
               <div id="regFeedbackSettings" hidden>
                 <section class="params reg-delivery-card" aria-label="Сделка и ответственный">
@@ -6813,16 +6816,26 @@ button.tpl-cat{ cursor: pointer; }
     var site = current;
     var list = $('#regMasterComp').parentNode;
     var selectedFeedback = list.querySelector('[data-extra-component="feedback"].master__item--selected, [data-feedback-appearance].master__item--selected')?.dataset.regNav;
+    var floatingSelected = !$('#regFloatingButton').hidden;
     var collapsedFeedbackPages = new Set(
       Array.from(list.querySelectorAll('.reg-feedback-pages[data-collapsed]'), function(pages){ return pages.id; })
     );
     list.querySelectorAll('.reg-feedback-pages').forEach(function(pages){ pages.remove(); });
     ExtraComponents.renderRows(list, site, {
       tag: 'li', rowClass: 'master__item', iconClass: 'site-tree__expander site-tree__icon',
-      nameClass: 'master__name ml__caption', remove: function(id, name, number){
+      nameClass: 'master__name ml__caption', floating: !paramsEmbedded, remove: function(id, name, number){
         window.regExtraOffAsk(name, function(){ ExtraComponents.remove(site, id, number); });
       }
     });
+    var floating = $(':scope > [data-extra-component="floating-button"]', list);
+    if (floating){
+      floating.dataset.regNav = 'floating-button';
+      floating.tabIndex = 0;
+      floating.setAttribute('role', 'button');
+      floating.setAttribute('aria-controls', 'regFloatingButton');
+      floating.setAttribute('aria-pressed', 'false');
+    }
+    if (floatingSelected) window.regNavSelect(floating ? 'floating-button' : 'general');
     var news = $(':scope > [data-extra-component="news"]', list);
     if (news){
       news.dataset.regNav = 'news';
@@ -6885,7 +6898,7 @@ button.tpl-cat{ cursor: pointer; }
       if (selectedFeedback.endsWith('-appearance')) detail.scrollTop = scrollTop;
     }
     var addable = $('#regAddable');
-    ExtraComponents.renderChips($('.addable__list', addable), site);
+    ExtraComponents.renderChips($('.addable__list', addable), site, !paramsEmbedded);
     addable.hidden = !addable.querySelector('button:not([hidden])');
   }
   window.addEventListener('extra-components-change', function(){
@@ -7033,11 +7046,21 @@ button.tpl-cat{ cursor: pointer; }
     if (!appearance.hidden) {
       var appearanceFrame = $('iframe', appearance);
       var appearanceUrl = '../index.html?' + new URLSearchParams({
-        feedbackSite: current, feedbackNumber: row.dataset.feedbackAppearance
+        feedbackSite: current, feedbackNumber: row.dataset.feedbackAppearance, ...(!paramsEmbedded && { registryAppearance: '1' })
       });
       if (appearanceFrame.getAttribute('src') !== appearanceUrl) {
         appearanceFrame.removeAttribute('data-ready');
         appearanceFrame.src = appearanceUrl;
+      }
+    }
+    var floatingButton = $('#regFloatingButton');
+    floatingButton.hidden = key !== 'floating-button';
+    if (!floatingButton.hidden) {
+      var floatingFrame = $('iframe', floatingButton);
+      var floatingUrl = '../index.html?' + new URLSearchParams({ floatingButtonSite: current });
+      if (floatingFrame.getAttribute('src') !== floatingUrl) {
+        floatingFrame.removeAttribute('data-ready');
+        floatingFrame.src = floatingUrl;
       }
     }
     var feedbackPanel = $('#regFeedbackSettings');

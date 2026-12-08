@@ -1399,6 +1399,11 @@ ul { list-style: none; margin: 0; padding: 0; }
 .fbp--embedded .fbp__card { max-width: 100%; }
 .fbp--embedded .fbp__top { flex-wrap: wrap; }
 .fbp--embedded .fbp__side { flex-basis: 210px; }
+.fbp--appearance-only .fbp__top { margin-bottom: 0; }
+.fbp--appearance-only .fbp__colors { margin-top: 0; }
+.fbp--appearance-only .fbp__style,
+.fbp--appearance-only .fbp__grid,
+.fbp--floating-settings .fbp__top { display: none; }
 .fbp--embedded .fbp__grid .pe__label { color: #8991a9; font-size: 14px; font-weight: 400; }
 
 :root[data-components-snapshot="true"] .stage:not([data-scenario^="ext-"]) :is(.rs-group--outer, .rs-ext--outer) { display: none; }
