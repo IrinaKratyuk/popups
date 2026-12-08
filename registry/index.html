@@ -14,13 +14,13 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.13.0/components/chips/chips.css">
 <!-- .pe — окно «Сайт» у «Подключить» (вид — как #salesPopup конструктора); стили только под .pe, шрифты cbuc-icons/cbuc-icons24 — ниже -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.13.0/components/property-editor/property-editor.css">
-<link rel="stylesheet" href="../page-editor.css">
-<link rel="stylesheet" href="../component-list.css">
-<link rel="stylesheet" href="../site-personal-data.css">
+<link rel="stylesheet" href="../src/css/page-editor.css">
+<link rel="stylesheet" href="../src/css/component-list.css">
+<link rel="stylesheet" href="../src/css/site-personal-data.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.21.0/components/close-button/close-button.css">
-<script src="../site-personal-data.js" defer></script>
-<script src="../extra-components.js"></script>
-<script src="../page-groups.js"></script>
+<script src="../src/js/site-personal-data.js" defer></script>
+<script src="../src/js/extra-components.js"></script>
+<script src="../src/js/page-groups.js"></script>
 <script>
   if (new URLSearchParams(location.search).get('embed') === 'params') {
     document.documentElement.classList.add('is-params-embed');
@@ -28,16 +28,16 @@
 </script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.13.0/components/input/input.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.13.0/components/button/button.css">
-<script src="../page-editor.js"></script>
-<link rel="stylesheet" href="../domain.css">
-<!-- Строка «QR-код» и окно «Табличка с QR-кодом» — общие ../qr.css и ../qr.js, как в конструкторе; стрелки — arrow-button кита -->
+<script src="../src/js/page-editor.js"></script>
+<link rel="stylesheet" href="../src/css/domain.css">
+<!-- Строка «QR-код» и окно «Табличка с QR-кодом» — общие ../src/css/qr.css и ../src/js/qr.js, как в конструкторе; стрелки — arrow-button кита -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.20.1/components/arrow-button/arrow-button.css">
 <!-- «Назад» кита — во вложенном списке цветов окна QR-кода -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.20.1/components/back/back.css">
-<link rel="stylesheet" href="../qr.css">
+<link rel="stylesheet" href="../src/css/qr.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.20.1/components/switch/switch.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.13.0/components/checkbox/checkbox.css">
-<link rel="stylesheet" href="../comp-catalog.css">
+<link rel="stylesheet" href="../src/css/comp-catalog.css">
 <!-- Тень прокрутки кита — у детали «Параметров», которую прокручивает навигация мастера -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.20.1/components/scroll-shadow/scroll-shadow.css">
 <script src="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.20.1/components/scroll-shadow/scroll-shadow.js"></script>
@@ -650,7 +650,7 @@ html, body{
   color: var(--c-text);
   cursor: pointer;
 }
-/* components/dropdownpopup/item_hover_background-color_menu — как у меню конструктора (styles.css --menu-item-hover) */
+/* components/dropdownpopup/item_hover_background-color_menu — как у меню конструктора (src/css/styles.css --menu-item-hover) */
 .menu__item:hover{ background: #f3f4f8; }
 
 /* Кнопка «+» стартового экрана — ховера в макете для неё нет,
@@ -1921,7 +1921,7 @@ html, body{
 .reg-cat[hidden]{ display: none; }
 .reg-price{ display: flex; align-items: center; gap: var(--o-s); min-height: 24px; font-size: var(--fs-m); letter-spacing: -.1974px; }
 .reg-price__label{ line-height: 1.4; color: var(--c-text-label); }
-/* Каталог — как виджет каталога на странице сайта в конструкторе (.site-catalog в ../styles.css):
+/* Каталог — как виджет каталога на странице сайта в конструкторе (.site-catalog в ../src/css/styles.css):
    «Найти» справа, плашки категорий 148×148 с названием сверху, под ними разделы с карточками на всю ширину */
 .reg-cat__price{ margin-bottom: 8px; }
 .reg-cat__empty{ margin: 0; font-size: var(--fs-m); color: var(--c-text-label); }
@@ -1932,7 +1932,7 @@ html, body{
 .reg-cat__tile::after{ content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.5); }
 .reg-cat::-webkit-scrollbar{ display: none; }
 .reg-cat > *{ flex: none; }
-/* Меню под плитками — как .site-h1 / .site-card в ../styles.css (страница «Меню» сайта), карточки по ширине плиток */
+/* Меню под плитками — как .site-h1 / .site-card в ../src/css/styles.css (страница «Меню» сайта), карточки по ширине плиток */
 .reg-cat__h{ padding: 8px 0; font-size: 28px; font-weight: 600; line-height: normal; letter-spacing: -.3948px; color: #000; }
 .reg-cat__h--next{ padding: 8px 0 0; }
 .reg-cat__cards{ width: 100%; display: flex; gap: 12px; padding-bottom: 8px; }
@@ -1955,7 +1955,7 @@ html, body{
 .master--data [data-reg-nav="general"] .master__name{ line-height: 24px; }
 
 
-/* Блок «Сайт» — как .rs-site в styles.css конструктора (Figma 2854:63032).
+/* Блок «Сайт» — как .rs-site в src/css/styles.css конструктора (Figma 2854:63032).
    Карточка — .params: фон, скругление и тень как у «Источников». */
 /* У карточек сайта и страницы одинаковые вертикальные поля. */
 .rs-site{ padding: var(--o-s) var(--o-m); }
@@ -1972,7 +1972,7 @@ html, body{
 .rs-site__props, .reg-delivery-card, .reg-page .pe__label{ font-size: var(--fs-m); letter-spacing: -.1974px; }
 .rs-site__props{ display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px; align-items: center; justify-items: start; grid-auto-rows: minmax(24px, auto); /* строка свойства 24, между свойствами 8 */ white-space: nowrap; }
 /* Иконка сайта (Figma DBmmGUNJ5Pwg8BsFOI5Kuv 7113:110857): круг 28 с рамкой #eaeaea; 28 в строке 24 — выступает на 2 сверху и снизу.
-   Ховер (Variant3): рамка #d0d0d0, белая вуаль 75% и иконка 16 #656c87 — как у миниатюры QR (../qr.css). Клик пока без действия */
+   Ховер (Variant3): рамка #d0d0d0, белая вуаль 75% и иконка 16 #656c87 — как у миниатюры QR (../src/css/qr.css). Клик пока без действия */
 .rs-site__favicon { position: relative; display: block; width: 28px; height: 28px; margin: -2px 0; padding: 0; overflow: hidden; border: 1px solid var(--border-border-color, #eaeaea); border-radius: 28px; background: #fff; cursor: pointer; }
 .rs-site__favicon:hover { border-color: var(--border-hover_border-color, #d0d0d0); }
 .rs-site__favicon img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -1985,15 +1985,15 @@ html, body{
 .rs-site__owner{ display: flex; align-items: center; gap: 4px; }
 .rs-site__val{ color: #2562aa; }
 .rs-site__clear{ font-size: 16px; color: #ccc; }
-/* Редактор «Адрес сайта» — общий ../domain.css (как в «Параметрах сайта» конструктора) */
+/* Редактор «Адрес сайта» — общий ../src/css/domain.css (как в «Параметрах сайта» конструктора) */
 
-/* Точки продаж — как .rs-params .sales-settings в styles.css конструктора. */
+/* Точки продаж — как .rs-params .sales-settings в src/css/styles.css конструктора. */
 /* Прежний вид: шапка компонента внутри белой плашки (фон, скругление и тень — от .params), до «Страниц» — 4 */
 .params.sales-settings{ position: relative; margin-top: var(--o-s); padding: 8px 0; }
 .sales-settings__head{ display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center; gap: 12px; height: 24px; margin-bottom: 4px; padding: 0 66px 0 12px; font-size: 14px; }
 .sales-settings__head > div{ display: flex; align-items: center; gap: 8px; font-size: var(--font-font-size-font-size_xl); font-weight: var(--font-font-weight-bold); letter-spacing: -.2256px; color: var(--components-heading-default_text-color_heading); }
 /* Название компонента — кнопка-ссылка: вид заголовка, на ховере — цвет ссылки. Клик откроет меню выбора компонента (меню — следующим шагом) */
-/* «Страница каталога» и «Страница товара», заголовок «Точки продаж» с «+» — как .comp-props и .sales-settings__sub в ../styles.css */
+/* «Страница каталога» и «Страница товара», заголовок «Точки продаж» с «+» — как .comp-props и .sales-settings__sub в ../src/css/styles.css */
 .comp-props{ padding: 0 12px; grid-auto-rows: 24px; row-gap: 8px; }
 .comp-props__pick{ padding: 0; border: 0; background: none; font: inherit; font-size: 14px; letter-spacing: inherit; color: #2562aa; cursor: pointer; }
 .comp-props > [hidden]{ display: none; } /* «Страница каталога» и «Страница товара» пока скрыты */
@@ -2003,7 +2003,7 @@ html, body{
    Здесь блок — flex, поля не схлопываются, поэтому у первой подгруппы своего поля нет */
 .sales-settings__head + .sales-settings__sub{ margin-top: 0; }
 .comp-props + .sales-settings__sub{ margin-top: 16px; } /* от последнего свойства (QR-код) до «Точек продаж» — 16 */
-/* иконки «Сайта» и компонента перед заголовками плашек — как в ../styles.css */
+/* иконки «Сайта» и компонента перед заголовками плашек — как в ../src/css/styles.css */
 .sales-settings__icon{ flex: none; width: 24px; height: 24px; }
 .sales-settings__head .sales-settings__icon{ margin-right: -2px; }
 /* «Точки продаж» с подписью «Прайс»: те же колонки, что у строк точек (1fr 1fr, gap 10, справа 66), «Прайс» — над колонкой прайса,
@@ -2015,7 +2015,7 @@ html, body{
 .sales-settings__sub--points:has(+ .sales-rows .sales-empty) .sales-settings__price,
 .sales-settings__sub--points:has(+ .sales-rows:empty) .sales-settings__price{ visibility: hidden; }
 
-/* Меню выбора страницы — .mw-menu.ls-mode из ../styles.css */
+/* Меню выбора страницы — .mw-menu.ls-mode из ../src/css/styles.css */
 .mw-menu[hidden]{ display: none; }
 .mw-menu{ position: absolute; z-index: 30; }
 .mw-menu.page-pick-menu{ width: max-content; min-width: 200px; max-width: 320px; }
@@ -2036,7 +2036,7 @@ html, body{
 .sales-add:hover{ box-shadow: inset 0 0 0 1px var(--border-hover_border-color); }
 .sales-add .icon{ font-size: 16px; color: var(--icon-icon-color); }
 .sales-rows{ align-self: stretch; }
-/* Точек нет (компонент переподключили или удалили последнюю) — текст со ссылкой, как .sales-empty в ../styles.css */
+/* Точек нет (компонент переподключили или удалили последнюю) — текст со ссылкой, как .sales-empty в ../src/css/styles.css */
 .sales-empty{ margin: 0; padding: 0 12px; font-size: 14px; line-height: 1.4; letter-spacing: -.1974px; color: #8991a9; }
 .sales-empty__link{ padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; color: #2562aa; cursor: pointer; }
 .sales-empty__link:hover{ text-decoration: underline; }
@@ -2046,9 +2046,9 @@ html, body{
 .sales-row__name > span:first-child{ overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sales-row__name .icon{ flex: none; width: 24px; height: 24px; font-size: 16px; color: #8991a9; }
 .sales-price{ text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
-/* прайс — кнопка-ссылка ui-kit в стиле default (.btn--link.btn--style-default): при наведении темнее и подчёркнуто, как в ../styles.css */
+/* прайс — кнопка-ссылка ui-kit в стиле default (.btn--link.btn--style-default): при наведении темнее и подчёркнуто, как в ../src/css/styles.css */
 .sales-price:hover{ color: var(--text-hover_text-color); text-decoration: underline; }
-/* Компонент без прайса («Услуги», «Отель»): у точек только название — колонки «Прайс» нет, как в ../styles.css */
+/* Компонент без прайса («Услуги», «Отель»): у точек только название — колонки «Прайс» нет, как в ../src/css/styles.css */
 .sales-settings__price, .sales-price{ display: none; }
 .sales-row__actions{ position: absolute; top: 0; right: 0; bottom: 0; display: none; align-items: center; gap: 6px; padding: 4px 8px 3px 6px; background: #f3f4f8; }
 .sales-row:hover .sales-row__actions{ display: flex; }
@@ -2056,7 +2056,7 @@ html, body{
 .sales-row__actions .icon{ font-size: 16px; color: #656c87; }
 .sales-row__actions [data-sales-delete] .icon{ color: #c2140a; } /* icon/danger_icon-color */
 .sales-row__actions [data-sales-delete]:hover .icon{ color: #8f0e07; }
-/* Панель выбора точек продаж — 1:1 с #salesPicker конструктора (.sales-picker в ../styles.css): стеком справа на всю высоту,
+/* Панель выбора точек продаж — 1:1 с #salesPicker конструктора (.sales-picker в ../src/css/styles.css): стеком справа на всю высоту,
    колонка 550 + тулбар 52. Открывают «+» блока, ссылка «точки продаж» в пустом блоке */
 .sales-picker{ position: absolute; z-index: 6; top: 0; right: 0; bottom: 0; width: 602px; display: flex; background: #f8f8f8; box-shadow: -6px 0 22px #0000001c, -2px 0 8px #00000005; color: #000; }
 .sales-picker[hidden]{ display: none; }
@@ -2119,7 +2119,7 @@ html, body{
 .connect-popup__hint{ margin: 8px 0 0; font-size: 16px; line-height: 1.4; color: #8991a9; }
 .connect-popup__hint a{ color: #2562aa; text-decoration: none; }
 .connect-popup__hint a:hover{ text-decoration: underline; }
-/* Чипсы блока «Компоненты» — как .rs-comps в styles.css конструктора.
+/* Чипсы блока «Компоненты» — как .rs-comps в src/css/styles.css конструктора.
    Компоненты взаимоисключающие: чипсы — у всех, кроме подключённого; чипса другого компонента заменяет подключённый (с подтверждением #comp-switch). */
 .sales-settings[hidden], .rs-comps[hidden], .rs-comps .chips[hidden]{ display: none; }
 .comp-group .sales-settings__head{ margin-bottom: 0; }
@@ -3356,7 +3356,7 @@ button.tpl-cat{ cursor: pointer; }
 .tile__shot--tpl{ position: relative; }
 .tile__shot--tpl .tpl-mini{ transform: scale(calc(432 / 1280)); }
 
-/* Окно «Домен будет создан…» — подтверждение конструктора (../styles.css .confirm, Figma nuC4KFMiS36uDWDUp9wKGl 4064:21938) */
+/* Окно «Домен будет создан…» — подтверждение конструктора (../src/css/styles.css .confirm, Figma nuC4KFMiS36uDWDUp9wKGl 4064:21938) */
 .dlg-layer{ position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; pointer-events: none; }
 .dlg-layer[hidden]{ display: none; }
 .dlg{
@@ -3386,7 +3386,7 @@ button.tpl-cat{ cursor: pointer; }
 .dlg--danger .dlg__marker{ background: #e02e2a; } /* components/popuptemplate/danger_marker_color */
 
 /* Превью шаблона «Электронного меню» — уменьшенная копия того, что открывает конструктор
-   (styles.css «Просмотр шаблона сайта»): «Главная» сайта 1280px, ужат до ширины плашки. */
+   (src/css/styles.css «Просмотр шаблона сайта»): «Главная» сайта 1280px, ужат до ширины плашки. */
 .tpl-mini{
   --g: 32px;
   position: absolute;
@@ -3455,7 +3455,7 @@ button.tpl-cat{ cursor: pointer; }
 .tpl-mini--4 .tpl-mini__ban-img{ right: auto; width: 48.125%; border-radius: 24px; background-image: url("../assets/img/templates/banners/split.jpg"); }
 .tpl-mini--4 .tpl-mini__ban-text{ align-items: flex-start; margin-left: calc(48.125% + 60px); text-align: left; }
 .tpl-mini:is(.tpl-mini--1, .tpl-mini--3) :is(.tpl-mini__phone, .tpl-mini__soc){ display: none; }
-/* Отель — те же раскладки, баннеры из Figma QJ9NRz32bhm1BUkVGsuti0 1454:3500; совпадают с конструктором (styles.css .stage[data-tpl-kind="hotel"]) */
+/* Отель — те же раскладки, баннеры из Figma QJ9NRz32bhm1BUkVGsuti0 1454:3500; совпадают с конструктором (src/css/styles.css .stage[data-tpl-kind="hotel"]) */
 .tpl-mini--hotel.tpl-mini--1 .tpl-mini__ban-img{ background-image: linear-gradient(rgba(0,0,0,.2), rgba(0,0,0,.2)), url("../assets/img/templates/banners/hotel-universal.jpg"); background-position: center; }
 .tpl-mini--hotel.tpl-mini--2 .tpl-mini__ban-img{ background-image: linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.6)), url("../assets/img/templates/banners/hotel-wide.jpg"); background-position: center 70%; }
 .tpl-mini--hotel.tpl-mini--3 .tpl-mini__ban{ background: linear-gradient(113deg, #3a5cbd, #0f172a); }
@@ -4102,8 +4102,8 @@ button.tpl-cat{ cursor: pointer; }
                 </h2>
               </section>
               <!-- Точки продаж компонента «Электронное меню» — 1:1 из «Параметров сайта» конструктора
-                   (Figma 2547:71389, .sales-settings в ../styles.css). Точки — первые две из ROOT_SALES
-                   в ../app.js; первая — основная (корона). На ховере строки — команды. -->
+                   (Figma 2547:71389, .sales-settings в ../src/css/styles.css). Точки — первые две из ROOT_SALES
+                   в ../src/js/app.js; первая — основная (корона). На ховере строки — команды. -->
               <section class="reg-products" id="regProducts" aria-label="Фотографии товаров" hidden></section>
               <section class="reg-products" id="regVenuePhotos" aria-label="Фотографии заведений" hidden></section>
               <section class="reg-news" id="regNews" aria-label="Лента новостей" hidden>
@@ -4234,11 +4234,11 @@ button.tpl-cat{ cursor: pointer; }
                 <div class="rs-site__props comp-props">
                   <span class="rs-site__label" hidden>Страница каталога</span><button class="comp-props__pick" hidden data-page-pick="catalog" type="button" aria-haspopup="menu" aria-controls="regPagePickMenu" aria-expanded="false">Меню</button>
                   <span class="rs-site__label" hidden>Страница товара</span><button class="comp-props__pick" hidden data-page-pick="product" type="button" aria-haspopup="menu" aria-controls="regPagePickMenu" aria-expanded="false">Карточка товара</button>
-                  <!-- QR-код — как в «Параметрах сайта» конструктора (../index.html, #compQr): миниатюра открывает окно, «Привязать» и «Распечатать» без точек продаж — предупреждение (qr.js) -->
+                  <!-- QR-код — как в «Параметрах сайта» конструктора (../index.html, #compQr): миниатюра открывает окно, «Привязать» и «Распечатать» без точек продаж — предупреждение (src/js/qr.js) -->
                   <span class="rs-site__label">QR-код</span>
                   <span class="comp-qr" id="regCompQr" data-qr-comp="restaurant"><button class="comp-qr__thumb" type="button" data-qr-open title="Настроить табличку с QR-кодом" aria-label="Настроить табличку с QR-кодом"><span class="comp-qr__icon" aria-hidden="true">&#xe915;</span></button></span>
                 </div>
-                <!-- Настройки каталога — как #compCatalog в конструкторе: группа чекбоксов «Доступно клиенту» и свойство «Выбор товара из <прайс>», только у «Электронного меню» и «Услуг» (../comp-catalog.js) -->
+                <!-- Настройки каталога — как #compCatalog в конструкторе: группа чекбоксов «Доступно клиенту» и свойство «Выбор товара из <прайс>», только у «Электронного меню» и «Услуг» (../src/js/comp-catalog.js) -->
                 <div class="comp-cat" id="regCompCatalog" data-cat-comp="restaurant"></div>
                 <!-- Две подгруппы: «Страницы» (каталог и товар) и «Точки продаж» с «+», как в «Параметрах сайта» конструктора -->
                 <div class="sales-settings__sub sales-settings__sub--points"><div><span id="regSalesPoints">Точки продаж</span><button class="sales-add" type="button" aria-label="Добавить точку продаж" title="Добавить точку продаж"><i class="icon" aria-hidden="true">&#xEADD;</i></button></div><span class="sales-settings__price">Прайс</span></div>
@@ -4663,7 +4663,7 @@ button.tpl-cat{ cursor: pointer; }
               (function(){
                 if (window.regSalesDeleteBound) return;
                 window.regSalesDeleteBound = true;
-                // Точек не осталось: в мастере группа скрыта, в блоке — «Добавьте ваши точки продаж…» (как salesRenderRows в ../app.js)
+                // Точек не осталось: в мастере группа скрыта, в блоке — «Добавьте ваши точки продаж…» (как salesRenderRows в ../src/js/app.js)
                 window.regSalesEmpty = function(){
                   var rows = document.querySelector('#regSales .sales-rows');
                   if (rows && !rows.querySelector('[data-sales-point], .sales-empty'))
@@ -4682,7 +4682,7 @@ button.tpl-cat{ cursor: pointer; }
               })();
               </script>
               <script>
-              /* Порядок точек — перетаскиванием, как в «Параметрах сайта» конструктора (../app.js, salesDragged):
+              /* Порядок точек — перетаскиванием, как в «Параметрах сайта» конструктора (../src/js/app.js, salesDragged):
                  тянется строка блока «Электронное меню» или пункт группы в мастере, порядок сразу повторяется
                  в другом списке (связь — data-sales-point). Первая точка — основная: корона у неё,
                  «Сделать текущей точкой» — у остальных; эта команда поднимает точку наверх. */
@@ -4766,7 +4766,7 @@ button.tpl-cat{ cursor: pointer; }
               })();
               </script>
               <script>
-              /* «Страница каталога» и «Страница товара» — как pagePick* в ../app.js: клик по ссылке открывает радиоменю
+              /* «Страница каталога» и «Страница товара» — как pagePick* в ../src/js/app.js: клик по ссылке открывает радиоменю
                  со страницами сайта (одно меню на оба свойства), выбор ставит страницу в ссылку; ✕ и клик мимо закрывают.
                  Страницы — демо, как в сценарии «В конструкторе». Разметку экрана перевставляет apply(), поэтому
                  слушаем document, а выбор живёт в тексте ссылки (после смены сайта — снова «Меню» и «Карточка товара»). */
@@ -5605,7 +5605,7 @@ button.tpl-cat{ cursor: pointer; }
         <div class="sales-picker__rail"><button class="sales-icon" id="regSalesPickerClose" type="button" aria-label="Отменить выбор"><img src="../assets/img/sales-close.svg" width="28" height="28" alt=""></button><span class="sales-icon" id="regSalesPickerSettings" title="Настройки списка"><span class="ico24">&#xEB66;</span></span><span class="sales-icon" id="regSalesPickerPlus" title="Добавить прайс" hidden><span class="ico24" style="color:#333">&#xEADD;</span></span><span class="sales-spacer"></span><span class="rp-help" aria-label="Помощь"><img src="../assets/img/help.svg" width="12" height="16" alt=""></span></div>
       </section>
       <script>
-      /* Выбор точек продаж — как salesPickerOpen / salesPickerRender в ../app.js (данные — ROOT_SALES и SALES_GROUPS оттуда).
+      /* Выбор точек продаж — как salesPickerOpen / salesPickerRender в ../src/js/app.js (данные — ROOT_SALES и SALES_GROUPS оттуда).
          Открывается «+» в блоке «Электронное меню», ссылкой «точки продаж» в пустом блоке.
          Отмечены подключённые точки (нет ни одной — два ресторана «Мили»). Галка: снятые точки уходят, новые встают в конец —
          в блоке и в мастере сразу (связь — data-sales-point); ✕ закрывает без изменений. */
@@ -6338,7 +6338,7 @@ button.tpl-cat{ cursor: pointer; }
   /* --- модель ---------------------------------------------------------------- */
   /* страница: имя, путь, доля визитов, отклики на визит (0 — откликов нет, как
      у «Контактов» в макете), среднее время в секундах */
-  /* group — компонент, в группе которого страница стоит в списке (как в списке страниц конструктора, ../app.js lsRender) */
+  /* group — компонент, в группе которого страница стоит в списке (как в списке страниц конструктора, ../src/js/app.js lsRender) */
   function P(name, path, w, cr, t, group){ return { name: name, path: path, w: w, cr: cr, t: t, group: group }; }
 
   // Подключённые в «Параметрах» компоненты по адресу сайта.
@@ -6347,10 +6347,10 @@ button.tpl-cat{ cursor: pointer; }
   window.regStoreComponentSettings = function(site, settings){ COMPONENT_SETTINGS[site] = settings; };
   var LAT = { а:'a', б:'b', в:'v', г:'g', д:'d', е:'e', ё:'e', ж:'zh', з:'z', и:'i', й:'y', к:'k', л:'l', м:'m', н:'n', о:'o', п:'p', р:'r', с:'s', т:'t', у:'u', ф:'f', х:'h', ц:'c', ч:'ch', ш:'sh', щ:'sch', ъ:'', ы:'y', ь:'', э:'e', ю:'yu', я:'ya' };
   function slug(s){ return s.toLowerCase().split('').map(function(ch){ return ch in LAT ? LAT[ch] : (/[a-z0-9]/.test(ch) ? ch : '-'); }).join('').replace(/-+/g, '-').replace(/^-|-$/g, ''); }
-  /* Список страниц из конструктора (../app.js regParams, list): адрес сайта → [{ name, group }] — набор и порядок
+  /* Список страниц из конструктора (../src/js/app.js regParams, list): адрес сайта → [{ name, group }] — набор и порядок
      левой панели конструктора. Страница, что есть в EXTRA, берёт оттуда путь, долю и время; новая — придуманные */
   var PAGE_LIST = {};
-  var GROUP_ORDER = ['restaurant', 'delivery', 'services', 'hotel']; // порядок компонентов, как COMP в ../app.js
+  var GROUP_ORDER = ['restaurant', 'delivery', 'services', 'hotel']; // порядок компонентов, как COMP в ../src/js/app.js
   function listPages(link, x){
     var list = PAGE_LIST[link];
     if (!list) return x.pages;
@@ -7208,7 +7208,7 @@ button.tpl-cat{ cursor: pointer; }
       var back = $('.sitehead', s);
       back.setAttribute('href', '#/' + origin);
       back.dataset.goto = origin;
-      // адрес в редакторе домена — тот же, что подписан на плитке (подключённый домен, см. ../domain.js)
+      // адрес в редакторе домена — тот же, что подписан на плитке (подключённый домен, см. ../src/js/domain.js)
       var dom = $('[data-domain]', s);
       if (dom) dom.dataset.siteAddress = current;
       // снят с публикации: домен не подключён, в шапке — «Опубликовать»; «Снять с публикации» в правой панели — только у опубликованного
@@ -7272,7 +7272,7 @@ button.tpl-cat{ cursor: pointer; }
   });
   /* «Оформление» у «Мили» — переход в конструктор (сценарий «В конструкторе» снаружи фрейма):
      в конструкторе собран именно этот сайт. У сайта, опубликованного из шаблона, — конструктор с этим шаблоном
-     (../app.js, reg:open-constructor с site): галочка и крестик возвращают на его карточку. */
+     (../src/js/app.js, reg:open-constructor с site): галочка и крестик возвращают на его карточку. */
   var CONSTRUCTOR_SITE = 'mili-yar.saby.ws';
   document.addEventListener('click', function(e){
     if (!e.target.closest('.topbar--site [data-site-design]') || window.parent === window) return;
@@ -7291,7 +7291,7 @@ button.tpl-cat{ cursor: pointer; }
     window.regCompSave?.();
     current = SITE_TPL[e.data.site] ? e.data.site : CONSTRUCTOR_SITE;
     origin = 'screen-1';
-    // всё — как в «Параметрах сайта» конструктора (../app.js, regParams): домен (не подключён — сайт не опубликован:
+    // всё — как в «Параметрах сайта» конструктора (../src/js/app.js, regParams): домен (не подключён — сайт не опубликован:
     // серое название, «Опубликовать»), точки продаж с прайсами, страницы каталога и товара
     var p = e.data.params;
     if (p && p.domain){ DOMAIN[current] = p.domain; UNPUBLISHED[current] = p.domain.state !== 'Connected'; }
@@ -7398,7 +7398,7 @@ button.tpl-cat{ cursor: pointer; }
     });
   }
 
-  /* «Опубликовать» в окне шаблона (конструктор, ../app.js): сайт появляется в реестре первой плиткой
+  /* «Опубликовать» в окне шаблона (конструктор, ../src/js/app.js): сайт появляется в реестре первой плиткой
      (сайт «Электронного меню» — и в реестре «Меню»), открывается его карточка на вкладке «Параметры»
      и окно «Домен будет создан…». Сайт новый — визитов и откликов нет; страницы — шаблона, они же у «Мили»
      (Главная, О нас, Профиль, Меню, Карточка товара). Превью на плитке — мини-копия шаблона, как на панели «Шаблоны». */
@@ -7441,7 +7441,7 @@ button.tpl-cat{ cursor: pointer; }
     location.hash = d.save ? '#/screen-2' : '#/screen-3';
     domainInfo.hidden = !!d.save;
   });
-  /* Окно «Домен будет создан…» — как подтверждение конструктора (../styles.css .confirm): закрывают «ОК» и Esc */
+  /* Окно «Домен будет создан…» — как подтверждение конструктора (../src/css/styles.css .confirm): закрывают «ОК» и Esc */
   var domainInfo = document.getElementById('domain-info');
   domainInfo.addEventListener('click', function(e){ if (e.target.closest('[data-domain-info-ok]')) domainInfo.hidden = true; });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') domainInfo.hidden = true; });
@@ -7580,7 +7580,7 @@ button.tpl-cat{ cursor: pointer; }
       '</' + tag + '>';
   }
 
-  /* Мини-копия шаблона n — те же шапка, баннер и каталог, что в конструкторе (app.js tplOpen / TPL_CATALOG). */
+  /* Мини-копия шаблона n — те же шапка, баннер и каталог, что в конструкторе (src/js/app.js tplOpen / TPL_CATALOG). */
   function miniHtml(n, kind){
     return '<div class="tpl-mini tpl-mini--' + n + (kind === 'hotel' ? ' tpl-mini--hotel' : '') + '" aria-hidden="true">' +
       '<div class="tpl-mini__head"><img class="tpl-mini__logo" src="../assets/img/site/logo.svg" alt="">' +
@@ -7677,7 +7677,7 @@ button.tpl-cat{ cursor: pointer; }
     if (e.key === 'Escape' && !panel.hidden) close();
   });
   window.addEventListener('hashchange', function(){ if (location.hash !== openedAt) close(); });
-  // конструктор (../app.js, regShow): возврат в реестр — стартовый экран без панели «Шаблоны»
+  // конструктор (../src/js/app.js, regShow): возврат в реестр — стартовый экран без панели «Шаблоны»
   // (крестик шаблона, панель сценариев)
   window.addEventListener('message', function(e){
     if (e.source !== window.parent || !e.data || e.data.type !== 'reg:home') return;
@@ -7799,9 +7799,9 @@ button.tpl-cat{ cursor: pointer; }
   window.addEventListener('hashchange', close);
 })();
 </script>
-<script src="../domain.js"></script>
-<script src="../qr.js"></script>
-<script src="../comp-catalog.js"></script>
+<script src="../src/js/domain.js"></script>
+<script src="../src/js/qr.js"></script>
+<script src="../src/js/comp-catalog.js"></script>
 <script>window.dispatchEvent(new Event('catalog-price-change'));</script>
 </body>
 </html>

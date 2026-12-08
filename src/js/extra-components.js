@@ -1,6 +1,6 @@
 window.ExtraComponents = (() => {
   const names = { news: 'Новости', gallery: 'Галерея', feedback: 'Обратная связь' };
-  const assets = new URL('assets/img/comp/', document.currentScript.src);
+  const assets = new URL('../../assets/img/comp/', document.currentScript.src);
   const prefix = 'popups:extra-components:';
   const fallback = new Map();
   function read(site) {

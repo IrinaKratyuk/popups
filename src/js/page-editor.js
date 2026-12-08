@@ -1,6 +1,6 @@
 const PageEditor = (() => {
   const $ = (selector, root) => root.querySelector(selector);
-  const closeIcon = new URL('assets/img/close-menu.svg', document.currentScript.src).href;
+  const closeIcon = new URL('../../assets/img/close-menu.svg', document.currentScript.src).href;
   const modeTemplate = document.createElement('template');
   modeTemplate.innerHTML = `<div class="pe__row open-mode">
                 <span class="pe__label">Способ отображения</span>

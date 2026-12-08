@@ -72,7 +72,7 @@
     ],
     team: [
       { label: 'Design', name: 'Смирнова Мария', links: [
-        { title: 'Описание', href: 'https://online.sbis.ru/shared/disk/8a1d0f8c-06f5-47f1-924b-23c7f2efd143' },
+        { title: 'Описание', href: 'https://project.sbis.ru/shared/disk/805483e0-8fbd-4b4a-8470-c879cfa44a94' },
       ] },
       { label: 'Develop', name: 'Сухоручкин Андрей', links: [
         { title: 'Разработка макета', href: 'https://online.sbis.ru/opendoc.html?guid=01a2074d-afd2-7c2b-a0bb-3d52051c939a&client=3' },

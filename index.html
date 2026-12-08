@@ -21,20 +21,20 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.21.0/components/right-sidebar/right-sidebar.css">
   <!-- шрифт сайта в макете -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500&display=swap">
-  <link rel="stylesheet" href="page-editor.css">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="component-list.css">
-  <link rel="stylesheet" href="site-personal-data.css">
+  <link rel="stylesheet" href="src/css/page-editor.css">
+  <link rel="stylesheet" href="src/css/styles.css">
+  <link rel="stylesheet" href="src/css/component-list.css">
+  <link rel="stylesheet" href="src/css/site-personal-data.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.21.0/components/close-button/close-button.css">
-  <script src="site-personal-data.js" defer></script>
-  <link rel="stylesheet" href="domain.css">
+  <script src="src/js/site-personal-data.js" defer></script>
+  <link rel="stylesheet" href="src/css/domain.css">
   <!-- arrow-button появился в ките позже 1.13.0 (стрелки «Стиль» и шевроны цветов в окне QR-кода) -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.20.1/components/arrow-button/arrow-button.css">
   <!-- «Назад» кита — во вложенном списке цветов окна QR-кода -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.20.1/components/back/back.css">
-  <link rel="stylesheet" href="qr.css">
+  <link rel="stylesheet" href="src/css/qr.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.20.1/components/switch/switch.css">
-  <link rel="stylesheet" href="comp-catalog.css">
+  <link rel="stylesheet" href="src/css/comp-catalog.css">
   <!-- master-list — мастер групп расширенного магазина и экспандеры групп страниц -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.21.0/components/master-list/master-list.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.20.1/components/scroll-shadow/scroll-shadow.css">
@@ -328,7 +328,7 @@
                 <div class="wg__content">
                   <img class="site-product__img" src="assets/img/site/product-card.png?v=2" width="756" height="768" alt="Карточка товара" draggable="false">
                   <div class="site-feedback" data-site-feedback></div>
-                  <!-- Виджет страницы компонента (вход, профиль, заказы): страница приходит со своим виджетом. Макета пока нет — название и демоданные (COMP_DEMO в app.js) -->
+                  <!-- Виджет страницы компонента (вход, профиль, заказы): страница приходит со своим виджетом. Макета пока нет — название и демоданные (COMP_DEMO в src/js/app.js) -->
                   <div class="site-compw" inert><div class="site-compw__name"></div><div class="site-compw__body"></div></div>
                 </div>
                 <div class="wg__toolbar">
@@ -428,7 +428,7 @@
             <div class="rs-site__title"><img class="sales-settings__icon" src="assets/img/comp/site.svg" width="24" height="24" alt=""><button class="sales-settings__toggle params-group-toggle" type="button" aria-expanded="true">Сайт<span class="ico sales-settings__toggle-arrow" aria-hidden="true">&#xE9AA;</span></button></div>
             <div class="rs-site__props">
               <span class="rs-site__label">Адрес сайта</span>
-              <!-- Редактор домена (Figma DRIJUUCPNarHomYAJ5eMqn, 14:1683) — та же разметка, что на вкладке «Данные» реестра; стили domain.css, поведение domain.js -->
+              <!-- Редактор домена (Figma DRIJUUCPNarHomYAJ5eMqn, 14:1683) — та же разметка, что на вкладке «Данные» реестра; стили src/css/domain.css, поведение src/js/domain.js -->
               <div class="dom dom--saby" data-domain>
                 <div class="dom__form">
                   <label class="dom__input"><input class="dom__text" type="text" placeholder="mycompany" aria-label="Адрес сайта" spellcheck="false" autocomplete="off"><span class="dom__zone">.saby.ru</span></label>
@@ -472,11 +472,11 @@
             <div class="rs-site__props comp-props">
               <span class="rs-site__label" hidden>Страница каталога</span><button class="sales-empty__link comp-props__pick" hidden data-page-pick="catalog" type="button" aria-haspopup="menu" aria-controls="pagePickMenu" aria-expanded="false">Выберите</button>
               <span class="rs-site__label" hidden>Страница товара</span><button class="sales-empty__link comp-props__pick" hidden data-page-pick="product" type="button" aria-haspopup="menu" aria-controls="pagePickMenu" aria-expanded="false">Выберите</button>
-              <!-- QR-код: миниатюра (ховер — карандаш, клик — окно «Табличка с QR-кодом»), «Привязать» и «Распечатать» без точек продаж — предупреждение (qr.js). Стили qr.css, поведение qr.js; та же разметка — в «Параметрах» реестра -->
+              <!-- QR-код: миниатюра (ховер — карандаш, клик — окно «Табличка с QR-кодом»), «Привязать» и «Распечатать» без точек продаж — предупреждение (src/js/qr.js). Стили src/css/qr.css, поведение src/js/qr.js; та же разметка — в «Параметрах» реестра -->
               <span class="rs-site__label">QR-код</span>
               <span class="comp-qr" id="compQr" data-qr-comp="restaurant"><button class="comp-qr__thumb" type="button" data-qr-open title="Настроить табличку с QR-кодом" aria-label="Настроить табличку с QR-кодом"><span class="comp-qr__icon" aria-hidden="true">&#xe915;</span></button></span>
             </div>
-            <!-- Настройки каталога — свойство «Выбор товара из <прайс>» и «Доступно клиенту» с группой чекбоксов (дописываются в .comp-props после QR-кода), только у «Электронного меню» и «Услуг» (comp-catalog.js, comp-catalog.css). Так же — в «Данных» реестра -->
+            <!-- Настройки каталога — свойство «Выбор товара из <прайс>» и «Доступно клиенту» с группой чекбоксов (дописываются в .comp-props после QR-кода), только у «Электронного меню» и «Услуг» (src/js/comp-catalog.js, src/css/comp-catalog.css). Так же — в «Данных» реестра -->
             <div class="comp-cat" id="compCatalog" data-cat-comp="restaurant"></div>
             <!-- Две подгруппы: «Страницы» (каталог и товар) и «Точки продаж» с «+». Так же — в «Параметрах» реестра -->
             <div class="sales-settings__sub sales-settings__sub--points"><div><span id="salesSettingsPoints">Точки продаж</span><button class="btn btn--filled btn--style-pale btn--size-m rs-plus" type="button" data-sales-add aria-label="Добавить точку продаж" title="Добавить точку продаж"><span class="btn__icon">&#xEADD;</span></button></div><span class="sales-settings__price">Прайс</span></div>
@@ -515,7 +515,7 @@
 
       <!-- Точки продаж: Figma 2560:97159, 2596:110271. Выбор — отдельная стек-панель 2596:108382. -->
       <!-- Окно точек продаж «Электронного меню» — прежний вид из макета: заголовок «Точки продаж», «+» в шапке, в облачке только строки точек -->
-      <!-- Шапка и облачко — .pe из ui-kit, как у окна новой страницы (#lsNew); название не меняется — .pe__name--static. PropertyEditor не монтируем: кнопки шапки ведёт app.js -->
+      <!-- Шапка и облачко — .pe из ui-kit, как у окна новой страницы (#lsNew); название не меняется — .pe__name--static. PropertyEditor не монтируем: кнопки шапки ведёт src/js/app.js -->
       <section class="pe sales-popup" id="salesPopup" role="dialog" aria-label="Точки продаж" hidden>
         <header class="pe__head">
           <span class="pe__name pe__name--static">Точки продаж</span>
@@ -529,7 +529,7 @@
         <div class="pe__body"><div class="pe__card sales-popup__card"><div class="sales-rows" id="salesPopupRows"></div></div></div>
       </section>
       <!-- Настройки каталога (Figma WHZ4ZSm4wRMrxQPWqEk5Wk 2547:84587): .pe из ui-kit, открывается шестерёнкой тулбара каталога по левому верхнему углу виджета.
-           Внутри пока только ховер: выбор не меняется. Плитки вариантов рисует app.js (catSetTiles) -->
+           Внутри пока только ховер: выбор не меняется. Плитки вариантов рисует src/js/app.js (catSetTiles) -->
       <section class="pe catset" id="catSet" aria-label="Настройки каталога" hidden>
         <header class="pe__head">
           <span class="pe__name pe__name--static">Меню ресторана</span>
@@ -1051,12 +1051,12 @@
   <script src="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.13.0/components/property-editor/property-editor.js"></script>
   <script src="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.21.0/components/pg-editors/pg-editors.js"></script>
   <script src="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.20.1/components/scroll-shadow/scroll-shadow.js"></script>
-  <script src="domain.js"></script>
-  <script src="qr.js"></script>
-  <script src="comp-catalog.js"></script>
-  <script src="page-editor.js"></script>
-  <script src="extra-components.js"></script>
-  <script src="page-groups.js"></script>
-  <script src="app.js"></script>
+  <script src="src/js/domain.js"></script>
+  <script src="src/js/qr.js"></script>
+  <script src="src/js/comp-catalog.js"></script>
+  <script src="src/js/page-editor.js"></script>
+  <script src="src/js/extra-components.js"></script>
+  <script src="src/js/page-groups.js"></script>
+  <script src="src/js/app.js"></script>
 </body>
 </html>

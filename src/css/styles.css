@@ -1,10 +1,10 @@
 /* ---------- Шрифты ---------- */
 /* Inter 3.19 (rsms) — как в Figma; переменный (официальный релиз, Inter Web), чтобы тёмные темы могли взять 350 (--acc-weight) */
-@font-face { font-family: "Inter"; font-weight: 100 900; font-style: normal; font-display: block; src: url("assets/fonts/Inter/Inter-roman.var.woff2") format("woff2"); }
-@font-face { font-family: "Inter"; font-weight: 100 900; font-style: italic; font-display: block; src: url("assets/fonts/Inter/Inter-italic.var.woff2") format("woff2"); }
-@font-face { font-family: "Accordion-Font"; src: url("assets/fonts/Accordion-Font.ttf") format("truetype"); font-display: block; }
-@font-face { font-family: "cbuc-icons"; src: url("assets/fonts/cbuc-icons.ttf") format("truetype"); font-display: block; }
-@font-face { font-family: "cbuc-icons24"; src: url("assets/fonts/cbuc-icons24.ttf") format("truetype"); font-display: block; }
+@font-face { font-family: "Inter"; font-weight: 100 900; font-style: normal; font-display: block; src: url("../../assets/fonts/Inter/Inter-roman.var.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 100 900; font-style: italic; font-display: block; src: url("../../assets/fonts/Inter/Inter-italic.var.woff2") format("woff2"); }
+@font-face { font-family: "Accordion-Font"; src: url("../../assets/fonts/Accordion-Font.ttf") format("truetype"); font-display: block; }
+@font-face { font-family: "cbuc-icons"; src: url("../../assets/fonts/cbuc-icons.ttf") format("truetype"); font-display: block; }
+@font-face { font-family: "cbuc-icons24"; src: url("../../assets/fonts/cbuc-icons24.ttf") format("truetype"); font-display: block; }
 
 /* ---------- Токены (значения из Figma) ---------- */
 :root {
@@ -552,7 +552,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 .sec__hint { font-size: 12px; letter-spacing: -.1692px; color: var(--text-readonly_text-color); }
 .sec__menu[hidden] { display: none; }
 .sec__fill.is-none { padding: 0; background: none; }
-.sec__fill.is-none .pe__swatch { border: 0; background: url("assets/img/fill-none.svg") center / 24px no-repeat; }
+.sec__fill.is-none .pe__swatch { border: 0; background: url("../../assets/img/fill-none.svg") center / 24px no-repeat; }
 /* ширина контента из настроек секции; без настройки контент занимает всю секцию */
 .site-blank__section > .wg, .site-section > .wg, .site-ext > .wg { width: 100%; max-width: var(--sec-content-w, none); margin-inline: auto; }
 
@@ -951,13 +951,13 @@ ul { list-style: none; margin: 0; padding: 0; }
 .sales-option { display: flex; align-items: center; gap: 23px; min-height: 31px; padding: 4px 16px 3px 4px; font-size: 14px; letter-spacing: -.1974px; cursor: pointer; }
 .sales-option input, .sales-checkbox { width: 13px; height: 13px; margin: 0; flex: none; }
 .sales-option--price { gap: 43px; }
-.sales-option input[type="checkbox"], .sales-checkbox { appearance: none; border: 0; border-radius: 0; background: url('assets/img/sales-unchecked.svg') center / 13px 13px no-repeat; cursor: pointer; }
+.sales-option input[type="checkbox"], .sales-checkbox { appearance: none; border: 0; border-radius: 0; background: url('../../assets/img/sales-unchecked.svg') center / 13px 13px no-repeat; cursor: pointer; }
 .sales-option input[type="checkbox"]:not(:checked) { opacity: 0; }
 .sales-option:hover input[type="checkbox"], .sales-option:focus-within input[type="checkbox"] { opacity: 1; }
-.sales-option:hover input[type="checkbox"]:not(:checked), .sales-checkbox:hover { background-image: url('assets/img/sales-unchecked-hover.svg'); }
-.sales-option input[type="checkbox"]:checked, .sales-checkbox:checked { background-image: url('assets/img/sales-checked.svg'); }
-.sales-option:hover input[type="checkbox"]:checked { background-image: url('assets/img/sales-checked-hover.svg'); }
-.sales-checkbox:indeterminate { background-image: url('assets/img/sales-partial.svg'); }
+.sales-option:hover input[type="checkbox"]:not(:checked), .sales-checkbox:hover { background-image: url('../../assets/img/sales-unchecked-hover.svg'); }
+.sales-option input[type="checkbox"]:checked, .sales-checkbox:checked { background-image: url('../../assets/img/sales-checked.svg'); }
+.sales-option:hover input[type="checkbox"]:checked { background-image: url('../../assets/img/sales-checked-hover.svg'); }
+.sales-checkbox:indeterminate { background-image: url('../../assets/img/sales-partial.svg'); }
 .sales-option input:focus-visible, .sales-checkbox:focus-visible { outline: 2px solid #7b62f8; outline-offset: 2px; }
 .sales-picker__rail { width: 52px; border-left: 2px solid #0000000a; display: flex; flex-direction: column; align-items: center; padding: 7px 10px 6px 12px; gap: 7px; }
 .sales-picker__rail .sales-icon { width: 32px; height: 32px; }
@@ -1177,9 +1177,9 @@ ul { list-style: none; margin: 0; padding: 0; }
 .fbp__arrow::before { content: ""; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; border-left: 1.5px solid #333; border-bottom: 1.5px solid #333; transform: translate(-30%, -50%) rotate(45deg); }
 .fbp__arrow--next::before { transform: translate(-70%, -50%) rotate(225deg); }
 .fbp__rail { position: absolute; right: 0; top: 0; bottom: 0; width: 54px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding-top: 7px; }
-.fbp__rail::after { content: ""; position: absolute; inset: 122px 0 0; background: url("assets/img/feedback/panel-bg.png") -694px -134px no-repeat; pointer-events: none; }
+.fbp__rail::after { content: ""; position: absolute; inset: 122px 0 0; background: url("../../assets/img/feedback/panel-bg.png") -694px -134px no-repeat; pointer-events: none; }
 .fbp__rail .btn { flex: none; --btn-is: 24px; --btn-if: "cbuc-icons24"; }
-.fbp__access-icon { background: url("assets/img/feedback/panel-bg.png") -708px -62px no-repeat; mix-blend-mode: multiply; }
+.fbp__access-icon { background: url("../../assets/img/feedback/panel-bg.png") -708px -62px no-repeat; mix-blend-mode: multiply; }
 
 /* Цвета из панели обратной связи: пока переменных нет, всё как в общих стилях */
 .site-float__button, .site-link__button, .site-feedback__send { --s-fill: var(--fb-accent, var(--background-contrast-primary_color)); --s-fill-h: var(--fb-accent, var(--background-contrast-primary_hover_color)); --s-fill-a: var(--fb-accent, var(--background-contrast-primary_active_color)); }
@@ -1295,11 +1295,11 @@ ul { list-style: none; margin: 0; padding: 0; }
 /* 1 «Универсальный» (1601): узкий сайт, скруглённый баннер, фото под вуалью, текст по центру */
 .stage[data-tpl="1"] .content { --site-gutter: 120px; }
 .stage[data-tpl="1"] .tpl-banner { aspect-ratio: 1300 / 500; border-radius: 24px; }
-.stage[data-tpl="1"] .tpl-banner__img { background-image: linear-gradient(rgba(0, 0, 0, .3), rgba(0, 0, 0, .3)), url("assets/img/templates/banners/universal.jpg"); background-position: center 70%; }
+.stage[data-tpl="1"] .tpl-banner__img { background-image: linear-gradient(rgba(0, 0, 0, .3), rgba(0, 0, 0, .3)), url("../../assets/img/templates/banners/universal.jpg"); background-position: center 70%; }
 /* 2 «Широкий сайт» (1605): на всю ширину, фото с тёмной фактурой, текст слева */
 .stage[data-tpl="2"] .site-banner { padding: 0; }
 .stage[data-tpl="2"] .tpl-banner { justify-content: flex-start; padding: 0 var(--site-gutter); }
-.stage[data-tpl="2"] .tpl-banner__img { background-image: linear-gradient(rgba(0, 0, 0, .45), rgba(0, 0, 0, .45)), url("assets/img/templates/banners/wide.jpg"); } /* затемнение — чтобы читался текст */
+.stage[data-tpl="2"] .tpl-banner__img { background-image: linear-gradient(rgba(0, 0, 0, .45), rgba(0, 0, 0, .45)), url("../../assets/img/templates/banners/wide.jpg"); } /* затемнение — чтобы читался текст */
 .stage[data-tpl="2"] .tpl-banner__text { align-items: flex-start; text-align: left; }
 /* 3 «Всё в одном месте» (зелёный): градиент без фото, над названием — разделы */
 .stage[data-tpl="3"] .tpl-banner { aspect-ratio: 1300 / 450; border-radius: 24px; background: linear-gradient(135deg, #3f6e4c, #1e3627); }
@@ -1307,13 +1307,13 @@ ul { list-style: none; margin: 0; padding: 0; }
 .stage[data-tpl="3"] .tpl-banner__tags { display: block; }
 /* 4 «Мой шаблон» (1606): фото слева — 770 из 1600, текст справа на сером, выровнен влево */
 .stage[data-tpl="4"] .tpl-banner { justify-content: flex-start; background: #f3f4f6; color: #222; }
-.stage[data-tpl="4"] .tpl-banner__img { right: auto; width: 48.125%; border-radius: 24px; background-image: url("assets/img/templates/banners/split.jpg"); }
+.stage[data-tpl="4"] .tpl-banner__img { right: auto; width: 48.125%; border-radius: 24px; background-image: url("../../assets/img/templates/banners/split.jpg"); }
 .stage[data-tpl="4"] .tpl-banner__text { align-items: flex-start; margin-left: calc(48.125% + 60px); text-align: left; }
 /* Отель — те же раскладки, баннеры Figma QJ9NRz32bhm1BUkVGsuti0 1454:3500 (фото с затемнением, синий градиент) */
-.stage[data-tpl-kind="hotel"][data-tpl="1"] .tpl-banner__img { background-image: linear-gradient(rgba(0, 0, 0, .2), rgba(0, 0, 0, .2)), url("assets/img/templates/banners/hotel-universal.jpg"); background-position: center; }
-.stage[data-tpl-kind="hotel"][data-tpl="2"] .tpl-banner__img { background-image: linear-gradient(rgba(0, 0, 0, .6), rgba(0, 0, 0, .6)), url("assets/img/templates/banners/hotel-wide.jpg"); background-position: center 70%; }
+.stage[data-tpl-kind="hotel"][data-tpl="1"] .tpl-banner__img { background-image: linear-gradient(rgba(0, 0, 0, .2), rgba(0, 0, 0, .2)), url("../../assets/img/templates/banners/hotel-universal.jpg"); background-position: center; }
+.stage[data-tpl-kind="hotel"][data-tpl="2"] .tpl-banner__img { background-image: linear-gradient(rgba(0, 0, 0, .6), rgba(0, 0, 0, .6)), url("../../assets/img/templates/banners/hotel-wide.jpg"); background-position: center 70%; }
 .stage[data-tpl-kind="hotel"][data-tpl="3"] .tpl-banner { background: linear-gradient(113deg, #3a5cbd, #0f172a); }
-.stage[data-tpl-kind="hotel"][data-tpl="4"] .tpl-banner__img { background-image: url("assets/img/templates/banners/hotel-split.jpg"); }
+.stage[data-tpl-kind="hotel"][data-tpl="4"] .tpl-banner__img { background-image: url("../../assets/img/templates/banners/hotel-split.jpg"); }
 
 /* каталог шаблона (app.js TPL_CATALOG) — как на превью шаблонов: поиск справа, плитки разделов, раздел и подраздел, карточки с ценой в плашке */
 .tpl-catalog { display: none; }
