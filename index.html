@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.13.0/components/input/input.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.13.0/components/checkbox/checkbox.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.13.0/components/chips/chips.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.13.0/components/property-editor/property-editor.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.21.0/components/property-editor/property-editor.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.21.0/components/pg-editors/pg-editors.css">
   <!-- left-sidebar появился в ките позже 1.13.0; его CSS берёт только токены, которые есть и в 1.13.0 -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.20.1/components/left-sidebar/left-sidebar.css">
@@ -580,13 +580,7 @@
               <div class="fbp__card"><div class="site-feedback" id="fbForm" data-site-feedback></div></div>
               <div class="fbp__side">
                 <div class="fbp__line fbp__style"><h3 class="sales-settings__sub fbp__label">Стиль</h3><button type="button" class="btn btn--link btn--style-link btn--size-m"><span class="btn__caption">Основной стиль</span></button></div>
-                <div class="fbp__colors">
-                  <div class="fbp__color" data-pe-row="accent"><button type="button" class="pe__swatch" data-pe-color="#f6733c" data-pe-title="Акценты" aria-label="Цвет акцентов"></button>Акценты</div>
-                  <div class="fbp__color" data-pe-row="bg"><button type="button" class="pe__swatch" data-pe-color="#f3f3f3" data-pe-title="Фон" aria-label="Цвет фона"></button>Фон</div>
-                  <div class="fbp__color" data-pe-row="head"><button type="button" class="pe__swatch" data-pe-color="#000000" data-pe-title="Заголовки" aria-label="Цвет заголовков"></button>Заголовки</div>
-                  <div class="fbp__color" data-pe-row="text"><button type="button" class="pe__swatch" data-pe-color="#000000" data-pe-title="Текст" aria-label="Цвет текста"></button>Текст</div>
-                </div>
-                <div class="fbp__line"><h3 class="sales-settings__sub fbp__label">Поля</h3><button type="button" class="btn btn--filled btn--style-pale btn--size-m btn--icon" aria-label="Добавить поле"><span class="btn__icon">&#xE95D;</span></button></div>
+                <div class="fbp__line"><h3 class="rs-site__title fbp__label">Поля</h3><button type="button" class="btn btn--filled btn--style-pale btn--size-m rs-plus" aria-label="Добавить поле" title="Добавить поле"><span class="btn__icon">&#xEADD;</span></button></div>
                 <div class="fbp__chips" id="fbChips">
                   <button type="button" class="chips chips--contrast chips--size-m" data-fb-chip="name"><span class="chips__caption">Имя</span></button>
                   <button type="button" class="chips chips--contrast chips--size-m" data-fb-chip="phone"><span class="chips__caption">Телефон</span></button>
@@ -596,7 +590,14 @@
                 </div>
               </div>
             </div>
-            <div class="fbp__grid" data-fb-for="float">
+            <div class="fbp__line fbp__floating-toggle" hidden>
+              <h3 class="rs-site__title fbp__label" id="fbFloatingLabel">Плавающая кнопка</h3>
+              <label class="switch switch--size-s">
+                <input class="switch__input" type="checkbox" role="switch" id="fbFloatingSwitch" aria-labelledby="fbFloatingLabel" aria-controls="fbFloatingSettings">
+                <span class="switch__button"></span>
+              </label>
+            </div>
+            <div class="fbp__grid" id="fbFloatingSettings" data-fb-for="float">
               <div class="fbp__show">
                 <span class="pe__label">Показывать</span>
                 <div class="tumbler" id="fbKind" role="radiogroup" aria-label="Показывать">
@@ -848,6 +849,44 @@
       </section>
 
       <!-- Настройки кнопки (Figma WHZ4ZSm4wRMrxQPWqEk5Wk 2863:49501): окно — .pe, поля и кнопки — .input и .btn из ui-kit. Меняется только текст, остальное пока с ховером -->
+      <section class="pe btnset" id="feedbackWidgetEditor" role="dialog" aria-label="Форма обратной связи" hidden></section>
+      <template id="feedbackWidgetEditorTemplate">
+        <header class="pe__head">
+          <span class="pe__name pe__name--static">Форма обратной связи</span>
+          <div class="pe__cmds">
+            <button type="button" class="btn btn--link btn--style-label btn--icon pe__reset" aria-label="Сбросить настройки"><span class="btn__icon">&#xe629;</span></button>
+            <button type="button" class="btn btn--filled btn--style-success btn--icon btn--size-l pe__done" aria-label="Сохранить и выйти"><span class="btn__icon">&#xe75e;</span></button>
+            <button type="button" class="close-button close-button--link-button pe__close" aria-label="Закрыть"></button>
+          </div>
+        </header>
+        <div class="pe__body">
+          <div class="pe__card pe__card--size">
+            <div class="pe__size-editor" data-pe-editor="size"></div>
+            <button type="button" class="arrow-button pe__arrow" data-pe-open="size" aria-label="Ограничения размера"></button>
+          </div>
+          <div class="pe__card">
+            <div class="pe__rows">
+              <div class="pe__row pe__row--style" data-pe-row="radius" hidden><span class="pe__label pe__label--style">Скругления</span><div class="pe__row-body" data-pe-editor="radius"></div></div>
+              <div class="pe__row pe__row--style" data-pe-row="border" hidden><span class="pe__label pe__label--style">Границы</span><div class="pe__row-body" data-pe-editor="border"></div></div>
+              <div class="pe__row pe__row--style" data-pe-row="shadow" hidden><span class="pe__label pe__label--style">Тень</span><div class="pe__row-body" data-pe-editor="shadow"></div></div>
+              <div class="pe__row pe__row--style" data-pe-row="background" hidden><span class="pe__label pe__label--style">Фон</span><div class="pe__row-body" data-pe-editor="background"></div></div>
+            </div>
+          </div>
+          <div class="pe__chips">
+            <button type="button" class="chips chips--optional" data-pe-chip="radius"><span class="chips__caption">Скругления</span></button>
+            <button type="button" class="chips chips--optional" data-pe-chip="border"><span class="chips__caption">Границы</span></button>
+            <button type="button" class="chips chips--optional" data-pe-chip="shadow"><span class="chips__caption">Тень</span></button>
+            <button type="button" class="chips chips--optional" data-pe-chip="background"><span class="chips__caption">Фон</span></button>
+          </div>
+        </div>
+        <div class="pe__screen" data-pe-screen="size" hidden>
+          <header class="pe__head">
+            <button type="button" class="back back--size-4xl back--functional-button back--style-default back--icon-primary pe__back" aria-label="Назад"><span class="back__icon"></span></button>
+            <span class="pe__name pe__name--static">Размер</span>
+          </header>
+          <div class="pe__body"><div class="pe__card"><div data-pe-editor="size"></div></div></div>
+        </div>
+      </template>
       <section class="pe btnset" id="btnSet" aria-label="Настройки кнопки" hidden>
         <header class="pe__head">
           <span class="pe__name pe__name--static">Кнопка</span>
@@ -862,7 +901,7 @@
             <button type="button" class="btnset__icon" aria-label="Выбрать иконку"><img id="btnSetIconPick" src="assets/img/btn-icon-pick.svg" width="18" height="18" alt=""><span class="btnset__glyph" id="btnSetGlyph" hidden>&#xEB45;</span></button>
             <label class="input input--size-m"><span class="input__body"><span class="input__field"><input class="input__control" id="btnSetText" placeholder="Текст на кнопке" aria-label="Текст кнопки"></span></span></label>
           </div>
-          <div class="pe__card">
+          <div class="pe__card btnset__click-settings">
             <div class="pe__rows">
               <div class="pe__row">
                 <span class="pe__label">По клику</span>
@@ -873,13 +912,12 @@
                   <button type="button" class="btnset__list" aria-label="Выбрать из списка"><img src="assets/img/lookup-list.svg" width="12" height="9" alt=""></button>
                 </div>
                 <div class="pe__row-body btnset__lookup" id="btnSetPicked" hidden>
-                  <span>Открыть</span><i class="btnset__sep"></i><span class="btnset__page" id="btnSetPage"></span>
+                  <span>Открыть окно</span><i class="btnset__sep"></i><span class="btnset__page" id="btnSetPage"></span>
                   <button type="button" class="btnset__clear" aria-label="Очистить">&#xe66c;</button>
                   <span class="pe__spacer"></span>
                   <button type="button" class="btnset__list btnset__list--font" aria-label="Выбрать из списка">&#xea90;</button>
                 </div>
               </div>
-              <div data-open-mode></div>
               <div data-pos-editor></div>
             </div>
           </div>
@@ -887,7 +925,7 @@
             <div class="pe__rows">
               <div class="pe__row">
                 <span class="pe__label">Стиль</span>
-                <div class="pe__row-body"><button type="button" class="btn btn--filled btn--style-primary btn--size-m"><span class="btn__caption">Круглая</span></button><span class="pe__spacer"></span><button type="button" class="pe__arrow" aria-label="Все стили"></button></div>
+                <div class="pe__row-body"><button type="button" class="btn btn--filled btn--style-primary btn--size-m btnset__style-preview"><span class="btn__caption">Круглая</span></button><span class="pe__spacer"></span><button type="button" class="pe__arrow" aria-label="Все стили"></button></div>
               </div>
               <div class="pe__row">
                 <span class="pe__label">Цвет</span>
@@ -915,7 +953,7 @@
         </div>
         <div class="mw-menu btnset-menu" id="btnSetMenu" role="menu" aria-label="Действие по клику" hidden>
           <div class="mw-menu__list">
-            <button class="mw-menu__item btnset-menu__item" type="button" role="menuitem" id="btnSetOpenPage"><span class="btnset-menu__ico" aria-hidden="true">&#xea49;</span><span class="mw-menu__text">Открыть страницу сайта</span><span class="btnset-menu__arrow" aria-hidden="true">&#xe9ab;</span><span class="pin" aria-hidden="true"><img src="assets/img/pin-cursor.svg" width="15" height="15" alt=""></span></button>
+            <button class="mw-menu__item btnset-menu__item" type="button" role="menuitem" id="btnSetOpenWindow"><span class="btnset-menu__ico" aria-hidden="true">&#xea49;</span><span class="mw-menu__text">Открыть окно</span><span class="btnset-menu__arrow" aria-hidden="true">&#xe9ab;</span><span class="pin" aria-hidden="true"><img src="assets/img/pin-cursor.svg" width="15" height="15" alt=""></span></button>
             <button class="mw-menu__item btnset-menu__item" type="button" role="menuitem"><span class="btnset-menu__ico" aria-hidden="true">&#xeb75;</span><span class="mw-menu__text">Пролистать к блоку</span><span class="btnset-menu__arrow" aria-hidden="true">&#xe9ab;</span></button>
             <button class="btn btn--link btn--style-link btnset-menu__all" type="button"><span class="btn__caption">Все действия</span></button>
           </div>
@@ -1048,8 +1086,8 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.13.0/components/demo-frame/demo-frame.js"></script>
-  <script src="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.13.0/components/property-editor/property-editor.js"></script>
   <script src="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.21.0/components/pg-editors/pg-editors.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.21.0/components/property-editor/property-editor.js"></script>
   <script src="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.20.1/components/scroll-shadow/scroll-shadow.js"></script>
   <script src="src/js/domain.js"></script>
   <script src="src/js/qr.js"></script>

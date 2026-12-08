@@ -3,14 +3,14 @@ const PageEditor = (() => {
   const closeIcon = new URL('../../assets/img/close-menu.svg', document.currentScript.src).href;
   const modeTemplate = document.createElement('template');
   modeTemplate.innerHTML = `<div class="pe__row open-mode">
-                <span class="pe__label">Способ отображения</span>
+                <span class="pe__label">Тип отображения</span>
                 <button class="btn btn--link btn--style-link btn--size-m open-mode__value" type="button" aria-haspopup="menu" aria-expanded="false"></button>
               </div>
-        <div class="mw-menu ls-mode open-mode__menu" role="menu" aria-label="Способ отображения" hidden>
+        <div class="mw-menu ls-mode open-mode__menu" role="menu" aria-label="Тип отображения" hidden>
           <div class="mw-menu__list">
-            <button class="mw-menu__item ls-mode__item" type="button" role="menuitemradio" aria-checked="false" data-mode="window"><span class="ls-mode__toggle"></span><span class="mw-menu__text">В новом окне</span></button>
-            <button class="mw-menu__item ls-mode__item" type="button" role="menuitemradio" aria-checked="false" data-mode="page"><span class="ls-mode__toggle"></span><span class="mw-menu__text">На странице</span></button>
-            <button class="mw-menu__item ls-mode__item" type="button" role="menuitemradio" aria-checked="false" data-mode="both"><span class="ls-mode__toggle"></span><span class="mw-menu__text">В окне и на странице</span></button>
+            <button class="mw-menu__item ls-mode__item" type="button" role="menuitemradio" aria-checked="false" data-mode="page"><span class="ls-mode__toggle"></span><span class="mw-menu__text">Страница</span></button>
+            <button class="mw-menu__item ls-mode__item" type="button" role="menuitemradio" aria-checked="false" data-mode="window"><span class="ls-mode__toggle"></span><span class="mw-menu__text">Окно</span></button>
+            <button class="mw-menu__item ls-mode__item" type="button" role="menuitemradio" aria-checked="false" data-mode="both"><span class="ls-mode__toggle"></span><span class="mw-menu__text">Окно и страница</span></button>
           </div>
           <button class="mw-menu__close" type="button" aria-label="Закрыть"><img src="${closeIcon}" width="12" height="12" alt=""></button>
         </div>`;
@@ -26,6 +26,7 @@ const PageEditor = (() => {
                 <span class="pe__label">Доступ</span>
                 <button class="btn btn--link btn--style-link btn--size-m ls-new__access" type="button" id="lsAccess" aria-haspopup="menu" aria-controls="lsAccessMenu" aria-expanded="false">Без авторизации</button>
               </div>
+              <div data-open-mode></div>
             </div>
             <button class="ls-new__index" type="button" id="lsNewIndex" role="switch" aria-checked="false"><span>Запретить поисковую индексацию</span><span class="rp-switch"></span></button>
           </div>
@@ -136,6 +137,8 @@ const PageEditor = (() => {
   }
   function mount(lsNew, onChange = () => {}) {
     lsNew.append(fields.content.cloneNode(true));
+    const displayMode = openModeFill(lsNew, ['page', 'window'], { onChange: (mode) => onChange('mode', mode) });
+    displayMode.row.hidden = true;
     const lsNewIndex = $('#lsNewIndex', lsNew);
 
     // Доступ — настройка прототипа; здесь задаётся состояние страницы, серверной авторизации нет.
@@ -173,7 +176,7 @@ const PageEditor = (() => {
       lsNewIndex.setAttribute('aria-checked', on);
       onChange('noindex', on);
     });
-    return { lsAccess, lsAccessMenu, lsAccessSelect, lsAccessClose };
+    return { lsAccess, lsAccessMenu, lsAccessSelect, lsAccessClose, displayMode };
   }
   const pageAddresses = new Map([
     ['Главная', 'home'], ['О нас', 'about'], ['Профиль', 'profile'], ['Меню', 'menu'],

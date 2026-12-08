@@ -78,7 +78,6 @@
         { title: 'Разработка макета', href: 'https://online.sbis.ru/opendoc.html?guid=01a2074d-afd2-7c2b-a0bb-3d52051c939a&client=3' },
       ] },
     ],
-    value: { scenario: 'sites' }, // старт — «Реестр сайтов»; конструктор под ним собирается по data-scenario (catalog-setup), см. scenApply внизу
     onScale: (s) => { scale = s; },
     onChange: ({ scenario, variant }) => {
       const snapshot = scenario.startsWith(componentScenarioPrefix);
@@ -287,6 +286,7 @@
     btnSetClose();
     footerLinkSettingsClose();
     fbClose();
+    feedbackWidgetEditorClose();
   }
 
   // ---------- Правый сайдбар (Figma WHZ4ZSm4wRMrxQPWqEk5Wk 148:15451) ----------
@@ -924,7 +924,7 @@
     }
   }
   peDraggable($('#catSet'));
-  // «Открывать товар» — тот же компонент, что «Способ отображения» в настройках страницы: своя подпись и два варианта
+  // «Открывать товар» — тот же компонент, что «Тип отображения» в настройках страницы: своя подпись и два варианта
   const catSetOpenMode = openModeFill($('#catSet'), [], { title: 'Открывать товар', options: [['page', 'На странице'], ['window', 'В новом окне']] });
   catSetOpenMode.set('window');
   const catSetGear = $('#siteCatalogSettings');
@@ -1056,12 +1056,12 @@
     ['Уведомления', 'Виджет для отображения уведомлений по категориям', 267, 'notifications', false, 'left:-2.12%;top:-3.35%;width:105.66%;height:107.43%'],
   ];
   const shopWidgetsHtml = (list) => list.map(([name, desc, h, img, white, pos, file = img + '.png']) =>
-    `<div class="rs-w${img.startsWith('catalog') ? ' rs-w--catalog' : ''}" data-widget="${img}" style="height:${h}px"><div><div class="rs-w__name">${name}</div><div class="rs-w__desc">${desc}</div></div>` +
+    `<div class="rs-w${img.startsWith('catalog') ? ' rs-w--catalog' : ''}" data-widget="${img}" ${h ? `style="height:${h}px"` : ''}><div><div class="rs-w__name">${name}</div><div class="rs-w__desc">${desc}</div></div>` +
     `<div class="rs-w__pv${white ? ' rs-w__pv--white' : ''}"><div class="rs-w__img"><img src="assets/img/shop/${file}" alt="" style="${pos}"></div><span class="ico24 rs-w__plus">&#xEAE9;</span></div></div>`).join('');
   $('#rsWidgets').innerHTML = shopWidgetsHtml(SHOP_WIDGETS);
   // Внешние виджеты — вместо расширенных в сценарии «С плавающей кнопкой»
   $('#rsOuter').innerHTML = shopWidgetsHtml([
-    ['Обратная связь', 'Позволяет получить данные для связи с клиентом', 350, 'feedback', true, CONTAIN],
+    ['Форма обратной связи', 'Позволяет получить данные для связи с клиентом', null, 'feedback', true, CONTAIN],
     ['Онлайн-запись', 'Дает возможность быстро записаться на услугу к нужному мастеру', 412, 'booking', true, CONTAIN],
   ]);
   // Расширенный магазин (ui-kit shop): кнопка у «Виджеты» раздвигает панель влево, слева мастер групп — разделы магазина.
@@ -1092,6 +1092,18 @@
     rsGroupsCount();
   });
   const shopFeedback = $('#rsOuter [data-widget="feedback"]').closest('.rs-w');
+  const shopFeedbackPreview = $('.rs-w__img', shopFeedback);
+  const shopFeedbackForm = el('div', 'site-feedback');
+  shopFeedbackForm.append($('#siteFeedbackForm').content.cloneNode(true));
+  shopFeedbackForm.inert = true;
+  shopFeedbackPreview.replaceChildren(shopFeedbackForm);
+  const resizeShopFeedback = () => {
+    const width = shopFeedbackForm.offsetWidth;
+    if (width && shopFeedbackPreview.clientWidth) {
+      shopFeedbackForm.style.zoom = Math.min(1, shopFeedbackPreview.clientWidth / width);
+    }
+  };
+  new ResizeObserver(resizeShopFeedback).observe(shopFeedbackPreview);
   const shopFeedbackPin = el('span', 'pin', '<img src="assets/img/pin-cursor.svg" width="15" height="15" alt="">');
   shopFeedbackPin.setAttribute('aria-hidden', 'true');
   $('.rs-w__pv', shopFeedback).append(shopFeedbackPin);
@@ -1113,7 +1125,7 @@
     }
   });
   const extPlaceCard = $('#extPlaceCard');
-  // Расположение на сайте — тот же компонент, что «Способ отображения»: своя подпись и свой список
+  // Расположение на сайте — тот же компонент, что «Тип отображения»: своя подпись и свой список
   const extPlaceMode = openModeFill(extPlace, [], { title: 'Расположение на сайте', options: [['float', 'Плавающее'], ['section', 'В теле страницы']] });
   function extPickerOpen(preview) {
     extPicker.classList.remove('ext-win--components');
@@ -1199,7 +1211,14 @@
     form.append($('#siteFeedbackForm').content.cloneNode(true));
     // Содержимое виджета статично и настраивается в панели: клик проходит на сам виджет и выделяет его. В панели живой только заголовок
     // В плавающем окне живой только крестик: он сворачивает окно в плашку
-    if (form.id === 'fbForm') for (const part of form.querySelectorAll('.site-feedback__close, .site-feedback__head ~ *')) part.inert = true;
+    if (form.id === 'fbForm') {
+      const close = document.createElement('span');
+      close.className = 'close-button close-button--link-button fbp__preview-close';
+      close.hidden = true;
+      close.setAttribute('aria-hidden', 'true');
+      form.querySelector('.site-feedback__close').replaceWith(close);
+      for (const part of form.querySelectorAll('.site-feedback__head ~ *')) part.inert = true;
+    }
     else if (form.closest('#siteFloat')) for (const part of form.querySelectorAll('.site-feedback__title, .site-feedback__head ~ *')) part.inert = true;
     else form.inert = true;
   }
@@ -1229,7 +1248,6 @@
 
   function paintLinkedFeedback(form, { site, number }) {
     const appearance = ExtraComponents.feedbackSettings(site, number).appearance ?? FB_DEFAULTS();
-    fbPaintVars(form, appearance.colors);
     fbPaintForm(form, appearance);
   }
 
@@ -1251,7 +1269,6 @@
       paintLinkedFeedback(form, binding);
     } else {
       siteExtAnchor.after(siteExt);
-      fbPaintVars(form, FB_DEFAULTS().colors);
       fbPaintForm(form, fbSaved);
     }
   }
@@ -1259,7 +1276,16 @@
   function insertFeedback(number) {
     const page = lsPage(lsActive);
     if (!page) return;
-    page.feedbackWidget = { site: extraComponentSite(), number };
+    const site = extraComponentSite();
+    if (page.feedbackComponent?.site === site && page.feedbackComponent.number === number && !page.feedback) {
+      page.feedback = true;
+      extPickerClose();
+      siteShown = null;
+      siteShowPage(page);
+      siteProduct.classList.add('is-active');
+      return;
+    }
+    page.feedbackWidget = { site, number };
     extPickerClose();
     renderLinkedFeedback(page);
     siteClearSelection();
@@ -1655,9 +1681,8 @@
   const siteDeleteCatalog = () => { if (!catalogMenu) siteRemoveCatalog(); };
   $('#siteCatalogDelete').addEventListener('click', siteDeleteCatalog);
 
-  // Новая страница (blank) — вместо сайта пустая секция, на ней ничего не выделено. «В окне» — внутри окна и с неактивным адаптивом, иначе — под шапкой сайта.
+  // Новая страница (blank) — пустая секция внутри окна или под шапкой сайта.
   // «Страница и окно» — переключатель в шапке показывает страницу (по умолчанию) или окно, выбор запоминается в странице.
-  const siteTumbler = $('#chDevice');
   const siteView = $('#chView');
   let siteShown = null;
   // На открытой странице ничего не выделено: выделение появляется только кликом
@@ -1689,12 +1714,14 @@
     if (catalogInWindow) siteBlankSection.insertBefore(siteCatalog, siteBlankCell);
     else if (siteCatalog.parentElement !== siteSection) siteSection.append(siteCatalog);
     siteBlank.hidden = !isBlank;
-    siteTumbler.classList.toggle('is-off', isWindow);
-    siteTumbler.querySelectorAll('.ch-seg').forEach((seg) => { seg.disabled = isWindow; });
     siteBlank.classList.toggle('is-window', isWindow);
     siteContent.classList.toggle('is-window', isWindow);
     siteContent.scrollTop = 0;
-    siteBlankBody.classList.toggle('wg', isWindow);
+    const feedbackPopup = isWindow && !!page.feedback;
+    siteBlank.classList.toggle('is-feedback-popup', feedbackPopup);
+    siteBlankBody.classList.toggle('wg', isWindow && !feedbackPopup);
+    siteBlankSection.classList.toggle('wg', !feedbackPopup);
+    $('#siteProductBack').hidden = feedbackPopup;
     wsClose();
     secClose();
     btnSetClose();
@@ -1702,7 +1729,7 @@
     wsPage = page;
     secApply(page.section, siteBlankSection);
     wsPaintFill(siteBlankSection, page.sectionFill, '', BG_DEFAULT);
-    if (isWindow) wsApply(page.win ?? WS_DEFAULTS);
+    if (isWindow && !feedbackPopup) wsApply(page.win ?? WS_DEFAULTS);
     else {
       siteBlankBody.removeAttribute('style');
       wsPaintFill(siteBlankBody, null);
@@ -1728,7 +1755,18 @@
     shopProduct.hidden = false; // из магазина не убираем: на странице с карточкой клик просто ничего не делает
   }
   // Обратная связь добавлена — в магазине её больше нет, на всех страницах; удаление возвращает к сценарию добавления и в магазин
+  function paintShopFeedback() {
+    const site = extraComponentSite();
+    const component = ExtraComponents.active(site).find(({ id }) => id === 'feedback');
+    const appearance = component ? ExtraComponents.feedbackSettings(site, component.number).appearance : null;
+    fbPaintForm(shopFeedbackForm, appearance ?? FB_DEFAULTS());
+    paintFeedbackWidget(shopFeedbackForm, appearance?.widgetStyle);
+    resizeShopFeedback();
+  }
+  window.addEventListener('extra-components-change', paintShopFeedback);
+
   function shopFeedbackSync() {
+    paintShopFeedback();
     shopFeedback.hidden = stage.dataset.scenario.startsWith('ext-') && stage.dataset.scenario !== 'ext-add';
   }
   // Демоданные виджетов страниц компонентов: макетов пока нет, вид — в стиле сайта «Мили». Покупатель, адреса и заказы вымышленные
@@ -1869,10 +1907,8 @@
     if (wsPage.feedbackComponent) {
       const { site, number } = wsPage.feedbackComponent;
       const appearance = ExtraComponents.feedbackSettings(site, number).appearance ?? FB_DEFAULTS();
-      fbPaintVars(siteProduct, appearance.colors);
       fbPaintForm($('.site-feedback', siteProduct), appearance);
     } else {
-      fbPaintVars(siteProduct, FB_DEFAULTS().colors);
       fbPaintForm($('.site-feedback', siteProduct), fbSaved);
     }
     if (wsPage.compWidget) {
@@ -1885,9 +1921,9 @@
     siteBlankCell.hidden = on;
     siteBlankSection.classList.toggle('has-widget', on);
     // Страница пришла с компонентом — её основной виджет (карточка товара/блюда) удалить нельзя: нет «Удалить» ни у виджета, ни у его секции
-    const locked = on && !!(wsPage.comp || wsPage.key || wsPage.feedbackComponent); // key — ключевой виджет собранного сайта («В конструкторе»)
+    const locked = on && !!(wsPage.comp || wsPage.key); // key — ключевой виджет собранного сайта («В конструкторе»)
     $('#siteProductDelete').hidden = locked;
-    $('[data-sec-cmd="delete"]', siteBlankSection).hidden = locked;
+    $('[data-sec-cmd="delete"]', siteBlankSection).hidden = locked || !!wsPage.feedback;
     siteProduct.classList.remove('is-active');
     siteBlankSection.classList.remove('is-active');
   }
@@ -1908,7 +1944,15 @@
     siteProductRender(false);
     siteBlankSection.classList.add('is-active');
   }
-  $('#siteProductDelete').addEventListener('click', siteRemoveProduct);
+  $('#siteProductDelete').addEventListener('click', () => {
+    if (!wsPage.feedback) {
+      siteRemoveProduct();
+      return;
+    }
+    wsPage.feedback = false;
+    siteShown = null;
+    siteShowPage(wsPage);
+  });
   // «Назад» поднимает на уровень секции
   $('#siteProductBack').addEventListener('click', () => {
     siteProduct.classList.remove('is-active');
@@ -1926,7 +1970,7 @@
   // Рамка окна: пунктир родителя, пока выделена секция или виджет в ней; выделенное окно — обычный активный .wg со своим тулбаром.
   function siteSelectWindow(on) {
     const inner = siteBlankSection.classList.contains('is-active') || siteProduct.classList.contains('is-active');
-    siteBlankBody.classList.toggle('wg--level-2', siteBlank.classList.contains('is-window') && !on && inner);
+    siteBlankBody.classList.toggle('wg--level-2', siteBlankBody.classList.contains('wg') && !on && inner);
     siteBlankBody.classList.toggle('is-active', on);
     if (on) siteBlankSection.classList.remove('is-active');
   }
@@ -1938,8 +1982,9 @@
     if (btnSet.hidden) siteFloat.classList.toggle('is-active', !!e.target.closest('#siteFloat')); // пока открыты настройки кнопки, выделение остаётся
     if (wsRoot.hidden && secRoot.hidden && !e.target.closest('#bgWin')) { // пока открыты настройки или окно «Фон», выделение остаётся
       const inSection = !!e.target.closest('#siteBlankSection');
+      const feedbackPopup = siteBlank.classList.contains('is-feedback-popup');
       const inProduct = !!e.target.closest('#siteProduct');
-      siteBlankSection.classList.toggle('is-active', inSection && !inProduct && !e.target.closest('#siteCatalog, #siteExtWidget')); // каталог в окне выделяется сам
+      siteBlankSection.classList.toggle('is-active', inSection && !feedbackPopup && !inProduct && !e.target.closest('#siteCatalog, #siteExtWidget')); // каталог в окне выделяется сам
       siteProduct.classList.toggle('is-active', inProduct);
       const inExt = !!e.target.closest('#siteExt');
       const inExtWidget = !!e.target.closest('#siteExtWidget');
@@ -1951,7 +1996,7 @@
       const inLinkWidget = !!e.target.closest('#siteLinkWidget');
       siteLink.classList.toggle('is-active', inLink && !inLinkWidget);
       if (btnSet.hidden && inLink) siteLinkSelect(inLinkWidget); // пока открыты настройки кнопки, выделение остаётся
-      const windowHit = !inSection && siteBlank.classList.contains('is-window') && !!e.target.closest('#siteBlankBody');
+      const windowHit = !inSection && siteBlankBody.classList.contains('wg') && !!e.target.closest('#siteBlankBody');
       siteSelectWindow(windowHit);
       const sectionHit = secNode.classList.contains('is-active');
       if (!(bgKey === 'section' ? sectionHit : windowHit)) bgClose(); // тулбар с командой скрылся
@@ -1978,7 +2023,7 @@
   const SITE_PARENTS = [siteSection, siteLink, siteBlankSection, siteExt, ...footerStacks];
   function siteParentsSync() {
     for (const parent of SITE_PARENTS) {
-      const on = !!parent.querySelector('.wg.is-active');
+      const on = (parent !== siteBlankSection || parent.classList.contains('wg')) && !!parent.querySelector('.wg.is-active');
       if (parent.classList.contains('wg--level-2') !== on) parent.classList.toggle('wg--level-2', on);
     }
   }
@@ -2005,6 +2050,7 @@
   });
   function siteFloatAdd() {
     if (!lsPage(lsFloatPageId)) lsAddFloatPage();
+    if (lsPage(lsFloatPageId)?.mode === 'page') return;
     siteFloat.hidden = false;
     siteFloat.classList.add('is-active');
     extPickerClose();
@@ -2103,11 +2149,6 @@
   const BTN_DEFAULTS = () => ({ text: stage.dataset.scenario.startsWith('ext-') ? 'Обратная связь' : 'Товар', pageId: null, mode: 'window', pos: 'screen', cell: POS_CENTER });
   const btnSet = $('#btnSet');
   posEditorFill(btnSet);
-  // От виджета свойство называется «Открыть»: варианты те же, что у «Способа отображения» в настройках страницы
-  const btnSetOpenMode = openModeFill(btnSet, ['page', 'window'], {
-    title: 'Открыть',
-    onChange: (mode) => { btnSetDraft.mode = mode; btnSetRender(); },
-  });
   const btnSetText = $('#btnSetText');
   const btnSetEmpty = $('#btnSetEmpty');
   const btnSetPicked = $('#btnSetPicked');
@@ -2133,33 +2174,42 @@
       peMoveTo(btnSet, btnSet.offsetLeft, btnSet.offsetTop);
       return;
     }
-    const r = stageRect(btnSetHost?.anchor ?? siteLinkWidget);
+    if (btnSetHost) {
+      const anchor = stageRect(btnSetHost.anchor);
+      btnSet.style.left = anchor.left + anchor.width + 8 + 'px';
+      btnSet.style.top = anchor.top + 'px';
+      return;
+    }
+    const r = stageRect(siteLinkWidget);
     const left = r.left - btnSet.offsetWidth - 12;
-    btnSet.style.left = Math.round(fbEmbedded ? Math.max(0, left) : left) + 'px';
+    btnSet.style.left = Math.round(left) + 'px';
     btnSet.style.top = Math.round(Math.min(r.top, stage.offsetHeight - btnSet.offsetHeight - 8)) + 'px';
   }
-  // Выбранная страница (Figma 2355:71525): «Открыть | страница», под ней режим, а у окна ещё редактор положения
+  // Под выбранным окном показываем редактор положения.
   function btnSetRender() {
     const page = lsPage(btnSetDraft.pageId);
     btnSetText.value = btnSetDraft.text;
     btnSetPaintCaption(btnSetDraft);
+    btnSet.classList.toggle('btnset--site-theme', !!btnSetHost?.siteTheme);
+    $('.btnset__click-settings', btnSet).hidden = btnSetHost?.editableAction === false;
     const glyph = !!btnSetHost?.hasIcon();
     $('#btnSetGlyph').hidden = !glyph;
     $('#btnSetIconPick').hidden = glyph;
     btnSetEmpty.hidden = !!page;
     btnSetPicked.hidden = !page;
     $('#btnSetPage').textContent = page?.name ?? '';
-    btnSetOpenMode.row.hidden = !page;
     posEditorRender(btnSet, btnSetDraft.pos, !!page && btnSetDraft.mode === 'window', btnSetDraft.cell);
-    btnSetOpenMode.set(btnSetDraft.mode);
     // Верх окна стоит на месте: при смене значения оно растёт и уменьшается снизу, а за край сцены не выходит
-    if (!btnSet.hidden) peMoveTo(btnSet, btnSet.offsetLeft, btnSet.offsetTop);
+    if (!btnSet.hidden) {
+      if (btnSetHost) btnSetPlace();
+      else peMoveTo(btnSet, btnSet.offsetLeft, btnSet.offsetTop);
+    }
   }
 
-  // Меню действий (Figma 2349:60397) по шагам: сначала список действий, наведение на «Открыть страницу сайта» раскрывает слева список страниц, выбор закрывает меню.
+  // Меню действий (Figma 2349:60397) по шагам: сначала список действий, наведение на «Открыть окно» раскрывает слева список страниц, выбор закрывает меню.
   function btnSetSubClose() {
     btnSetSub.hidden = true;
-    $('#btnSetOpenPage').classList.remove('is-open');
+    $('#btnSetOpenWindow').classList.remove('is-open');
   }
   function btnSetMenuClose() {
     btnSetMenu.hidden = true;
@@ -2173,7 +2223,7 @@
     btnSetMenu.hidden = false;
   }
   function btnSetSubOpen() {
-    btnSetSubList.replaceChildren(...lsPages.filter((p) => !p.off).map((p) => {
+    btnSetSubList.replaceChildren(...lsPages.filter((p) => !p.off && (p.mode === 'window' || p.mode === 'both')).map((p) => {
       const selected = p.id === btnSetDraft.pageId;
       const item = el('button', 'mw-menu__item ls-mode__item' + (selected ? ' is-selected' : ''), '<span class="ls-mode__toggle"></span><span class="mw-menu__text"></span>');
       item.type = 'button';
@@ -2185,13 +2235,12 @@
       return item;
     }));
     btnSetSub.hidden = false;
-    $('#btnSetOpenPage').classList.add('is-open');
+    $('#btnSetOpenWindow').classList.add('is-open');
   }
 
   function btnSetClose() {
     if (btnSet.hidden) return;
     btnSetMenuClose();
-    btnSetOpenMode.close();
     btnSet.hidden = true;
     btnSetGear().classList.remove('is-selected');
     btnSetGear().setAttribute('aria-pressed', 'false');
@@ -2262,16 +2311,21 @@
   btnSetMenu.addEventListener('mouseover', (e) => {
     const item = e.target.closest('.btnset-menu__item');
     if (!item) return;
-    if (item.id !== 'btnSetOpenPage') btnSetSubClose();
+    if (item.id !== 'btnSetOpenWindow') btnSetSubClose();
     else if (btnSetSub.hidden) btnSetSubOpen();
   });
   btnSetMenu.addEventListener('click', (e) => {
     if (e.target.closest('#btnSetMenuClose')) { btnSetMenuClose(); return; }
+    if (e.target.closest('#btnSetOpenWindow')) {
+      if (btnSetSub.hidden) btnSetSubOpen();
+      return;
+    }
     const item = e.target.closest('[data-page]');
     if (!item) return;
     const page = lsPage(Number(item.dataset.page));
+    if (!page || page.off || (page.mode !== 'window' && page.mode !== 'both')) return;
     btnSetDraft.pageId = page.id;
-    btnSetDraft.mode = !page.mode || page.mode === 'page' ? 'page' : 'window';
+    btnSetDraft.mode = 'window';
     btnSetMenuClose();
     btnSetRender();
   });
@@ -2286,7 +2340,6 @@
     if (e.key !== 'Escape') return;
     if (btnSetHost) e.stopImmediatePropagation(); // Esc закрывает только окно кнопки, панель под ним остаётся
     if (!btnSetMenu.hidden) btnSetMenuClose();
-    else if (btnSetOpenMode.isOpen) { btnSetOpenMode.close(); btnSetOpenMode.button.focus(); }
     else btnSetClose();
   });
 
@@ -2295,10 +2348,8 @@
   // Клик по кнопке в панели открывает поверх неё общее окно настроек кнопки: его данные живут в черновике панели и сохраняются вместе с ней.
   const FB_DEFAULTS = () => ({
     title: 'Обратная связь', kind: 'button', floatText: '', cell: 8, // положение кнопки: ячейка общего редактора, 8 — справа снизу
-    colors: { accent: '#f6733c', bg: '#f3f3f3', head: '#000000', text: '#000000' },
     fields: { name: true, phone: true, email: true, company: true, desc: false },
   });
-  const FB_VARS = { accent: '--fb-accent', bg: '--fb-bg', head: '--fb-head', text: '--fb-text' };
   const fbScrim = $('#fbScrim');
   const fbPanel = $('#fbPanel');
   const fbForm = $('#fbForm');
@@ -2312,24 +2363,16 @@
   let fbComponent = null;
   let fbSaved = FB_DEFAULTS();
   let fbDraft = null;
-  let fbColorPicker = null;
 
-  const fbClone = (data) => ({ ...data, colors: { ...data.colors }, fields: { ...data.fields } });
+  const fbClone = (data) => ({ ...data, fields: { ...data.fields } });
   // Цвета — переменными на сцене и на панели: исходный цвет переменную убирает, форма остаётся такой, как в общих стилях
-  function fbPaintVars(node, colors) {
-    const base = FB_DEFAULTS().colors;
-    for (const key in FB_VARS) {
-      if (colors[key] === base[key]) node.style.removeProperty(FB_VARS[key]);
-      else node.style.setProperty(FB_VARS[key], colors[key]);
-    }
-  }
   function fbPaintForm(form, data) {
     $('.site-feedback__title .input__control', form).value = data.title;
     form.querySelectorAll('[data-fb-field]').forEach((field) => { field.hidden = !data.fields[field.dataset.fbField]; });
+    if (form.closest('#siteExtWidget, #siteProduct')) paintFeedbackWidget(form, data.widgetStyle);
   }
   function fbPaintSite() {
-    fbPaintVars(stage, fbSaved.colors);
-    for (const form of document.querySelectorAll('.site-feedback')) if (form !== fbForm && !form.closest('.ext-win, .site-ext--linked, .site-empty + #siteExtWidget')) fbPaintForm(form, fbSaved);
+    for (const form of document.querySelectorAll('.site-feedback')) if (form !== fbForm && form !== shopFeedbackForm && !form.closest('.ext-win, .site-ext--linked, .site-empty + #siteExtWidget')) fbPaintForm(form, fbSaved);
     siteFloat.dataset.col = fbSaved.cell % 3;
     siteFloat.dataset.row = Math.floor(fbSaved.cell / 3);
     siteFloat.classList.toggle('site-float--window', fbSaved.kind === 'window');
@@ -2337,11 +2380,6 @@
     if (fbSaved.kind !== 'window') siteFloatFold(false);
   }
   function fbRender() {
-    fbPaintVars(fbPanel, fbDraft.colors);
-    fbPanel.querySelectorAll('.fbp__color [data-pe-color]').forEach((swatch) => {
-      const key = swatch.closest('[data-pe-row]').dataset.peRow;
-      swatch.style.setProperty('--pe-color', fbDraft.colors[key]);
-    });
     fbPaintForm(fbForm, fbDraft);
     fbPanel.querySelectorAll('[data-fb-chip]').forEach((chip) => {
       chip.setAttribute('aria-pressed', fbDraft.fields[chip.dataset.fbChip]);
@@ -2358,11 +2396,28 @@
       seg.setAttribute('aria-checked', on);
     });
     fbPanel.querySelectorAll('[data-fb-for]').forEach((node) => { node.hidden = !node.dataset.fbFor.split(' ').includes(fbDraft.show); });
+    fbSyncPageMode();
   }
+  const fbFloatingSwitch = $('#fbFloatingSwitch');
+  const fbFloatingSettings = $('#fbFloatingSettings');
+  function fbSyncPageMode() {
+    const linked = !!fbComponent && !fbScrim.hidden;
+    $('.fbp__floating-toggle', fbPanel).hidden = !linked;
+    const isPopup = linked && ExtraComponents.feedbackSettings(fbComponent.site, fbComponent.number).pageMode === 'window';
+    fbForm.parentElement.classList.toggle('is-inline-widget', linked && !isPopup);
+    $('.fbp__preview-close', fbForm).hidden = !isPopup;
+    if (!linked) return;
+    fbFloatingSwitch.checked = isPopup;
+    fbFloatingSettings.hidden = !fbFloatingSwitch.checked;
+    if (!fbFloatingSwitch.checked && btnSetHost) btnSetClose();
+  }
+  fbFloatingSwitch.addEventListener('change', () => {
+    if (fbComponent) ExtraComponents.setFeedbackPageMode(fbComponent.site, fbComponent.number, fbFloatingSwitch.checked ? 'window' : 'page');
+  });
+  window.addEventListener('extra-components-change', fbSyncPageMode);
+
   function fbClose() {
     if (btnSetHost) btnSetClose();
-    fbColorPicker?.close();
-    fbColorPicker = null;
     fbDraft = null;
     fbScrim.hidden = true;
   }
@@ -2376,6 +2431,7 @@
     const { show, ...appearance } = fbDraft;
     appearance.title = appearance.title.trim() || FB_DEFAULTS().title;
     ExtraComponents.setFeedbackSetting(fbComponent.site, fbComponent.number, 'appearance', appearance);
+    paintShopFeedback();
   }
   function fbOpen(component = null) {
     popupsClose();
@@ -2394,7 +2450,8 @@
   }
   function fbSave() {
     const { show, ...data } = fbDraft;
-    const appearance = { ...data, title: data.title.trim() || FB_DEFAULTS().title };
+    const { colors, ...settings } = data;
+    const appearance = { ...settings, title: data.title.trim() || FB_DEFAULTS().title };
     const component = fbComponent;
     fbDraft.title = appearance.title;
     fbStore();
@@ -2433,6 +2490,8 @@
   // Кнопка открывает страницу «Обратная связь». У плавающей кнопки только иконка: её текст свой и по умолчанию пуст
   const fbBtnDefaults = () => ({ ...BTN_DEFAULTS(), pageId: lsFloatPageId, text: '' });
   const fbBtnHost = {
+    siteTheme: true,
+    editableAction: false,
     hasIcon: () => true,
     data: () => ({ ...fbBtnDefaults(), ...fbDraft.action, text: fbDraft.floatText }),
     defaults: fbBtnDefaults,
@@ -2451,45 +2510,115 @@
     else btnSetOpen({ ...fbBtnHost, anchor: button });
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !fbEmbedded) fbClose(); });
-  fbPanel.addEventListener('click', (e) => {
-    const swatch = e.target.closest('.fbp__color [data-pe-color]');
-    if (!swatch || !fbDraft) return;
-    const wasOpen = fbPanel.querySelector('.pge-pop--color') && fbColorPicker?.anchor === swatch;
-    fbColorPicker?.close();
-    if (wasOpen) return;
+  const openFloatSettings = () => fbOpen(lsPage(lsFloatPageId)?.feedbackComponent);
+  $('[data-btn-cmd="settings"]', siteFloat).addEventListener('click', openFloatSettings);
+  $('#siteFloatSettings').addEventListener('click', openFloatSettings);
+  const feedbackWidgetEditor = $('#feedbackWidgetEditor');
+  let feedbackWidgetSession = null;
+  peDraggable(feedbackWidgetEditor);
 
-    const key = swatch.closest('[data-pe-row]').dataset.peRow;
-    const value = fbDraft.colors[key];
-    const color = value === 'transparent' ? null : value.slice(0, 7);
-    let opacity = color ? 100 : 0;
-    if (value.length === 9) opacity = Math.round(parseInt(value.slice(7), 16) * 100 / 255);
-    const picker = PGEditors.color(swatch, {
-      layer: fbPanel,
-      title: swatch.dataset.peTitle,
-      palette: [
-        '#999999', '#e0564c', '#e59545', '#e5cb45', '#009918', '#29b5cf', '#326194', '#4c3294', '#943288', '#943253',
-        '#ededed', '#ffe5e3', '#fff1e3', '#fffade', '#e3ffe8', '#e3faff', '#e3f1ff', '#eae3ff', '#ffe3fa', '#ffe3ec',
-      ],
-      color,
-      opacity,
-      default: { color: FB_DEFAULTS().colors[key], opacity: 100 },
-      onApply(hex, alpha) {
-        const suffix = alpha === 100 ? '' : Math.round(alpha * 255 / 100).toString(16).padStart(2, '0');
-        fbDraft.colors[key] = hex ? hex + suffix : 'transparent';
-        fbRender();
-        if (fbEmbedded) fbStore();
-      },
+  function paintFeedbackWidget(form, state) {
+    const { rows = {}, values = {} } = state ?? {};
+    const css = PGEditors.css;
+    const size = values.size ? css.size(values.size) : {};
+    const border = rows.border ? css.border(values.border) : {};
+    Object.assign(form.style, {
+      width: values.size?.w.mode === 'auto' ? '' : size.width ?? '',
+      height: values.size?.h.mode === 'auto' ? '' : size.height ?? '',
+      minWidth: size.minWidth ?? '', maxWidth: size.maxWidth ?? '',
+      minHeight: size.minHeight ?? '', maxHeight: size.maxHeight ?? '',
+      borderRadius: rows.radius ? css.radius(values.radius) : state ? '0' : '',
+      borderWidth: border.borderWidth ?? '', borderColor: border.borderColor ?? '', borderStyle: border.borderStyle ?? '',
+      boxShadow: rows.shadow ? css.shadow(values.shadow) : state ? 'none' : '',
+      background: rows.background ? css.background(values.background) : state ? 'transparent' : '',
     });
-    fbColorPicker = { ...picker, anchor: swatch };
-    const popup = $('.pge-pop--color', fbPanel);
-    const { clientWidth, clientHeight } = fbPanel;
-    popup.style.left = Math.max(0, Math.min(popup.offsetLeft, clientWidth - popup.offsetWidth - 8)) + 'px';
-    popup.style.top = Math.max(8, Math.min(popup.offsetTop, clientHeight - popup.offsetHeight - 8)) + 'px';
+  }
+
+  function feedbackWidgetEditorClose() {
+    if (!feedbackWidgetSession) return;
+    const { editor, form, saved, anchor } = feedbackWidgetSession;
+    feedbackWidgetSession = null;
+    editor.destroy();
+    feedbackWidgetEditor.hidden = true;
+    paintFeedbackWidget(form, saved);
+    anchor.setAttribute('aria-pressed', 'false');
+  }
+
+  function feedbackWidgetInitialStyle(form) {
+    const style = getComputedStyle(form);
+    const colorValue = (color) => {
+      const [r, g, b, alpha = 1] = color.match(/[\d.]+/g).map(Number);
+      return {
+        color: '#' + [r, g, b].map((channel) => channel.toString(16).padStart(2, '0')).join(''),
+        opacity: Math.round(alpha * 100),
+      };
+    };
+    const [tl, tr, br, bl] = ['TopLeft', 'TopRight', 'BottomRight', 'BottomLeft']
+      .map((corner) => parseFloat(style[`border${corner}Radius`]));
+    const radius = { tl, tr, br, bl, split: new Set([tl, tr, br, bl]).size > 1 };
+    const background = colorValue(style.backgroundColor);
+    const values = { radius, background };
+    const shadow = style.boxShadow.match(/^(rgba?\([^)]+\))\s+(.*)$/);
+    if (shadow) {
+      const [x, y, blur, spread = 0] = shadow[2].split(' ').map(parseFloat);
+      values.shadow = { ...colorValue(shadow[1]), x, y, blur, spread };
+    }
+    return {
+      rows: { radius: [tl, tr, br, bl].some(Boolean), background: background.opacity > 0, shadow: !!shadow },
+      values,
+    };
+  }
+
+  function feedbackWidgetEditorOpen(anchor, form, component) {
+    if (feedbackWidgetSession?.anchor === anchor) {
+      feedbackWidgetEditorClose();
+      return;
+    }
+    popupsClose();
+    const appearance = component
+      ? ExtraComponents.feedbackSettings(component.site, component.number).appearance ?? FB_DEFAULTS()
+      : fbSaved;
+    const saved = appearance.widgetStyle;
+    const initial = saved ?? feedbackWidgetInitialStyle(form);
+    feedbackWidgetEditor.replaceChildren($('#feedbackWidgetEditorTemplate').content.cloneNode(true));
+    feedbackWidgetEditor.querySelectorAll('[data-pe-row]').forEach((row) => {
+      row.hidden = !initial.rows[row.dataset.peRow];
+    });
+    const actualSize = (axis) => axis === 'w' ? form.offsetWidth : form.offsetHeight;
+    const autoSize = (axis) => ({ mode: 'auto', px: actualSize(axis), pct: 100 });
+    const editors = Object.fromEntries(Object.entries(initial.values).map(([key, value]) => [key, { value }]));
+    editors.size ??= { value: { w: autoSize('w'), h: autoSize('h') } };
+    const editor = PropertyEditor.mount(feedbackWidgetEditor, {
+      actualSize,
+      editors,
+      onChange: (state) => paintFeedbackWidget(form, state),
+      onDone: (state) => {
+        feedbackWidgetSession.saved = state;
+        if (component) {
+          ExtraComponents.setFeedbackSetting(component.site, component.number, 'appearance', { ...appearance, widgetStyle: state });
+          paintShopFeedback();
+        }
+        else fbSaved = { ...fbSaved, widgetStyle: state };
+        feedbackWidgetEditorClose();
+      },
+      onClose: feedbackWidgetEditorClose,
+    });
+    feedbackWidgetSession = { editor, form, saved, anchor };
+    const position = stageRect(form.closest('.wg'));
+    feedbackWidgetEditor.hidden = false;
+    peMoveTo(feedbackWidgetEditor, position.left + position.width + 8, position.top);
+    anchor.setAttribute('aria-pressed', 'true');
+  }
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !event.defaultPrevented) feedbackWidgetEditorClose();
   });
-  $('[data-btn-cmd="settings"]', siteFloat).addEventListener('click', () => fbOpen());
-  $('#siteFloatSettings').addEventListener('click', () => fbOpen());
-  $('#siteExtSettings').addEventListener('click', () => fbOpen(lsPage(lsActive)?.feedbackWidget));
-  $('#siteProductSettings').addEventListener('click', () => { if (wsPage.feedback) fbOpen(wsPage.feedbackComponent); });
+  $('#siteExtSettings').addEventListener('click', (event) => {
+    feedbackWidgetEditorOpen(event.currentTarget, $('.site-feedback', siteExtWidget), lsPage(lsActive)?.feedbackWidget);
+  });
+  $('#siteProductSettings').addEventListener('click', (event) => {
+    if (wsPage.feedback) feedbackWidgetEditorOpen(event.currentTarget, $('.site-feedback', siteProduct), wsPage.feedbackComponent);
+  });
 
   // Настройки окна: открываются по левому верхнему углу окна, шестерёнка в это время активна. Правки сразу видны на холсте, галочка сохраняет их в страницу,
   // крестик и Esc возвращают прежнее, сброс — исходные значения. Клик мимо не закрывает. Размер и оформление — PropertyEditor из ui-kit, отступы — свои поля.
@@ -3189,14 +3318,23 @@
     const site = extraComponentSite();
     const components = ExtraComponents.feedbackPages(site);
     const previous = lsPages.filter((page) => page.feedbackComponent);
-    const pages = components.map(({ number, name }) => previous.find((page) =>
-      page.feedbackComponent.site === site && page.feedbackComponent.number === number && page.name === name
-    ) ?? {
-      id: lsNextId++, name, off: false, blank: true, mode: 'page', fixed: true, feedback: true,
-      feedbackComponent: { site, number },
+    const pages = components.map(({ number, name, mode }) => {
+      const existing = previous.find((page) => page.feedbackComponent.site === site && page.feedbackComponent.number === number);
+      if (existing?.mode === mode && existing.name === name) return existing;
+      return {
+        id: existing?.id ?? lsNextId++, off: false, blank: true, fixed: true, feedback: true,
+        ...existing, name, mode, feedbackComponent: { site, number },
+      };
     });
-    if (previous.length === pages.length && previous.every((page, index) => page === pages[index])) return false;
-    lsPages = lsPages.filter((page) => !page.feedbackComponent).concat(pages);
+    const legacy = pages.length && lsPages.find((page) => page.id === lsFloatPageId && !page.feedbackComponent);
+    if (!legacy && previous.length === pages.length && previous.every((page, index) => page === pages[index])) return false;
+    lsPages = lsPages.filter((page) => !page.feedbackComponent && page !== legacy).concat(pages);
+    if (legacy) {
+      lsFloatPageId = pages[0].id;
+      if (lsActive === legacy.id) lsActive = lsFloatPageId;
+    }
+    const floatingPage = pages.find((page) => page.id === lsFloatPageId);
+    if (floatingPage) siteFloat.hidden = floatingPage.mode !== 'window';
     if (!lsPage(lsActive)) lsActive = (lsPages.find((page) => page.home) ?? lsPages[0]).id;
     return true;
   }
@@ -3220,7 +3358,6 @@
       '<span class="lsb__cmds">' +
       '<button class="btn btn--link btn--style-label btn--size-m btn--icon" type="button" data-cmd="more" aria-label="Ещё"><span class="btn__icon">&#xE9D9;</span></button>' +
       '</span>');
-    if (p.feedbackComponent) row.querySelector('.lsb__cmds').remove();
     row.dataset.id = p.id;
     row.querySelector('.lsb__page-name').textContent = p.name;
     return row;
@@ -3261,7 +3398,8 @@
     btn.closest('.lsb__page').classList.add('is-menu');
     // Страница компонента принадлежит ему: её нельзя сделать главной, скрыть, дублировать и удалить — удаляет только сам компонент.
     // Те же ограничения действуют для связанных страниц собранного сайта (group, «В конструкторе»).
-    const comp = !!lsGroupOf(lsPage(id));
+    const page = lsPage(id);
+    const comp = !!(lsGroupOf(page) || page.feedback);
     for (const act of ['home', 'duplicate', 'hide', 'delete']) $(`[data-act="${act}"]`, lsMenu).hidden = comp;
     lsMenu.hidden = false;
     const r = stageRect(btn);
@@ -3334,6 +3472,11 @@
   // Страница «Обратная связь» — обычное окно (как «В окне»), размер и фон по виджету из макета 2654:44316. Создаётся с плавающей кнопкой и удаляется вместе с ней.
   let lsFloatPageId = null;
   function lsAddFloatPage() {
+    const linkedPage = lsPages.find((page) => page.feedbackComponent);
+    if (linkedPage) {
+      lsFloatPageId = linkedPage.id;
+      return;
+    }
     const win = structuredClone(WS_DEFAULTS);
     win.pe.dims.w.px = 424;
     win.fills.background.hex = win.pe.colors.background = '#f8f8f8';
@@ -3342,7 +3485,8 @@
     lsRender();
   }
   function lsRemoveFloatPage() {
-    if (lsPage(lsFloatPageId)) lsDelete(lsFloatPageId); // её могли удалить вручную
+    const page = lsPage(lsFloatPageId);
+    if (page && !page.feedbackComponent) lsDelete(lsFloatPageId); // её могли удалить вручную
     lsFloatPageId = null;
   }
 
@@ -3406,7 +3550,7 @@
   // «Сохранить» и Enter в названии добавляют страницу и открывают её, крестик и Esc закрывают без добавления. Клик мимо окно не закрывает.
   // Это же окно — настройки страницы: открывается из меню «⋮» с её значениями, «Сохранить» применяет их к ней.
   const lsNew = $('#lsNew');
-  const { lsAccess, lsAccessMenu, lsAccessSelect, lsAccessClose } = PageEditor.mount(lsNew);
+  const { lsAccess, lsAccessMenu, lsAccessSelect, lsAccessClose, displayMode } = PageEditor.mount(lsNew);
   peDraggable(lsNew);
   const lsNewName = $('#lsNewName');
   const lsNewAddr = $('#lsNewAddr');
@@ -3427,6 +3571,10 @@
 
   function lsNewFill(page) {
     lsNewPage = page;
+    displayMode.close();
+    displayMode.row.hidden = !page?.feedback;
+    if (page?.feedback) displayMode.set(page.mode === 'window' ? 'window' : 'page');
+    lsNewName.readOnly = !!page?.feedbackComponent;
     lsNew.setAttribute('aria-label', page ? 'Настройки страницы' : 'Новая страница');
     lsNewAddr.value = page?.addr ?? '';
     lsNewSeoEdited = page?.seo != null;
@@ -3472,6 +3620,7 @@
   function lsNewClose() {
     if (lsNew.hidden) return;
     lsAccessClose();
+    displayMode.close();
     lsNew.hidden = true;
     lsCollapseIfLeft();
   }
@@ -3487,6 +3636,11 @@
     };
     if (lsNewPage) {
       Object.assign(lsNewPage, fields);
+      if (lsNewPage.feedback) {
+        const component = lsNewPage.feedbackComponent;
+        if (component) ExtraComponents.setFeedbackPageMode(component.site, component.number, displayMode.mode);
+        else lsNewPage.mode = displayMode.mode;
+      }
     } else {
       const page = { id: lsNextId++, off: false, blank: true, mode: 'page', ...fields };
       lsPages.push(page);
@@ -3707,7 +3861,8 @@
     scenScroll();
     if (isLink) btnSetOpen();
     if (extPageMode) {
-      lsPage(lsFloatPageId).mode = extPageMode;
+      const page = lsPage(lsFloatPageId);
+      if (!page.feedbackComponent) page.mode = extPageMode;
       lsActive = lsFloatPageId;
       lsRender();
     }
@@ -3894,7 +4049,9 @@
       $('.fbp__button .btn', fbPanel).setAttribute('aria-label', 'Настроить кнопку вызова');
       fbOpen();
     } else {
-      if (fbParams.has('registryAppearance')) fbPanel.classList.add('fbp--appearance-only');
+      fbPanel.classList.add('fbp--feedback-settings');
+      const toggle = $('.fbp__floating-toggle', fbPanel);
+      $('.fbp__side', fbPanel).append(toggle, fbFloatingSettings);
       fbOpen(component);
     }
     const renderFloatingSettings = () => {
@@ -3916,19 +4073,18 @@
     const sizeAppearance = () => {
       const height = body.offsetHeight;
       if (!frameElement || !height) return;
-      frameElement.style.height = height + 'px';
+      const settingsBottom = btnSet.hidden ? 0 : stageRect(btnSet).top + btnSet.offsetHeight + 8;
+      frameElement.style.height = Math.ceil(Math.max(height, settingsBottom)) + 'px';
       frameElement.dataset.ready = '';
     };
-    new ResizeObserver(sizeAppearance).observe(body);
+    const appearanceObserver = new ResizeObserver(sizeAppearance);
+    appearanceObserver.observe(body);
+    appearanceObserver.observe(btnSet);
     sizeAppearance();
     return;
   }
   lsSetCollapsed(lsReadCollapsed());
-  scenApply(stage.dataset.scenario);
-  // старт — «Реестр сайтов» поверх собранного конструктора
-  // (сборка могла переключить панель на «В конструкторе» через scenSync — возвращаем)
-  if (frame.value.scenario !== 'sites') selectScenario('sites');
-  if (stage.dataset.scenario !== 'sites') { stage.dataset.scenario = 'sites'; regShow(true); }
+  selectScenario('sites');
   // каталог выше секции с кнопкой дорисовывается вместе с картинками
   window.addEventListener('load', () => {
     if (!['window-link', 'ext-add', 'ext-added', 'ext-link'].includes(stage.dataset.scenario)) return;

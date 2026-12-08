@@ -97,7 +97,7 @@ window.ExtraComponents = (() => {
       list.append(row);
     }
   }
-  function renderChips(list, site, floating = false) {
+  function renderChips(list, site, floating = false, onConnect) {
     list.querySelectorAll(':scope > .extra-component-chip').forEach((chip) => chip.remove());
     const options = new Map(optionsFor(floating));
     const chips = [
@@ -118,8 +118,13 @@ window.ExtraComponents = (() => {
         chip.type = 'button';
         chip.setAttribute('aria-label', 'Подключить компонент: ' + name);
         chip.addEventListener('click', () => {
-          if (id === 'feedback') addFeedback(site);
-          else set(site, id, true);
+          if (id === 'feedback') {
+            const number = addFeedback(site);
+            onConnect?.(id, number);
+            return;
+          }
+          set(site, id, true);
+          onConnect?.(id);
         });
       } else {
         chip.classList.add('is-readonly');
@@ -132,11 +137,20 @@ window.ExtraComponents = (() => {
       set(to, id, id === 'feedback' ? feedbackState(from) : enabled(from, id));
     }
   }
-  const feedbackPages = (site) => active(site).filter(({ id, number }) =>
-    id === 'feedback' && !feedbackState(site).widgetOnly?.includes(number));
+  function feedbackPages(site) {
+    const state = feedbackState(site);
+    return active(site).filter(({ id, number }) =>
+      id === 'feedback' && (!state.widgetOnly?.includes(number) || state.settings?.[number]?.pageMode)
+    ).map((page) => ({ ...page, mode: state.settings?.[page.number]?.pageMode ?? 'page' }));
+  }
+  function setFeedbackPageMode(site, number, mode) {
+    if (!feedbackState(site).numbers.includes(number) || feedbackSettings(site, number).pageMode === mode) return;
+    setFeedbackSetting(site, number, 'pageMode', mode);
+    window.dispatchEvent(new Event('extra-components-change'));
+  }
   const floatingSettings = (site) => read(site)['floating-button']?.settings;
   function saveFloatingSettings(site, settings) {
     if (enabled(site, 'floating-button')) set(site, 'floating-button', { settings }, false);
   }
-  return { floatingSettings, saveFloatingSettings, active, addFeedback, feedbackPages, remove, copy, renderRows, renderChips, feedbackSettings, setFeedbackSetting };
+  return { floatingSettings, saveFloatingSettings, active, addFeedback, feedbackPages, remove, copy, renderRows, renderChips, feedbackSettings, setFeedbackSetting, setFeedbackPageMode };
 })();

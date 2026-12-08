@@ -563,7 +563,7 @@ html, body{
   width: var(--h-m);
   height: var(--h-m);
 }
-.pin:hover{ opacity: 0; }
+.pin{ display: none; }
 .pin::before{
   content: "";
   position: absolute;
@@ -4177,13 +4177,13 @@ button.tpl-cat{ cursor: pointer; }
                   <footer class="reg-news__footer"><span class="reg-news__stats"><span class="reg-news__stat" role="img" aria-label="105 просмотров"><i class="icon" aria-hidden="true">&#xEAB9;</i><span aria-hidden="true">105</span></span></span></footer>
                 </article>
               </section>
-              <section class="params reg-delivery-card" id="regFeedbackAppearance" hidden>
-                <iframe title="Оформление обратной связи"></iframe>
-              </section>
               <section class="params reg-delivery-card" id="regFloatingButton" hidden>
                 <iframe title="Настройки плавающей кнопки"></iframe>
               </section>
               <div id="regFeedbackSettings" hidden>
+                <section class="params reg-delivery-card" id="regFeedbackAppearance">
+                  <iframe title="Превью обратной связи"></iframe>
+                </section>
                 <section class="params reg-delivery-card" aria-label="Сделка и ответственный">
                   <div class="reg-delivery-card__properties">
                     <div class="reg-delivery-card__row">
@@ -6372,8 +6372,9 @@ button.tpl-cat{ cursor: pointer; }
   function sitePages(link, x){
     var pages = listPages(link, x);
     var ordered = PAGE_LIST[link] ? pages : groupOrder(compPages(link, { pages: pages }));
-    return ordered.concat(ExtraComponents.feedbackPages(link).map(function(page){
-      return P(page.name, '/' + PageEditor.defaultAddress(page.name), 0, 0, 0);
+    var feedback = ExtraComponents.feedbackPages(link);
+    return ordered.filter(function(page){ return !feedback.some(function(item){ return item.name === page.name; }); }).concat(feedback.map(function(page){
+      return Object.assign(P(page.name, '/' + PageEditor.defaultAddress(page.name), 0, 0, 0), { mode: page.mode, feedbackNumber: page.number });
     }));
   }
   function compPages(link, x){
@@ -6464,7 +6465,7 @@ button.tpl-cat{ cursor: pointer; }
     var sales = Sl * x.avg;
 
     var xp = sitePages(link, x);
-    var pages = xp.map(function(p){ return { name: p.name, link: link + p.path, t: p.t, cr: p.cr, group: p.group }; });
+    var pages = xp.map(function(p){ return { name: p.name, link: link + p.path, t: p.t, cr: p.cr, group: p.group, mode: p.mode, feedbackNumber: p.feedbackNumber }; });
     var pv = split(V, xp.map(function(p){ return p.w; }));
     var pu = split(U, xp.map(function(p){ return p.w; }));
     var pr = split(R, xp.map(function(p, i){ return pv[i] * p.cr; }));
@@ -6815,7 +6816,7 @@ button.tpl-cat{ cursor: pointer; }
   function renderExtraComponents(){
     var site = current;
     var list = $('#regMasterComp').parentNode;
-    var selectedFeedback = list.querySelector('[data-extra-component="feedback"].master__item--selected, [data-feedback-appearance].master__item--selected')?.dataset.regNav;
+    var selectedFeedback = list.querySelector('[data-extra-component="feedback"].master__item--selected')?.dataset.regNav;
     var floatingSelected = !$('#regFloatingButton').hidden;
     var collapsedFeedbackPages = new Set(
       Array.from(list.querySelectorAll('.reg-feedback-pages[data-collapsed]'), function(pages){ return pages.id; })
@@ -6823,7 +6824,7 @@ button.tpl-cat{ cursor: pointer; }
     list.querySelectorAll('.reg-feedback-pages').forEach(function(pages){ pages.remove(); });
     ExtraComponents.renderRows(list, site, {
       tag: 'li', rowClass: 'master__item', iconClass: 'site-tree__expander site-tree__icon',
-      nameClass: 'master__name ml__caption', floating: !paramsEmbedded, remove: function(id, name, number){
+      nameClass: 'master__name ml__caption', remove: function(id, name, number){
         window.regExtraOffAsk(name, function(){ ExtraComponents.remove(site, id, number); });
       }
     });
@@ -6875,7 +6876,6 @@ button.tpl-cat{ cursor: pointer; }
       pages.hidden = collapsedFeedbackPages.has(pages.id);
       pages.toggleAttribute('data-collapsed', pages.hidden);
       pages.innerHTML = '<ul class="site-tree__pages">' +
-        '<li class="master__item site-tree__page" role="button" tabindex="0" aria-pressed="false" aria-controls="regFeedbackAppearance" data-feedback-appearance="' + feedback.dataset.componentNumber + '" data-reg-nav="' + feedback.dataset.regNav + '-appearance"><span class="master__name">Оформление</span></li>' +
         '<li class="master__item site-tree__page"><span class="master__name">Обращения</span></li></ul>';
       var name = $('.master__name', feedback).textContent;
       pages.firstElementChild.setAttribute('aria-label', name);
@@ -6895,33 +6895,43 @@ button.tpl-cat{ cursor: pointer; }
       var detail = $('#regDetail');
       var scrollTop = detail.scrollTop;
       window.regNavSelect(list.querySelector('[data-reg-nav="' + selectedFeedback + '"]') ? selectedFeedback : 'general');
-      if (selectedFeedback.endsWith('-appearance')) detail.scrollTop = scrollTop;
+      detail.scrollTop = scrollTop;
     }
     var addable = $('#regAddable');
-    ExtraComponents.renderChips($('.addable__list', addable), site, !paramsEmbedded);
+    ExtraComponents.renderChips($('.addable__list', addable), site, false, function(id, number){
+      if (id === 'gallery') {
+        if (galleryNav.hidden) $('[aria-controls="regGalleryNav"]', list)?.click();
+        window.regNavSelect('products');
+        return;
+      }
+      window.regNavSelect(id === 'feedback' ? 'feedback-' + number : id);
+    });
     addable.hidden = !addable.querySelector('button:not([hidden])');
   }
   window.addEventListener('extra-components-change', function(){
+    var feedbackSelection = $('#screen-3 [data-extra-component="feedback"].master__item--selected')?.dataset.regNav;
     if (MODELS[current]) {
       var before = MODELS[current].pages.map(function(page){ return page.name; });
       rebuild(current);
       var after = MODELS[current].pages.map(function(page){ return page.name; });
       if (JSON.stringify(before) !== JSON.stringify(after) && !paramsEmbedded) {
-        apply(true, true, selectedProperties ? 'page-' + parameterPages.indexOf(selectedProperties) : 'general');
+        apply(true, true, feedbackSelection || (selectedProperties ? 'page-' + parameterPages.indexOf(selectedProperties) : 'general'));
         return;
       }
     }
     renderExtraComponents();
-    if (paramsEmbedded) renderParameterList(null, 'general');
+    var pageSelection = selectedProperties ? 'page-' + parameterPages.indexOf(selectedProperties) : 'general';
+    renderParameterList(MODELS[current], feedbackSelection || pageSelection);
   });
   function renderParameterList(model, selection){
     var list = $('#regSitePages');
     var selectedPage = selectedProperties?.key;
     var entries = [];
+    var feedback = ExtraComponents.feedbackPages(current);
     var pages = paramsEmbedded && PAGE_LIST[current] ? PAGE_LIST[current].filter(function(page){
-      return page.feedbackNumber == null;
-    }).concat(ExtraComponents.feedbackPages(current).map(function(page){
-      return PAGE_LIST[current].find(function(item){ return item.feedbackNumber === page.number; }) || page;
+      return page.feedbackNumber == null && !feedback.some(function(item){ return item.name === page.name; });
+    }).concat(feedback.map(function(page){
+      return Object.assign({}, page, PAGE_LIST[current].find(function(item){ return item.feedbackNumber === page.number; }), { mode: page.mode, feedbackNumber: page.number });
     })).map(function(page){
       return Object.assign({ link: current + '/' }, page);
     }) : model ? model.pages : $$('#screen-2 .pagecard').map(function(card){
@@ -6948,8 +6958,9 @@ button.tpl-cat{ cursor: pointer; }
       var path = page.link.slice(current.length).replace(/^\//, '');
       var address = (source ? source.addr : path) || PageEditor.defaultAddress(page.name);
       var values = Object.assign({ addr: address, access: 'public', mode: 'page' }, source);
+      if (page.mode) values.mode = page.mode;
       values.addr = address;
-      return { key: key, id: source?.id, sourceName: page.name, group: group, values: Object.assign(values, edits), edits: edits, label: label,
+      return { key: key, id: source?.id, feedbackNumber: page.feedbackNumber, sourceName: page.name, group: group, values: Object.assign(values, edits), edits: edits, label: label,
         name: label.textContent, usesDefaultAddress: !('addr' in edits) && !source?.addr, placeholder: source ? slug(page.name).replace(/-/g, '_') : '' };
     });
     PageGroups.render(list, entries, PAGE_GROUPS);
@@ -7024,9 +7035,7 @@ button.tpl-cat{ cursor: pointer; }
       item.setAttribute('aria-pressed', item === row);
     });
     selectedProperties = parameterPages[row.dataset.pageIndex];
-    var designButton = $('#screen-3 [data-site-design]');
     var addButton = $('#screen-3 .btn--news-add');
-    if (designButton) designButton.hidden = key !== 'general' && !(selectedProperties && !selectedProperties.group);
     if (addButton) {
       var addLabel = { news: 'Добавить новость', products: 'Добавить товар', 'venue-photos': 'Добавить фотографию' }[key];
       addButton.hidden = !addLabel;
@@ -7041,12 +7050,11 @@ button.tpl-cat{ cursor: pointer; }
     if (componentId) window.regCompShow(componentId);
     component.hidden = !componentId;
     $('#regDeliverySettings').hidden = componentId !== 'delivery';
-    var appearance = $('#regFeedbackAppearance');
-    appearance.hidden = !row.dataset.feedbackAppearance;
-    if (!appearance.hidden) {
-      var appearanceFrame = $('iframe', appearance);
+    var feedbackNumber = row.dataset.extraComponent === 'feedback' ? row.dataset.componentNumber : null;
+    if (feedbackNumber) {
+      var appearanceFrame = $('#regFeedbackAppearance iframe');
       var appearanceUrl = '../index.html?' + new URLSearchParams({
-        feedbackSite: current, feedbackNumber: row.dataset.feedbackAppearance, ...(!paramsEmbedded && { registryAppearance: '1' })
+        feedbackSite: current, feedbackNumber
       });
       if (appearanceFrame.getAttribute('src') !== appearanceUrl) {
         appearanceFrame.removeAttribute('data-ready');
@@ -7064,7 +7072,6 @@ button.tpl-cat{ cursor: pointer; }
       }
     }
     var feedbackPanel = $('#regFeedbackSettings');
-    var feedbackNumber = row.dataset.extraComponent === 'feedback' ? row.dataset.componentNumber : null;
     feedbackPanel.hidden = !feedbackNumber;
     if (feedbackNumber) {
       feedbackPanel.dataset.componentNumber = feedbackNumber;
@@ -7085,7 +7092,10 @@ button.tpl-cat{ cursor: pointer; }
       $('#regSiteTitle > span').textContent = $('.master__name', row).textContent;
     }
     $('#regDetail').scrollTop = 0;
-    if (editor) editor.lsAccessClose();
+    if (editor) {
+      editor.lsAccessClose();
+      editor.displayMode.close();
+    }
     if (!selectedProperties) return;
     var root = $('#regPage');
     if (root !== editorRoot){
@@ -7096,6 +7106,8 @@ button.tpl-cat{ cursor: pointer; }
       chip.parentNode.className = 'rs-site__chips';
     }
     var values = selectedProperties.values;
+    editor.displayMode.row.hidden = selectedProperties.feedbackNumber == null;
+    if (!editor.displayMode.row.hidden) editor.displayMode.set(values.mode === 'window' ? 'window' : 'page');
     $('#lsNewAddr').placeholder = paramsEmbedded ? PageEditor.defaultAddress(selectedProperties.name) : selectedProperties.placeholder;
     $('#lsNewAddr').value = paramsEmbedded && selectedProperties.usesDefaultAddress ? '' : (values.addr ?? '');
     editor.lsAccessSelect($('[data-access="' + (values.access === 'authorized' ? 'authorized' : 'public') + '"]', root));
@@ -7111,6 +7123,10 @@ button.tpl-cat{ cursor: pointer; }
     if (field) ExtraComponents.setFeedbackSetting(current, Number(this.dataset.componentNumber), field, event.target.value);
   });
   function setProperty(key, value){
+    if (key === 'mode' && selectedProperties.feedbackNumber != null) {
+      ExtraComponents.setFeedbackPageMode(current, selectedProperties.feedbackNumber, value);
+      return;
+    }
     selectedProperties.values[key] = selectedProperties.edits[key] = value;
     if (key === 'addr') selectedProperties.usesDefaultAddress = false;
   }

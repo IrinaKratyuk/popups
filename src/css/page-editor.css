@@ -1,7 +1,9 @@
 .ls-new__main { gap: 8px; }
 .ls-new__main > .pe__rows { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: center; gap: 8px; }
 .ls-new__main > .pe__rows > .pe__row { display: contents; }
-.ls-new__main .ls-new__access { padding-inline: 0; }
+.ls-new__main .pe__row[hidden] { display: none; }
+.ls-new__main :is(.ls-new__access, .open-mode__value) { padding-inline: 0; }
+.ls-new__main .pe__label { color: #8991a9; font-size: 14px; }
 .ls-new__addr { min-width: 0; display: flex; align-items: baseline; }
 .ls-new__addr .input { flex: 1; }
 .ls-new__access, .open-mode__value { justify-self: start; }
