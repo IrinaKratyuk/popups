@@ -1681,6 +1681,40 @@ html, body{
 .reg-feedback__label{ display: inline-flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%; }
 .reg-feedback__info.btn{ width: 16px; height: 16px; padding: 0; flex: none; }
 #regFeedbackSettings .input{ width: 100%; min-width: 0; }
+.reg-nav-detail > .reg-deals{ flex: 1 1 0; min-height: 0; padding-block-start: var(--o-s); overflow: auto; }
+.reg-deals__table{ width: 100%; min-width: 980px; border-spacing: 0; table-layout: fixed; font-size: var(--fs-xl); font-variant-numeric: tabular-nums; }
+.reg-deals__table :is(th, td){ height: 32px; padding: 0 var(--o-m); text-align: right; white-space: nowrap; }
+.reg-deals__table :is(th, td):first-child{ padding-inline-start: var(--o-s); text-align: left; }
+.reg-deals__table :is(th, td):last-child{ padding: 0 var(--o-2xs) 0 0; }
+.reg-deals__company-col{ width: 32%; }
+.reg-deals__count-col{ width: 11.55%; }
+.reg-deals__won-col{ width: 11.6%; }
+.reg-deals__amount-col{ width: 9.25%; }
+.reg-deals__command-col{ width: 64px; }
+.reg-deals__table :is(th, td):nth-child(5){ border-inline-start: 1px solid var(--border-unaccented_border-color); }
+.reg-deals__table :is(th, td):nth-child(6){ padding-inline-end: calc(var(--o-m) * 2); }
+.reg-deals__table :is(th, td):nth-child(7){ padding-inline: 0; }
+.reg-deals__table :is(th, td):nth-child(2){ color: var(--text-danger_text-color); }
+.reg-deals__table thead{ position: sticky; top: 0; z-index: 1; background: var(--c-bg); }
+.reg-deals__table thead th{ height: 36px; }
+.reg-deals__table thead th:first-child{ padding-inline-start: calc(var(--o-s) + var(--icon-icon_size-icon-size_s) + var(--offset-offset_2xs)); font-size: var(--font-font-size-font-size_4xl); }
+.reg-deals__table thead th:nth-child(7) .reg-deals__metric{ margin-inline-end: calc(-2 * var(--o-l)); }
+.reg-deals__table tbody th{ font-weight: 400; }
+.reg-deals__name, .reg-deals__metric, .reg-deals__commands{ display: flex; align-items: center; }
+.reg-deals__metric, .reg-deals__commands{ justify-content: flex-end; gap: var(--o-s); }
+.reg-deals__table thead th:nth-child(n+2):nth-child(-n+4) .reg-deals__metric{ gap: var(--o-2xs); }
+.reg-deals__metric small{ font-weight: 400; color: var(--c-text-secondary); }
+.reg-deals__count.btn{ --btn-h: auto; --btn-px: 0; display: inline-flex; flex: none; font: inherit; letter-spacing: inherit; }
+.reg-deals__table :is(th, td):nth-child(5) .reg-deals__count{ min-inline-size: var(--o-l); justify-content: flex-end; }
+.reg-deals__count.btn:focus-visible{ text-decoration-line: underline; }
+.reg-deals__metric > .icon{ color: var(--icon-label_icon-color); }
+.reg-deals__metric > :is(.reg-deals__overdue, .reg-deals__negative).icon{ color: var(--icon-danger_icon-color); }
+.reg-deals__metric > .reg-deals__positive.icon{ color: var(--icon-success_icon-color); }
+.reg-deals__table tbody tr:hover{ background: var(--background-hover_background-color); }
+.reg-deals__commands{ gap: var(--o-xs); visibility: hidden; }
+.reg-deals__commands .btn{ --btn-is: 20px; width: 24px; height: 24px; }
+.reg-deals__commands .component-remove-icon::before{ font-size: var(--btn-is); }
+.reg-deals__table tr:hover .reg-deals__commands{ visibility: visible; }
 .reg-delivery-card > .rs-site__title{ margin-bottom: 0; }
 .reg-delivery-card__row{ display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-height: 24px; }
 #regDeliverySettings .reg-delivery-card__row{ max-width: 100%; }
@@ -4232,6 +4266,9 @@ button.tpl-cat{ cursor: pointer; }
                   </div>
                 </section>
               </div>
+              <section class="params reg-deals" id="regDeals" aria-label="Продажи" hidden>
+                <table class="reg-deals__table" aria-label="Реестр продаж"></table>
+              </section>
               <div class="reg-nav-component">
               <section class="params sales-settings" id="regSales" aria-labelledby="regSalesTitle">
                 <h2 class="rs-site__title" id="regSalesTitle"><span>Электронное меню</span></h2>
@@ -6819,7 +6856,7 @@ button.tpl-cat{ cursor: pointer; }
   function renderExtraComponents(){
     var site = current;
     var list = $('#regMasterComp').parentNode;
-    var selectedFeedback = list.querySelector('[data-extra-component="feedback"].master__item--selected')?.dataset.regNav;
+    var selectedFeedback = list.querySelector(':is([data-extra-component="feedback"], .reg-feedback-pages [data-reg-nav]).master__item--selected')?.dataset.regNav;
     var floatingSelected = !$('#regFloatingButton').hidden;
     var collapsedFeedbackPages = new Set(
       Array.from(list.querySelectorAll('.reg-feedback-pages[data-collapsed]'), function(pages){ return pages.id; })
@@ -6868,18 +6905,21 @@ button.tpl-cat{ cursor: pointer; }
     }
     else if ($('.master__item--selected', galleryNav)) window.regNavSelect('general');
     for (var feedback of list.querySelectorAll(':scope > [data-extra-component="feedback"]')){
-      var pages = document.createElement('li');
       feedback.dataset.regNav = 'feedback-' + feedback.dataset.componentNumber;
       feedback.tabIndex = 0;
       feedback.setAttribute('role', 'button');
       feedback.setAttribute('aria-controls', 'regFeedbackSettings');
       feedback.setAttribute('aria-pressed', 'false');
+      if (paramsEmbedded) continue;
+      var pages = document.createElement('li');
       pages.id = 'regFeedbackPages-' + feedback.dataset.componentNumber;
       pages.className = 'reg-component-pages reg-feedback-pages';
       pages.hidden = collapsedFeedbackPages.has(pages.id);
       pages.toggleAttribute('data-collapsed', pages.hidden);
       pages.innerHTML = '<ul class="site-tree__pages">' +
-        '<li class="master__item site-tree__page"><span class="master__name">Обращения</span></li></ul>';
+        '<li class="master__item site-tree__page" tabindex="0" role="button" aria-controls="regDeals" aria-pressed="false">' +
+        '<span class="master__name">Обращения</span></li></ul>';
+      pages.querySelector('.site-tree__page').dataset.regNav = 'feedback-deals-' + feedback.dataset.componentNumber;
       var name = $('.master__name', feedback).textContent;
       pages.firstElementChild.setAttribute('aria-label', name);
       var toggle = document.createElement('button');
@@ -7027,6 +7067,66 @@ button.tpl-cat{ cursor: pointer; }
       </div>`;
     }).join('');
   }
+  function renderDeals(table){
+    // Компания, просрочено, всего, обработано, успешные, сумма, неуспешные.
+    var companies = [
+      ['Северный берег', 489, 2758, 2269, 2, 68000, 0],
+      ['Вектор Логистика', 0, 1212, 1212, 0, 0, 0],
+      ['Атлас Поставка', 13, 133, 120, 0, 0, 0],
+      ['Линия Вкуса', 1, 151, 150, 0, 0, 0],
+      ['Первый Склад', 40, 648, 608, 1, 47900, 0],
+      ['Городские Решения', 176, 1962, 1786, 0, 0, 1],
+      ['Клевер Групп', 21, 515, 494, 0, 0, 0],
+      ['Маяк Снабжение', 384, 2279, 1895, 0, 0, 0],
+      ['Точка Сервиса', 29, 714, 685, 0, 0, 0],
+      ['Кварц Проект', 207, 9242, 9035, 3, 91900, 0],
+      ['Новая Форма', 82, 3578, 3496, 0, 0, 0],
+      ['ИП Белова А. В.', 6, 14, 8, 0, 0, 0],
+      ['Полюс Маркет', 31, 31, 0, 0, 0, 0],
+      ['Ривер Трейд', 0, 2975, 2975, 2, 82400, 0],
+      ['Гранит Плюс', 6, 1470, 1464, 0, 0, 0],
+      ['Станция Кофе', 91, 410, 319, 0, 0, 0],
+      ['ИП Орлова М. С.', 1, 451, 450, 0, 0, 0],
+      ['Лист и Камень', 22, 673, 651, 1, 33000, 0]
+    ];
+    var totals = companies.reduce(function(sum, row){
+      return sum.map(function(value, i){ return value + row[i + 1]; });
+    }, [0, 0, 0, 0, 0, 0]);
+    function countButton(count, style = 'default'){
+      return `<button type="button" class="btn btn--link btn--style-${style} reg-deals__count">${fmt(count)}</button>`;
+    }
+    function result(count, other){
+      return count ? `<small>${Math.round(count / (count + other) * 100)}%</small>${countButton(count)}` : '';
+    }
+    function amount(value){
+      return value ? `${fmt(value)}<small>.00</small>` : '';
+    }
+    table.innerHTML = `<colgroup>
+      <col class="reg-deals__company-col"><col class="reg-deals__count-col" span="3">
+      <col class="reg-deals__won-col"><col class="reg-deals__amount-col"><col><col class="reg-deals__command-col">
+    </colgroup><thead><tr>
+      <th scope="col">Продажи</th>
+      <th scope="col" aria-label="Просрочено: ${fmt(totals[0])}"><span class="reg-deals__metric"><span class="icon reg-deals__overdue" aria-hidden="true">&#xE68F;</span>${countButton(totals[0], 'danger')}</span></th>
+      <th scope="col" aria-label="Всего: ${fmt(totals[1])}"><span class="reg-deals__metric"><span class="icon" aria-hidden="true">&#xE60C;</span>${countButton(totals[1])}</span></th>
+      <th scope="col" aria-label="Обработано: ${fmt(totals[2])}"><span class="reg-deals__metric"><span class="icon" aria-hidden="true">&#xEB5B;</span>${countButton(totals[2])}</span></th>
+      <th scope="col" aria-label="Успешные сделки"><span class="reg-deals__metric"><span class="icon reg-deals__positive" aria-hidden="true">&#xE60F;</span>${result(totals[3], totals[5])}</span></th>
+      <th scope="col" aria-label="Сумма">${amount(totals[4])}</th>
+      <th scope="col" aria-label="Неуспешные сделки"><span class="reg-deals__metric"><span class="icon reg-deals__negative" aria-hidden="true">&#xE611;</span>${result(totals[5], totals[3])}</span></th>
+      <th scope="col" aria-label="Команды"></th>
+    </tr></thead><tbody>${companies.map(function(row){
+      var [name, overdue, total, processed, won, , lost] = row;
+      return `<tr>
+        <th scope="row"><span class="reg-deals__name"><span class="ml__arrow ml__arrow--fill" aria-hidden="true"></span><span>${esc(name)}</span></span></th>
+        <td>${overdue ? countButton(overdue, 'danger') : ''}</td><td>${countButton(total)}</td><td>${countButton(processed)}</td>
+        <td><span class="reg-deals__metric">${result(won, lost)}</span></td><td></td>
+        <td></td>
+        <td><span class="reg-deals__commands" aria-hidden="true">
+          <span class="btn btn--link btn--style-danger btn--size-m btn--icon"><span class="btn__icon component-remove-icon"></span></span>
+          <span class="btn btn--link btn--style-label btn--size-m btn--icon"><span class="btn__icon">&#xE9D9;</span></span>
+        </span></td>
+      </tr>`;
+    }).join('')}</tbody>`;
+  }
   window.regNavSelect = function(key, restore){
     var rows = $$('#screen-3 [data-reg-nav]');
     var row = rows.find(function(item){ return item.dataset.regNav === key; });
@@ -7046,6 +7146,9 @@ button.tpl-cat{ cursor: pointer; }
     }
     $('#regSite').hidden = key !== 'general';
     $('#regNews').hidden = key !== 'news';
+    var deals = $('#regDeals');
+    deals.hidden = !key.startsWith('feedback-deals-');
+    if (!deals.hidden && !deals.querySelector('thead')) renderDeals(deals.querySelector('table'));
     showPhotoGrid('#regProducts', productPhotos, key === 'products');
     showPhotoGrid('#regVenuePhotos', venuePhotos, key === 'venue-photos');
     var component = $('#regDetail .reg-nav-component');
