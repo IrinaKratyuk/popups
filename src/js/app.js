@@ -1578,7 +1578,7 @@
     const list = pages.length > 1 ? pages.slice(0, -1).join(', ') + ' и ' + pages.at(-1) : pages[0];
     salesClose();
     confirmAsk({
-      message: deletedPage ? `Удалить страницу «${deletedPage.name}»?` : `Отключить компонент «${COMP[id].name}»?`,
+      message: deletedPage ? 'Удалить страницу?' : `Отключить компонент «${COMP[id].name}»?`,
       details: [
         deletedPage ? `При удалении страницы отключится компонент «${COMP[id].name}».` : '',
         pages.length ? (pages.length > 1 ? 'Удалятся страницы ' : 'Удалится страница ') + list + '.' : '',
@@ -3711,7 +3711,7 @@
       if (page.feedbackComponent) {
         const { site, number } = page.feedbackComponent;
         confirmAsk({
-          message: `Удалить страницу «${page.name}»?`,
+          message: 'Удалить страницу?',
           details: 'При удалении страницы отключится компонент «Обратная связь».',
           answers: [['yes', 'Удалить', true], ['cancel', 'Отмена']],
         }, (answer) => { if (answer === 'yes') ExtraComponents.remove(site, 'feedback', number); });
