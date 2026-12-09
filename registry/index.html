@@ -3525,6 +3525,38 @@ button.tpl-cat{ cursor: pointer; }
 }
 .tpl__close img{ display: block; }
 .tpl__close:hover{ background: rgba(51,51,51,.1); }
+
+.deals-panel{ --rail-w: 66px; z-index: 6; max-width: 100%; }
+.deals-panel .tpl__main{ width: min(875px, calc(100vw - var(--rail-w))); }
+.deals-panel .tpl__head{ padding-inline: var(--o-l) var(--o-s); }
+.deals-panel__commands{ display: flex; flex-direction: column; align-items: center; gap: 7px; }
+.deals-panel__commands .rail__top{ flex: none; align-items: center; gap: 7px; }
+.deals-panel__commands .rail__btn--svg .icon{ width: 14px; font-size: 18px; }
+.deals-panel .search{ min-width: 0; width: 225px; background: var(--c-bg); font: inherit; }
+.deals-panel__filter{ min-width: 0; background: var(--c-bg-secondary); border-radius: 20px; padding: 5px 12px; }
+.deals-panel__list{ flex: 1; min-height: 0; overflow: auto; margin: 0; padding: 0; list-style: none; background: var(--c-bg); border-start-end-radius: 16px; box-shadow: var(--shadow-c); }
+.deals-panel__row{ display: grid; grid-template-columns: 24px minmax(62px, 74px) minmax(180px, 1fr) max-content minmax(105px, 160px); grid-template-rows: 28px 28px 23px; align-items: center; gap: 0 var(--o-m); padding: 6px var(--o-m) 4px var(--o-2xs); min-width: 530px; font-size: 16px; }
+.deals-panel__row:is(:hover, :focus-within){ background: var(--background-hover_background-color); }
+.deals-panel__date{ grid-column: 2; text-align: right; white-space: nowrap; }
+.deals-panel__time{ font-size: 14px; }
+.deals-panel__name{ font-size: 20px; font-weight: 600; }
+.deals-panel__subtle{ color: var(--c-text-secondary); font-size: 14px; }
+.deals-panel__city{ margin-inline-start: var(--o-s); }
+.deals-panel__subject{ grid-column: 3 / -1; }
+.deals-panel__event{ color: var(--c-link); }
+.deals-panel__late{ color: var(--text-danger_text-color); }
+.deals-panel__owner{ display: flex; justify-content: flex-end; align-items: center; gap: var(--o-s); }
+.deals-panel__owner > span:first-child{ overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.deals-panel__avatar{ flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 6px; background: var(--c-bg-contrast-pale); font-size: 12px; }
+.deals-panel__check, .deals-panel__more{ opacity: 0; }
+.deals-panel__row:is(:hover, :focus-within, :has(:checked)) :is(.deals-panel__check, .deals-panel__more){ opacity: 1; }
+.deals-panel__more, .deals-panel__marks{ grid-column: 5; grid-row: 3; justify-self: end; }
+.deals-panel__more{ font-size: 23px; }
+.deals-panel__marks{ display: flex; gap: 3px; }
+.deals-panel__marks i{ width: 7px; height: 7px; background: var(--c-border); }
+.deals-panel__marks i.is-active{ background: #255e9e; }
+.deals-panel__row:is(:hover, :focus-within, :has(:checked)) .deals-panel__marks{ visibility: hidden; }
+.deals-panel__empty{ padding: var(--o-l); color: var(--c-text-secondary); }
 </style>
 </head>
 
@@ -5637,6 +5669,28 @@ button.tpl-cat{ cursor: pointer; }
         </aside>
       </section>
 
+      <section class="tpl deals-panel" id="regDealsPanel" role="dialog" aria-labelledby="regDealsTitle" hidden>
+        <div class="tpl__main">
+          <header class="tpl__head">
+            <div class="tpl__title" id="regDealsTitle">Сделки</div>
+            <div class="tpl__right">
+              <input class="search search--tpl" type="search" placeholder="Найти" aria-label="Найти сделку" data-deals-search>
+              <span class="deals-panel__filter" data-deals-filter></span>
+              <span class="sales-icon" title="Фильтр"><span class="icon" aria-hidden="true">&#xE94C;</span></span>
+            </div>
+          </header>
+          <ul class="deals-panel__list" aria-label="Список сделок"></ul>
+        </div>
+        <aside class="tpl__bar">
+          <div class="deals-panel__commands">
+            <button class="tpl__close" type="button" aria-label="Закрыть" data-deals-close>
+              <img src="../assets/img/templates/close.svg" width="12" height="12" alt="">
+            </button>
+            <div class="rail__top" role="toolbar" aria-label="Команды списка сделок"></div>
+          </div>
+        </aside>
+      </section>
+
       <!-- Панель «Точки продаж» — как #salesPicker конструктора (../index.html): дерево «Вся компания» → организации → точки,
            отмечены уже подключённые. Галка применяет выбор к блоку «Электронное меню» и группе в мастере; строит скрипт «Выбор точек продаж» -->
       <section class="sales-picker" id="regSalesPicker" role="dialog" aria-modal="true" aria-labelledby="regSalesPickerTitle" hidden>
@@ -6188,6 +6242,9 @@ button.tpl-cat{ cursor: pointer; }
     'График':             '',
     'Отправить':          '',
     'Отбор':              '',
+    'По сроку':           '<span aria-hidden="true" class="icon icon--m">&#xE68F;</span><span aria-hidden="true" class="icon icon--m">&#xE672;</span>',
+    'Отметить сделки':    '\uE66D',
+    'Добавить виджет':    '\uEA91',
     /* Сортировки в cbuc-icons24 нет — SVG из макета. */
     'Сортировка':         '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M18.9908 3H19.9885V19.086L22.6357 16.4329L23.3411 17.1409L19.4917 21L15.6411 17.1409L16.3465 16.4329L18.9908 19.086V3ZM4.53917 8C4.53917 9.654 5.8676 11 7.5 11C9.1324 11 10.4608 9.654 10.4608 8C10.4608 6.346 9.1324 5 7.5 5C5.8676 5 4.53917 6.346 4.53917 8ZM5.52612 8C5.52612 6.896 6.41042 6 7.5 6C8.5886 6 9.47388 6.896 9.47388 8C9.47388 9.104 8.58958 10 7.5 10C6.41042 10 5.52612 9.104 5.52612 8ZM2.00272 15.225L1 19H14L12.9982 15.225C12.6508 13.915 11.4794 13 10.147 13H4.85398C3.52161 13 2.35013 13.915 2.00272 15.225ZM12.711 18H2.28699L2.95515 15.484C3.18609 14.61 3.96676 14 4.85205 14H10.145C11.0313 14 11.811 14.61 12.0419 15.484L12.711 18Z" fill="currentColor"/></svg>'
   };
@@ -6212,6 +6269,8 @@ button.tpl-cat{ cursor: pointer; }
       rail.querySelector('.rail__top').appendChild(b);
     });
   }
+
+  railButtons(document.getElementById('regDealsPanel'), 'По сроку, Вид — список, Отметить сделки, Добавить виджет');
 
   screens.forEach(function(s){
     if (!('chrome' in s.dataset)) return;
@@ -7092,11 +7151,12 @@ button.tpl-cat{ cursor: pointer; }
     var totals = companies.reduce(function(sum, row){
       return sum.map(function(value, i){ return value + row[i + 1]; });
     }, [0, 0, 0, 0, 0, 0]);
-    function countButton(count, style = 'default'){
-      return `<button type="button" class="btn btn--link btn--style-${style} reg-deals__count">${fmt(count)}</button>`;
+    function countButton(count, style = 'default', filter = ''){
+      var opensPanel = filter ? ` data-deals-status="${filter}" aria-haspopup="dialog" aria-controls="regDealsPanel" aria-label="${filter}: ${fmt(count)}"` : '';
+      return `<button type="button" class="btn btn--link btn--style-${style} reg-deals__count"${opensPanel}>${fmt(count)}</button>`;
     }
-    function result(count, other){
-      return count ? `<small>${Math.round(count / (count + other) * 100)}%</small>${countButton(count)}` : '';
+    function result(count, other, countMarkup = fmt(count)){
+      return count ? `<small>${Math.round(count / (count + other) * 100)}%</small>${countMarkup}` : '';
     }
     function amount(value){
       return value ? `${fmt(value)}<small>.00</small>` : '';
@@ -7106,9 +7166,9 @@ button.tpl-cat{ cursor: pointer; }
       <col class="reg-deals__won-col"><col class="reg-deals__amount-col"><col><col class="reg-deals__command-col">
     </colgroup><thead><tr>
       <th scope="col">Продажи</th>
-      <th scope="col" aria-label="Просрочено: ${fmt(totals[0])}"><span class="reg-deals__metric"><span class="icon reg-deals__overdue" aria-hidden="true">&#xE68F;</span>${countButton(totals[0], 'danger')}</span></th>
-      <th scope="col" aria-label="Всего: ${fmt(totals[1])}"><span class="reg-deals__metric"><span class="icon" aria-hidden="true">&#xE60C;</span>${countButton(totals[1])}</span></th>
-      <th scope="col" aria-label="Обработано: ${fmt(totals[2])}"><span class="reg-deals__metric"><span class="icon" aria-hidden="true">&#xEB5B;</span>${countButton(totals[2])}</span></th>
+      <th scope="col" aria-label="Просроченные: ${fmt(totals[0])}"><span class="reg-deals__metric"><span class="icon reg-deals__overdue" aria-hidden="true">&#xE68F;</span>${fmt(totals[0])}</span></th>
+      <th scope="col" aria-label="В работе: ${fmt(totals[1])}"><span class="reg-deals__metric"><span class="icon" aria-hidden="true">&#xE60C;</span>${fmt(totals[1])}</span></th>
+      <th scope="col" aria-label="Новые: ${fmt(totals[2])}"><span class="reg-deals__metric"><span class="icon" aria-hidden="true">&#xEB5B;</span>${fmt(totals[2])}</span></th>
       <th scope="col" aria-label="Успешные сделки"><span class="reg-deals__metric"><span class="icon reg-deals__positive" aria-hidden="true">&#xE60F;</span>${result(totals[3], totals[5])}</span></th>
       <th scope="col" aria-label="Сумма">${amount(totals[4])}</th>
       <th scope="col" aria-label="Неуспешные сделки"><span class="reg-deals__metric"><span class="icon reg-deals__negative" aria-hidden="true">&#xE611;</span>${result(totals[5], totals[3])}</span></th>
@@ -7117,8 +7177,8 @@ button.tpl-cat{ cursor: pointer; }
       var [name, overdue, total, processed, won, , lost] = row;
       return `<tr>
         <th scope="row"><span class="reg-deals__name"><span class="ml__arrow ml__arrow--fill" aria-hidden="true"></span><span>${esc(name)}</span></span></th>
-        <td>${overdue ? countButton(overdue, 'danger') : ''}</td><td>${countButton(total)}</td><td>${countButton(processed)}</td>
-        <td><span class="reg-deals__metric">${result(won, lost)}</span></td><td></td>
+        <td>${overdue ? countButton(overdue, 'danger', 'Просроченные') : ''}</td><td>${countButton(total, 'default', 'В работе')}</td><td>${countButton(processed, 'default', 'Новые')}</td>
+        <td><span class="reg-deals__metric">${result(won, lost, countButton(won))}</span></td><td></td>
         <td></td>
         <td><span class="reg-deals__commands" aria-hidden="true">
           <span class="btn btn--link btn--style-danger btn--size-m btn--icon"><span class="btn__icon component-remove-icon"></span></span>
@@ -7126,7 +7186,74 @@ button.tpl-cat{ cursor: pointer; }
         </span></td>
       </tr>`;
     }).join('')}</tbody>`;
+    table.querySelectorAll('[data-deals-status]').forEach(function(button){
+      button.addEventListener('click', openDealsPanel);
+    });
   }
+  var dealsPanel = $('#regDealsPanel');
+  var dealsSearch = $('[data-deals-search]', dealsPanel);
+  var dealsList = $('.deals-panel__list', dealsPanel);
+  var dealsTrigger;
+  var dealOwners = ['Анна Соколова', 'Илья Морозов', 'Мария Кузнецова'];
+  var dealExamples = [
+    ['24 авг', '14:31', '226', 'Ольга Лебедева', 'Саратов', 'Новая', '', '106 / 286', 0, 0, 'Условия доставки'],
+    ['23 авг', '10:57', '726', 'Денис Фёдоров', '', 'Новая', 'Заявка с сайта', '108 / 288', 0, 0, 'Подбор товара'],
+    ['11 июн', '21:48', '223', 'Акварель, ООО', 'Москва', 'Уточняем детали', '2 звонка · 11 июн', '180', 1, 1, 'Расчёт стоимости заказа'],
+    ['21.07.25', '07:29', '711', 'ТК Союзплит, ООО', 'Москва', 'Новая', 'Счёт от 25.02.25', '506 / 686', 2, 0, 'Повторная поставка'],
+    ['09.06.25', '11:24', '529', 'Софья Иванова', '', 'Новая', '', '548 / 728', 2, 0, 'Наличие товара'],
+    ['', '11:17', '528', 'Софья Иванова', '', 'Новая', '', '548 / 728', 2, 0, 'Самовывоз заказа'],
+    ['26.05.25', '17:41', '151', 'Анастасия Ящук', '', 'Предложение отправлено', 'КП № 2711 от 27.11.24', '561 / 741', 0, 2, 'Оптовый заказ'],
+    ['', '17:40', '150', 'Лея Воронова', '', 'Согласуем дату', 'Звонок · 11 ноя', '561 / 741', 0, 1, 'Доставка к определённой дате'],
+    ['21.05.25', '11:09', '', 'Медиа Групп, ООО', 'Уфа', 'На согласовании', '', '567 / 747', 0, 0, 'Условия договора']
+  ];
+  function renderDealExamples(){
+    var status = dealsTrigger.dataset.dealsStatus;
+    var query = dealsSearch.value.trim().toLocaleLowerCase('ru');
+    var examples = dealExamples.filter(function(example){
+      var isNew = example[5] === 'Новая';
+      var matchesStatus = status === 'Просроченные' || (status === 'Новые' ? isNew : !isNew);
+      return matchesStatus && example.join(' ').toLocaleLowerCase('ru').includes(query);
+    });
+    dealsList.innerHTML = examples.map(function(example){
+      var [date, time, id, name, city, stage, event, days, ownerIndex, marks, subject] = example;
+      var [overdue, age] = days.split(' / ');
+      var owner = dealOwners[ownerIndex];
+      return `<li class="deals-panel__row">
+        <label class="checkbox checkbox--outlined deals-panel__check"><input class="checkbox__input" type="checkbox" aria-label="Выбрать сделку: ${esc(name)}"><span class="checkbox__box"></span></label>
+        <span class="deals-panel__date">${date}</span>
+        <span><strong class="deals-panel__name">${esc(name)}</strong><span class="deals-panel__subtle deals-panel__city">${esc(city)}</span></span>
+        <span><span class="deals-panel__late">${overdue}</span>${age ? ' / ' + age : ''}</span>
+        <span class="deals-panel__owner deals-panel__subtle"><span title="${esc(owner)}">${esc(owner)}</span><span class="deals-panel__avatar" aria-hidden="true">${owner.split(' ').map(function(word){ return word[0]; }).join('')}</span></span>
+        <span class="deals-panel__date deals-panel__time">${time}</span>
+        <span class="deals-panel__subject"><strong>${esc(subject)}</strong> ${esc(stage)}</span>
+        <span class="deals-panel__date deals-panel__subtle">${id ? '…' + id : ''}</span>
+        <span class="deals-panel__event">${event}</span>
+        <span class="deals-panel__marks" aria-hidden="true"><i class="${marks ? 'is-active' : ''}"></i><i class="${marks === 2 ? 'is-active' : ''}"></i></span>
+        <span class="deals-panel__more icon icon--m" aria-hidden="true">&#xE9D9;</span>
+      </li>`;
+    }).join('') || '<li class="deals-panel__empty">Сделки не найдены</li>';
+  }
+  function openDealsPanel(event){
+    var trigger = event.currentTarget;
+    dealsTrigger = trigger;
+    var company = $('.reg-deals__name', trigger.closest('tr')).textContent.trim();
+    $('[data-deals-filter]', dealsPanel).textContent = company + ', ' + trigger.dataset.dealsStatus;
+    dealsSearch.value = '';
+    renderDealExamples();
+    dealsPanel.hidden = false;
+    dealsList.scrollTop = 0;
+    $('[data-deals-close]', dealsPanel).focus();
+  }
+  dealsSearch.addEventListener('input', renderDealExamples);
+  function closeDealsPanel(){
+    dealsPanel.hidden = true;
+    dealsTrigger.focus();
+  }
+  $('[data-deals-close]', dealsPanel).addEventListener('click', closeDealsPanel);
+  document.addEventListener('keydown', function(event){
+    if (event.key === 'Escape' && !dealsPanel.hidden) closeDealsPanel();
+  });
+
   window.regNavSelect = function(key, restore){
     var rows = $$('#screen-3 [data-reg-nav]');
     var row = rows.find(function(item){ return item.dataset.regNav === key; });
@@ -7147,6 +7274,7 @@ button.tpl-cat{ cursor: pointer; }
     $('#regSite').hidden = key !== 'general';
     $('#regNews').hidden = key !== 'news';
     var deals = $('#regDeals');
+    dealsPanel.hidden = true;
     deals.hidden = !key.startsWith('feedback-deals-');
     if (!deals.hidden && !deals.querySelector('thead')) renderDeals(deals.querySelector('table'));
     showPhotoGrid('#regProducts', productPhotos, key === 'products');
@@ -7708,6 +7836,9 @@ button.tpl-cat{ cursor: pointer; }
 
   /* Информеры — те же кнопки, что внизу правой панели экрана, без даты. */
   var informers = document.getElementById('tpl-rail').content.querySelector('.rail__bottom').cloneNode(true);
+  var dealInformers = informers.cloneNode(true);
+  dealInformers.insertAdjacentHTML('afterbegin', '<button class="rail__btn rail__btn--filled" type="button" aria-label="Заметки" title="Заметки"><i class="icon" aria-hidden="true">&#xE9D3;</i></button>');
+  document.querySelector('#regDealsPanel .tpl__bar').appendChild(dealInformers);
   informers.querySelector('.rail__today').remove();
   panel.querySelector('.tpl__bar').appendChild(informers);
 
