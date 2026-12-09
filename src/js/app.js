@@ -53,7 +53,6 @@
     stage,
     head: { title: '' }, // шапка без названия
     devices: [
-      { id: 'laptop', icon: 'laptop', label: 'Ноутбук', disabled: true },
       { id: 'monitor', icon: 'monitor', label: 'Монитор', size: '1600х900', name: 'монитор' },
     ],
     device: 'monitor',
@@ -108,7 +107,7 @@
     frame.select(inComponents && grouped ? componentScenarioPrefix + scenario : scenario, variant);
   }
 
-  // Используем переключатели DemoFrame внутри сворачиваемых разделов.
+  // Используем группы DemoFrame, сворачиваем только нижний раздел.
   const scenGroups = [...frame.panel.querySelectorAll('.df-card--scen .df-group')];
 
   // Раздел по умолчанию свёрнут
@@ -138,9 +137,9 @@
       group.replaceWith(hidden);
       continue;
     }
-    const section = scenSection(group.textContent.trim(), [options]);
-    if (!group.closest('.df-card--bottom')) section.querySelector('.pop-sec__head').click();
-    group.replaceWith(section);
+    if (group.closest('.df-card--bottom')) {
+      group.replaceWith(scenSection(group.textContent.trim(), [options]));
+    }
   }
 
   // «Реестр сайтов» — прототип mariesmi.github.io/sites во фрейме поверх конструктора: стили и переходы у него свои.
@@ -171,7 +170,9 @@
     const site2 = typeof card === 'string' ? card : null; // карточка сайта из шаблона, иначе — «Мили»
     const params = regState;
     regState = null;
-    const openSite = (screen) => reg.contentWindow.postMessage({ type: 'reg:open-site', screen, site: site2, params }, '*');
+    const openSite = (screen) => reg.contentWindow.postMessage({
+      type: 'reg:open-site', screen, site: site2, params, openFeedback: initial,
+    }, '*');
     if (on && !reg.src) {
       // сразу на нужном экране, без мелькания стартового; панель «Шаблоны» закрыта
       reg.src = reg.dataset.src + (card ? '#/' + cardScreen : '#/screen-1');
@@ -2148,6 +2149,7 @@
   // Правки сразу видны, галочка сохраняет, крестик и Esc возвращают прежние, сброс — исходные. «Действие» в тулбаре — только с ховером.
   const BTN_DEFAULTS = () => ({ text: stage.dataset.scenario.startsWith('ext-') ? 'Обратная связь' : 'Товар', pageId: null, mode: 'window', pos: 'screen', cell: POS_CENTER });
   const btnSet = $('#btnSet');
+  const btnSetName = $('.pe__name', btnSet);
   posEditorFill(btnSet);
   const btnSetText = $('#btnSetText');
   const btnSetEmpty = $('#btnSetEmpty');
@@ -2176,7 +2178,8 @@
     }
     if (btnSetHost) {
       const anchor = stageRect(btnSetHost.anchor);
-      btnSet.style.left = anchor.left + anchor.width + 8 + 'px';
+      const left = Math.max(0, Math.min(anchor.left + anchor.width + 8, stage.offsetWidth - btnSet.offsetWidth));
+      btnSet.style.left = left + 'px';
       btnSet.style.top = anchor.top + 'px';
       return;
     }
@@ -2188,6 +2191,8 @@
   // Под выбранным окном показываем редактор положения.
   function btnSetRender() {
     const page = lsPage(btnSetDraft.pageId);
+    btnSetName.textContent = btnSetHost ? 'Плавающая кнопка' : 'Кнопка';
+    btnSet.setAttribute('aria-label', btnSetHost ? 'Настройки плавающей кнопки' : 'Настройки кнопки');
     btnSetText.value = btnSetDraft.text;
     btnSetPaintCaption(btnSetDraft);
     btnSet.classList.toggle('btnset--site-theme', !!btnSetHost?.siteTheme);
@@ -4073,13 +4078,26 @@
     const sizeAppearance = () => {
       const height = body.offsetHeight;
       if (!frameElement || !height) return;
-      const settingsBottom = btnSet.hidden ? 0 : stageRect(btnSet).top + btnSet.offsetHeight + 8;
-      frameElement.style.height = Math.ceil(Math.max(height, settingsBottom)) + 'px';
+      frameElement.parentElement.style.setProperty('--appearance-height', `${height}px`);
+      const editor = btnSet.hidden ? null : stageRect(btnSet);
+      const shadow = 16;
+      const bottom = editor ? Math.ceil(editor.top + editor.height + shadow) : height;
+      const extendsBody = bottom > height;
+      frameElement.style.height = `${Math.max(height, bottom)}px`;
+      frameElement.toggleAttribute('data-editor-overlay', !!editor);
+      // Прозрачная область под группой пропускает клики к настройкам карточки.
+      const width = stage.offsetWidth;
+      const left = editor ? Math.max(0, Math.floor(editor.left - shadow)) : 0;
+      const right = editor ? Math.min(width, Math.ceil(editor.left + editor.width + shadow)) : width;
+      frameElement.style.clipPath = extendsBody
+        ? `path('M0 0 H${width} V${height} H${right} V${bottom} H${left} V${height} H0 Z')`
+        : '';
       frameElement.dataset.ready = '';
     };
     const appearanceObserver = new ResizeObserver(sizeAppearance);
     appearanceObserver.observe(body);
     appearanceObserver.observe(btnSet);
+    new MutationObserver(sizeAppearance).observe(btnSet, { attributes: true, attributeFilter: ['style', 'hidden'] });
     sizeAppearance();
     return;
   }

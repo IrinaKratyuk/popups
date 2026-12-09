@@ -1673,6 +1673,9 @@ html, body{
 }
 :is(#regFeedbackAppearance, #regFloatingButton) iframe{ display: block; width: 100%; border: 0; }
 :is(#regFeedbackAppearance, #regFloatingButton) iframe:not([data-ready]){ visibility: hidden; }
+.reg-appearance-frame{ position: relative; width: 100%; height: var(--appearance-height, 150px); }
+.reg-appearance-frame > iframe{ position: absolute; inset: 0 auto auto 0; }
+.reg-appearance-frame > iframe[data-editor-overlay]{ z-index: 20; }
 .reg-delivery-card{ gap: 8px; padding: 10px var(--o-m); }
 #regDeliverySettings{ margin-top: 8px; }
 .reg-feedback__label{ display: inline-flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%; }
@@ -4178,11 +4181,11 @@ button.tpl-cat{ cursor: pointer; }
                 </article>
               </section>
               <section class="params reg-delivery-card" id="regFloatingButton" hidden>
-                <iframe title="Настройки плавающей кнопки"></iframe>
+                <div class="reg-appearance-frame"><iframe title="Настройки плавающей кнопки"></iframe></div>
               </section>
               <div id="regFeedbackSettings" hidden>
                 <section class="params reg-delivery-card" id="regFeedbackAppearance">
-                  <iframe title="Превью обратной связи"></iframe>
+                  <div class="reg-appearance-frame"><iframe title="Превью обратной связи"></iframe></div>
                 </section>
                 <section class="params reg-delivery-card" aria-label="Сделка и ответственный">
                   <div class="reg-delivery-card__properties">
@@ -7058,6 +7061,7 @@ button.tpl-cat{ cursor: pointer; }
       });
       if (appearanceFrame.getAttribute('src') !== appearanceUrl) {
         appearanceFrame.removeAttribute('data-ready');
+        appearanceFrame.removeAttribute('data-editor-overlay');
         appearanceFrame.src = appearanceUrl;
       }
     }
@@ -7068,6 +7072,7 @@ button.tpl-cat{ cursor: pointer; }
       var floatingUrl = '../index.html?' + new URLSearchParams({ floatingButtonSite: current });
       if (floatingFrame.getAttribute('src') !== floatingUrl) {
         floatingFrame.removeAttribute('data-ready');
+        floatingFrame.removeAttribute('data-editor-overlay');
         floatingFrame.src = floatingUrl;
       }
     }
@@ -7341,6 +7346,10 @@ button.tpl-cat{ cursor: pointer; }
     if (p && p.list){ PAGE_LIST[current] = p.list; rebuild(current); } // страницы — как в списке конструктора
     try { sessionStorage.setItem('reg-site', JSON.stringify({ site: current, origin: origin })); } catch (err) {}
     apply(false, true);
+    if (e.data.openFeedback && e.data.screen === 'screen-3'){
+      var feedback = $('#screen-3 [data-extra-component="feedback"][data-reg-nav]:not([hidden])');
+      if (feedback) window.regNavSelect(feedback.dataset.regNav);
+    }
     location.hash = '#/' + (/^screen-\d+$/.test(e.data.screen) ? e.data.screen : 'screen-2');
   });
 
