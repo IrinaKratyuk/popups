@@ -7160,7 +7160,8 @@ button.tpl-cat{ cursor: pointer; }
     if (feedbackNumber) {
       var appearanceFrame = $('#regFeedbackAppearance iframe');
       var appearanceUrl = '../index.html?' + new URLSearchParams({
-        feedbackSite: current, feedbackNumber
+        feedbackSite: current, feedbackNumber,
+        feedbackTheme: SITE_TPL[current] || current.startsWith('draft:') ? 'template' : 'default'
       });
       if (appearanceFrame.getAttribute('src') !== appearanceUrl) {
         appearanceFrame.removeAttribute('data-ready');
@@ -7214,8 +7215,7 @@ button.tpl-cat{ cursor: pointer; }
       chip.parentNode.className = 'rs-site__chips';
     }
     var values = selectedProperties.values;
-    editor.displayMode.row.hidden = selectedProperties.feedbackNumber == null;
-    if (!editor.displayMode.row.hidden) editor.displayMode.set(values.mode === 'window' ? 'window' : 'page');
+    editor.setDisplayMode(values.mode, selectedProperties.feedbackNumber != null);
     $('#lsNewAddr').placeholder = paramsEmbedded ? PageEditor.defaultAddress(selectedProperties.name) : selectedProperties.placeholder;
     $('#lsNewAddr').value = paramsEmbedded && selectedProperties.usesDefaultAddress ? '' : (values.addr ?? '');
     editor.lsAccessSelect($('[data-access="' + (values.access === 'authorized' ? 'authorized' : 'public') + '"]', root));
@@ -7231,10 +7231,6 @@ button.tpl-cat{ cursor: pointer; }
     if (field) ExtraComponents.setFeedbackSetting(current, Number(this.dataset.componentNumber), field, event.target.value);
   });
   function setProperty(key, value){
-    if (key === 'mode' && selectedProperties.feedbackNumber != null) {
-      ExtraComponents.setFeedbackPageMode(current, selectedProperties.feedbackNumber, value);
-      return;
-    }
     selectedProperties.values[key] = selectedProperties.edits[key] = value;
     if (key === 'addr') selectedProperties.usesDefaultAddress = false;
   }

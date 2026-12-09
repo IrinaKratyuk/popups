@@ -187,6 +187,18 @@
           </div>
           <section class="wg site-section" id="siteSection">
             <div class="wg site-empty"></div>
+            <div class="wg site-contact" id="siteContact" hidden>
+              <div class="wg__content site-contact__content">
+                <div>
+                  <h2>Планируете праздник?</h2>
+                  <p>Оставьте контакты, и мы поможем подобрать зал и меню для вашего мероприятия.</p>
+                </div>
+                <div class="wg site-link__widget" id="siteContactButtonWidget">
+                  <div class="wg__content"><button type="button" class="site-about__button">Оставить контакты</button></div>
+                  <div class="wg__toolbar"><div class="tb tb--style-info" role="toolbar" aria-label="Кнопка" data-button-cmds></div></div>
+                </div>
+              </div>
+            </div>
             <!-- Виджет каталога (Figma WHZ4ZSm4wRMrxQPWqEk5Wk 2547:84548): встаёт в зону контента секции вместо пустой ячейки по клику в магазине. Выделение и тулбар — .wg и .tb из ui-kit -->
             <div class="wg site-catalog" id="siteCatalog" hidden>
               <div class="wg__content">
@@ -398,6 +410,17 @@
         </div>
       </section>
 
+      <section class="rs-panel" id="rs-layers" aria-labelledby="rsLayersTitle" hidden>
+        <header class="rsb__head">
+          <div class="rsb__title"><h3 class="rsb__name" id="rsLayersTitle">Слои</h3></div>
+        </header>
+        <div class="rsb__content">
+          <button type="button" class="rsb__layer" id="rsFeedbackLayer">
+            <span class="rsb__row-icon" aria-hidden="true">&#xEBB9;</span>
+            <span class="rsb__row-name">Форма обратной связи</span>
+          </button>
+        </div>
+      </section>
       <section class="rs-panel" id="rs-data" aria-label="Данные" hidden>
         <div class="rs-head rs-head--data">
           <div class="rs-head__title rs-head__title--data">Данные<button class="btn btn--filled btn--style-pale btn--size-m rs-plus" type="button" aria-label="Добавить"><span class="btn__icon">&#xEADD;</span></button></div>
@@ -577,7 +600,7 @@
           </header>
           <div class="fbp__body">
             <div class="fbp__top">
-              <div class="fbp__card"><div class="site-feedback" id="fbForm" data-site-feedback></div></div>
+              <div class="fbp__card is-inline-widget"><div class="site-feedback site-feedback--inline" id="fbForm" data-site-feedback></div></div>
               <div class="fbp__side">
                 <div class="fbp__line fbp__style"><h3 class="sales-settings__sub fbp__label">Стиль</h3><button type="button" class="btn btn--link btn--style-link btn--size-m"><span class="btn__caption">Основной стиль</span></button></div>
                 <div class="fbp__line"><h3 class="rs-site__title fbp__label">Поля</h3><button type="button" class="btn btn--filled btn--style-pale btn--size-m rs-plus" aria-label="Добавить поле" title="Добавить поле"><span class="btn__icon">&#xEADD;</span></button></div>
@@ -591,7 +614,7 @@
               </div>
             </div>
             <div class="fbp__line fbp__floating-toggle" hidden>
-              <h3 class="rs-site__title fbp__label" id="fbFloatingLabel">Плавающий виджет</h3>
+              <h3 class="rs-site__title fbp__label" id="fbFloatingLabel">Плавающий элемент</h3>
               <label class="switch switch--size-s">
                 <input class="switch__input" type="checkbox" role="switch" id="fbFloatingSwitch" aria-labelledby="fbFloatingLabel" aria-controls="fbFloatingSettings">
                 <span class="switch__button"></span>
@@ -601,7 +624,7 @@
               <div class="fbp__show">
                 <span class="pe__label">Показывать</span>
                 <div class="tumbler" id="fbKind" role="radiogroup" aria-label="Показывать">
-                  <button type="button" class="tumbler__seg" role="radio" data-fb-kind="button">Кнопка вызова</button>
+                  <button type="button" class="tumbler__seg" role="radio" data-fb-kind="button">Кнопку вызова</button>
                   <button type="button" class="tumbler__seg" role="radio" data-fb-kind="window">Окно</button>
                 </div>
                 <button type="button" class="btn btn--link btn--style-link btn--size-m"><span class="btn__caption">всегда</span></button>
@@ -671,6 +694,7 @@
           <button class="rp-btn rp-btn--accent" type="button" aria-label="Магазин" data-rp="shop"><span class="ico24">&#xEADD;</span></button>
           <button class="rp-btn" type="button" aria-label="Данные" data-rp="data"><span class="ico24">&#xEBBC;</span></button>
           <div class="rp-btn rp-btn--static" aria-label="Структура"><span class="ico24">&#xEBF9;</span></div>
+          <button class="rp-btn" type="button" aria-label="Слои" aria-controls="rs-layers" data-rp="layers" hidden><span class="ico24">&#xEBF9;</span></button>
           <div class="rp-btn rp-btn--static" aria-label="Стиль"><span class="ico24">&#xEBBB;</span></div>
           <div class="rp-btn rp-btn--static" aria-label="Шрифт"><span class="ico24">&#xEAC9;</span></div>
           <button class="rp-btn" type="button" aria-label="Настройки" data-rp="settings"><span class="ico24">&#xEAA9;</span></button>
@@ -908,14 +932,10 @@
                 <div class="pe__row-body btnset__lookup" id="btnSetEmpty">
                   <span class="btnset__hint">Адрес или</span>
                   <button type="button" class="btn btn--link btn--underline btn--style-label btn--size-m btnset__action"><span class="btn__caption">действие</span><span class="pin" aria-hidden="true"><img src="assets/img/pin-cursor.svg" width="15" height="15" alt=""></span></button>
-                  <span class="pe__spacer"></span>
-                  <button type="button" class="btnset__list" aria-label="Выбрать из списка"><img src="assets/img/lookup-list.svg" width="12" height="9" alt=""></button>
                 </div>
                 <div class="pe__row-body btnset__lookup" id="btnSetPicked" hidden>
-                  <span>Открыть окно</span><i class="btnset__sep"></i><span class="btnset__page" id="btnSetPage"></span>
+                  <button type="button" class="btnset__action btnset__action--picked" id="btnSetActionName">Открыть</button><i class="btnset__sep"></i><span class="btnset__page" id="btnSetPage"></span>
                   <button type="button" class="btnset__clear" aria-label="Очистить">&#xe66c;</button>
-                  <span class="pe__spacer"></span>
-                  <button type="button" class="btnset__list btnset__list--font" aria-label="Выбрать из списка">&#xea90;</button>
                 </div>
               </div>
               <div data-pos-editor></div>
@@ -953,9 +973,9 @@
         </div>
         <div class="mw-menu btnset-menu" id="btnSetMenu" role="menu" aria-label="Действие по клику" hidden>
           <div class="mw-menu__list">
-            <button class="mw-menu__item btnset-menu__item" type="button" role="menuitem" id="btnSetOpenWindow"><span class="btnset-menu__ico" aria-hidden="true">&#xea49;</span><span class="mw-menu__text">Открыть окно</span><span class="btnset-menu__arrow" aria-hidden="true">&#xe9ab;</span><span class="pin" aria-hidden="true"><img src="assets/img/pin-cursor.svg" width="15" height="15" alt=""></span></button>
+            <button class="mw-menu__item btnset-menu__item" type="button" role="menuitem" id="btnSetOpenPage"><span class="btnset-menu__ico" aria-hidden="true">&#xea49;</span><span class="mw-menu__text">Открыть страницу сайта</span><span class="btnset-menu__arrow" aria-hidden="true">&#xe9ab;</span></button>
+            <button class="mw-menu__item btnset-menu__item" type="button" role="menuitem" id="btnSetOpenWindow"><span class="btnset-menu__ico" aria-hidden="true">&#xe9a5;</span><span class="mw-menu__text">Открыть панель</span><span class="btnset-menu__arrow" aria-hidden="true">&#xe9ab;</span><span class="pin" aria-hidden="true"><img src="assets/img/pin-cursor.svg" width="15" height="15" alt=""></span></button>
             <button class="mw-menu__item btnset-menu__item" type="button" role="menuitem"><span class="btnset-menu__ico" aria-hidden="true">&#xeb75;</span><span class="mw-menu__text">Пролистать к блоку</span><span class="btnset-menu__arrow" aria-hidden="true">&#xe9ab;</span></button>
-            <button class="btn btn--link btn--style-link btnset-menu__all" type="button"><span class="btn__caption">Все действия</span></button>
           </div>
           <button class="mw-menu__close" type="button" id="btnSetMenuClose" aria-label="Закрыть"><img src="assets/img/close-menu.svg" width="12" height="12" alt=""></button>
           <div class="mw-menu btnset-menu__sub" id="btnSetSub" role="menu" aria-label="Страницы сайта" hidden><div class="mw-menu__list" id="btnSetSubList"></div></div>

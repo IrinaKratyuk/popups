@@ -49,12 +49,12 @@ window.ExtraComponents = (() => {
     }
     if (notify) window.dispatchEvent(new Event('extra-components-change'));
   }
-  function addFeedback(site, createPage = true) {
+  function addFeedback(site) {
     const state = feedbackState(site);
     const [existing] = state.numbers;
     if (existing != null) return existing;
     const number = 1;
-    set(site, 'feedback', { numbers: [number], widgetOnly: createPage ? [] : [number] });
+    set(site, 'feedback', { numbers: [number] });
     return number;
   }
   function remove(site, id, number) {
@@ -138,19 +138,20 @@ window.ExtraComponents = (() => {
     }
   }
   function feedbackPages(site) {
-    const state = feedbackState(site);
-    return active(site).filter(({ id, number }) =>
-      id === 'feedback' && (!state.widgetOnly?.includes(number) || state.settings?.[number]?.pageMode)
-    ).map((page) => ({ ...page, mode: state.settings?.[page.number]?.pageMode ?? 'page' }));
+    return active(site).filter(({ id }) => id === 'feedback').map((page) => ({ ...page, mode: 'window' }));
   }
-  function setFeedbackPageMode(site, number, mode) {
-    if (!feedbackState(site).numbers.includes(number) || feedbackSettings(site, number).pageMode === mode) return;
-    setFeedbackSetting(site, number, 'pageMode', mode);
+  function feedbackFloatingEnabled(site, number) {
+    const settings = feedbackSettings(site, number);
+    return settings.floatingEnabled ?? (settings.pageMode === 'window');
+  }
+  function setFeedbackFloatingEnabled(site, number, enabled) {
+    if (!feedbackState(site).numbers.includes(number) || feedbackFloatingEnabled(site, number) === enabled) return;
+    setFeedbackSetting(site, number, 'floatingEnabled', enabled);
     window.dispatchEvent(new Event('extra-components-change'));
   }
   const floatingSettings = (site) => read(site)['floating-button']?.settings;
   function saveFloatingSettings(site, settings) {
     if (enabled(site, 'floating-button')) set(site, 'floating-button', { settings }, false);
   }
-  return { floatingSettings, saveFloatingSettings, active, addFeedback, feedbackPages, remove, copy, renderRows, renderChips, feedbackSettings, setFeedbackSetting, setFeedbackPageMode };
+  return { floatingSettings, saveFloatingSettings, active, addFeedback, feedbackPages, remove, copy, renderRows, renderChips, feedbackSettings, setFeedbackSetting, feedbackFloatingEnabled, setFeedbackFloatingEnabled };
 })();

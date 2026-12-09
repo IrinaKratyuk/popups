@@ -137,8 +137,13 @@ const PageEditor = (() => {
   }
   function mount(lsNew, onChange = () => {}) {
     lsNew.append(fields.content.cloneNode(true));
-    const displayMode = openModeFill(lsNew, ['page', 'window'], { onChange: (mode) => onChange('mode', mode) });
-    displayMode.row.hidden = true;
+    const displayMode = openModeFill(lsNew, ['page', 'window', 'both'], { onChange: (mode) => onChange('mode', mode) });
+    const setDisplayMode = (mode, hidden = false) => {
+      displayMode.close();
+      displayMode.set(mode ?? 'page');
+      displayMode.row.hidden = hidden;
+    };
+    setDisplayMode();
     const lsNewIndex = $('#lsNewIndex', lsNew);
 
     // Доступ — настройка прототипа; здесь задаётся состояние страницы, серверной авторизации нет.
@@ -176,7 +181,7 @@ const PageEditor = (() => {
       lsNewIndex.setAttribute('aria-checked', on);
       onChange('noindex', on);
     });
-    return { lsAccess, lsAccessMenu, lsAccessSelect, lsAccessClose, displayMode };
+    return { lsAccess, lsAccessMenu, lsAccessSelect, lsAccessClose, displayMode, setDisplayMode };
   }
   const pageAddresses = new Map([
     ['Главная', 'home'], ['О нас', 'about'], ['Профиль', 'profile'], ['Меню', 'menu'],
